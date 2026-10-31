@@ -1,68 +1,34 @@
 # **![][image1]**
 
-# **CSCI E-11: Artificial Intelligence, the Internet-of-Things, and Cybersecurity** **Harvard Extension School** **Spring 2027**
+```
+CSCI E-11: Artificial Intelligence, the Internet-of-Things, and Cybersecurity
+Harvard Extension School
+Spring 2027
+```
 
-# **Lab \#1 \- Instance – Create an AWS EC2 instance and monitor for attacks**
 
-[Lab 1 Introduction and lab objectives](#lab-1-introduction-and-lab-objectives)
 
-[Getting started — first read the docs\!](#getting-started-—-first-read-the-docs!)
+# Lab 1 - Instance – Create an AWS EC2 instance and monitor for attacks
 
-[Accessibility](#accessibility)
+## Introduction
 
-[Create Your Account](#create-your-account)
+Welcome to the first lab! We will be using Amazon Web Services (AWS) for our labs.
 
-[Set a budget](#set-a-budget)
+AWS allows you to create virtual machines, store information, and run AI services within the company's "cloud." (By "cloud," we of course mean one of Amazon's data centers, which are arranged into 124 availability zones spanning 39 Geographic regions world-wide. See [Regions and Availability Zones](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/) for future information.
 
-[Set up Multi-factor](#set-up-multi-factor)
+For this class, we request that you create a new AWS account. New AWS accounts qualify for the [AWS Free Tier](https://aws.amazon.com/free/), which gives you up to $200 in AWS Free Tier credits. The free credits are available for 6 months after you create the account, which is sufficient to take the class!
 
-[Create an AWS EC2 Instance running Ubuntu 26.04 LTS](#create-an-aws-ec2-instance-running-ubuntu-26.04-lts)
+**Please note that 12-months of free EC2 virtual machine are only available to new accounts, so you _must_ create a new AWS account for this course!**   Also, you will need to register with a credit card, because AWS does have services that cost money, and there are no guardrails to prevent you from using them! So be careful!
 
-[Getting to know your instance](#getting-to-know-your-instance)
+Each Lab will involve making configuration changes and installing software on either a virtual computer in the AWS cloud or on the Raspberry Pi that you purchased in Lab 0. We provide you software to get you going on the virtual machines in the cloud and to run on your Raspberry Pi. All you have to do is type the commands that we provide, and you should be able to get a B on each Lab! Getting an A for each lab will require that you do some additional creative work.
 
-[ps](#ps)
+Grading for the labs it is automatic. You will run the grade command (`e11 grade lab1` for lab1) which will cause our grader to log into your computer and check it out. You will then get a report of what works and what didn't work. You can rerun the grading command as many times as you want.
 
-[lsof](#lsof)
+If you don't want us to log into your computer, you can also use the check command (`e11 check lab1`) which will run all of the tests locally without having us access your machine. This is available because some students do not want our robot logging into their virtual machine until they are sure that everything works. Another advantage of the `check` command is that it runs faster than the `grade` command.
 
-[netstat](#netstat)
+## Lab objectives
 
-[\-h, \--help, and man](#-h,---help,-and-man)
-
-[apt install](#apt-install)
-
-[The sudo command means that the command apt install make is run as the super user.](#the-sudo-command-means-that-the-command-apt-install-make-is-run-as-the-super-user.)
-
-[Install clone the course repo and install the e11 command](#install-clone-the-course-repo-and-install-the-e11-command)
-
-[Run the course installer](#run-the-course-installer)
-
-[Tell us about your AWS instance](#tell-us-about-your-aws-instance)
-
-[Modify your system to retain logs for 6 months](#modify-your-system-to-retain-logs-for-6-months)
-
-[Start Monitoring Your SSH logs](#start-monitoring-your-ssh-logs)
-
-[Get an A: Find our hack](#get-an-a:-find-our-hack)
-
-[Getting Automated Help](#getting-automated-help)
-
-[Getting Graded](#getting-graded)
-
-[Going Further](#going-further)
-
-[Explore the Instance Metadata Service](#explore-the-instance-metadata-service)
-
-[Learn about SSH Access](#learn-about-ssh-access)
-
-[Look behind the curtain](#look-behind-the-curtain)
-
-# **Lab 1 Introduction and lab objectives** {#lab-1-introduction-and-lab-objectives}
-
-Welcome to the first lab\! We will be using Amazon Web Services for our labs.
-
-You can complete all of the labs using a new AWS account and taking advantage of the company’s “free tier.” **Please note that 12-months of free EC2 virtual machine are only available to new accounts, so you must create a new AWS account for this course\!**   Also, you will need to register with a credit card, because AWS does have services that cost money, and there are no guardrails to prevent you from using them\! So be careful\!
-
-This brings us to the objectives for this lab:
+Here are the objectives for Lab 1
 
 * Understand the account structure of AWS.
 * Create your AWS account.
@@ -75,12 +41,11 @@ This brings us to the objectives for this lab:
 * Modify your virtual machine to retain its logs indefinitely.
 * Wait to see who or what attacks your machine.
 
-How you will be graded:
+**Grading:** When you are ready, use the `grade` command to request that your virtual machine be graded. When you do this, our dashboard will log into your virtual machine, run some tests, and report to you which of the tests you have passed. To get an A on the lab assignment in Canvas, your VM needs to pass all of the tests. If you don’t pass them the first time, don’t worry — you can ask it to be regarded as many times as necessary. The highest grade is the one that is transferred from the AWS to Canvas.
 
-* **Canvas lab1 assignment:** When you are ready, use the `grade` command to request that your virtual machine be graded. When you do this, our dashboard will log into your virtual machine, run some tests, and report to you which of the tests you have passed. To get an A on the lab assignment in Canvas, your VM needs to pass all of the tests. If you don’t pass them the first time, don’t worry — you can ask it to be regarded as many times as necessary. The highest grade is the one that is transferred from the AWS to Canvas.
-* **Canvas lab1 discussion:** You are invited to optionally post some of the attacks that your virtual machine receives to the Ed discussion board for **Lab1**. The Canvas discussion is optional and will not be graded.
+**Ed Discussion Board for lab1:** You are also invited to post questions or what you have learned about the virtual machine on the Ed discussion board for **Lab1**. This discussion is optional and will not be graded.
 
-# **Getting started — first read the docs\!** {#getting-started-—-first-read-the-docs!}
+# **Getting started — first read the docs!** {#getting-started-—-first-read-the-docs!}
 
 If you have never used AWS before, expect to feel a little overwhelmed. Amazon is the world’s largest cloud infrastructure provider, and AWS has hundreds of different offerings. Fortunately, you only need to use a small number of them to be successful in this lab and in the course.
 
@@ -108,7 +73,7 @@ You can find the AWS documentation here:
 
 * [https://docs.aws.amazon.com/](https://docs.aws.amazon.com/)
 
-Of course, there’s nothing wrong with typing your question into Google, ChatGPT, or Gemini and trying the answer you get\! We encourage you to do that.
+Of course, there’s nothing wrong with typing your question into Google, ChatGPT, or Gemini and trying the answer you get! We encourage you to do that.
 
 ## **Accessibility** {#accessibility}
 
@@ -134,14 +99,14 @@ Note: If you previously have an AWS account, you must create your new account wi
 
 6. Fill out the information with your real name.
    1. Specify “personal” as your account type, because your account is for your personal use—you are not an employee of Harvard and using this in your official Harvard capacity.
-7. Provide billing information. Sadly, you need to use a real credit card. But don’t worry\! We will set up a billing alert and you should be able to qualify for free credits. If you follow the directions in these labs correctly, you shouldn’t receive any charges.
+7. Provide billing information. Sadly, you need to use a real credit card. But don’t worry! We will set up a billing alert and you should be able to qualify for free credits. If you follow the directions in these labs correctly, you shouldn’t receive any charges.
 8. Confirm your identity with a text message.
 9. Be sure to sign up for **Basic Support \- Free**:
    ![][image4]
 10. Wait to receive an email from Amazon that your account has been created (you may have to click on a link to validate your email address), and then go to the AWS management console by clicking:
     ![][image5]
 
-Congratulations\! You have created your AWS account.
+Congratulations! You have created your AWS account.
 
 Now there are two things that you must do immediately:
 
@@ -167,7 +132,7 @@ When you are done, you should see a budget in the budget list:
 
 You may wish to create additional budgets.
 
-**NOTE: You will be notified when you exceed your budget, but the billing will not stop\! You can configure an AWS policy that will shut down your resources the moment that a budget is exceeded, but we will not be doing that in this course. *It is your responsibility to monitor your AWS usage and keep it within your budget.***
+**NOTE: You will be notified when you exceed your budget, but the billing will not stop! You can configure an AWS policy that will shut down your resources the moment that a budget is exceeded, but we will not be doing that in this course. *It is your responsibility to monitor your AWS usage and keep it within your budget.***
 
 Learn more about AWS budgets here:
 
@@ -194,7 +159,7 @@ Now we are going to create a micro virtual machine running Ubuntu 26.04 LTS Linu
 
 **NOTE:** AWS offers many Linux versions to choose from. In this course, we will be using Ubuntu 26.04 LTS exclusively because of its excellent support and the wide number of tutorials available for it.
 
-If you are new to AWS EC2, we recommend you read these pages—but don’t type any commands yet\!
+If you are new to AWS EC2, we recommend you read these pages—but don’t type any commands yet!
 
 * [https://aws.amazon.com/pm/ec2/](https://aws.amazon.com/pm/ec2/)
 * [What is Amazon EC2? \- Amazon Elastic Compute Cloud](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html)
@@ -224,7 +189,7 @@ selected image is owned by Canonical (`099720109477`) before launching it.
    2. Select ED25519 (\*)
    3. Select .pem as the Private key file format.
    4. Click the orange “Create Keypair” button.
-4. **NOTE:** In our example below, you will be logging in using the web-based UI. However, you can also download the SSH keypair file and use it to log in from your personal computer using the `ssh` command line program available in macOS, Linux, [Windows git environment](https://git-scm.com/downloads), or the Windows Subsystem for Linux. We will not be discussing how to use SSH from the command line in this course, but there are many tutorials available online. If you wish to use your own `ssh`, download the “.pem” file. ***Do not lose this file\!***
+4. **NOTE:** In our example below, you will be logging in using the web-based UI. However, you can also download the SSH keypair file and use it to log in from your personal computer using the `ssh` command line program available in macOS, Linux, [Windows git environment](https://git-scm.com/downloads), or the Windows Subsystem for Linux. We will not be discussing how to use SSH from the command line in this course, but there are many tutorials available online. If you wish to use your own `ssh`, download the “.pem” file. ***Do not lose this file!***
 5. Select “Create security group” with these options:
    1. “Allow SSH traffic from Anywhere,”
    2. “Allow HTTPS traffic from the Internet,” and
@@ -236,7 +201,7 @@ Your AWS console should look something like this:
 
 ![][image10]
 
-Note: The pale yellow box recommends "setting security group rules to allow access from known IP addresses only." We are ignoring this advice; otherwise, you won’t get anyattacks logged. The attacker should not be able to log into your computer because they don’t have your private key\!
+Note: The pale yellow box recommends "setting security group rules to allow access from known IP addresses only." We are ignoring this advice; otherwise, you won’t get anyattacks logged. The attacker should not be able to log into your computer because they don’t have your private key!
 
 6. Click ![][image11]
 
@@ -258,7 +223,7 @@ You can also return to this page by pressing the EC2 button in the command bar a
 
  ![][image14]  \-\>  ![][image15]
 
-7. Click on the instance ID to bring up the detailed control panel for the instance. Wow\! Look at all that stuff.
+7. Click on the instance ID to bring up the detailed control panel for the instance. Wow! Look at all that stuff.
 8. We want to log into the server. Click the “Connect” button:
    ![][image16]
 9. Be sure that the **EC2 Instance Connect** tab is selected:
@@ -287,7 +252,7 @@ The `$` is a generic prompt. It tells you that Linux’s bash shell is ready to 
 
 # **Getting to know your instance** {#getting-to-know-your-instance}
 
-Welcome to the Linux command line\! You will be spending a lot of time here for the labs. We would like you to learn about some basic commands.
+Welcome to the Linux command line! You will be spending a lot of time here for the labs. We would like you to learn about some basic commands.
 
 ## **ps** {#ps}
 
@@ -389,11 +354,11 @@ Once the installer finishes, run the following command:
 
 `$ source $HOME/.bashrc`
 
-**NOTE: This may take 5-10 minutes to complete\!**
+**NOTE: This may take 5-10 minutes to complete!**
 
 This installer will:
 
-* Apply all necessary updates to your Ubuntu 26.04 operating system. (This is what takes the longest time\!)
+* Apply all necessary updates to your Ubuntu 26.04 operating system. (This is what takes the longest time!)
 * Install the `aws` command (provided by Amazon Web Services)
 * Install the `uv` Python package and project manager.
 * Install the `e11` command (which  we wrote specifically for this course) into the directory `$HOME/.local/bin`.
@@ -416,7 +381,7 @@ The “System restart required” indicates that some of the installed software 
 
 `$ sudo shutdown -r now`
 
-Don’t do this now\! But you want to do it at some point.
+Don’t do this now! But you want to do it at some point.
 
 The next two lines indicate the version of the `e11` command running on your instance and the matching version running on [`csci-e-11.org`](http://csci-e-11.org). If these two numbers do not match, you can use the e11 update command to update your version:
 
@@ -461,7 +426,7 @@ If you run this command now, you will see an error message like this:
 
 ![][image22]
 
-This error message is misleading\! It correctly states that the `aws` command has not been configured with your account credentials. But don’t follow its recommendation\!
+This error message is misleading! It correctly states that the `aws` command has not been configured with your account credentials. But don’t follow its recommendation!
 
 Although you *could* get account credentials from the AWS console and program them into the AWS instance, *doing so would not be secure*, because anyone who gained access to your instance (perhaps by hacking their way into it) would be able to take over your AWS account.
 
@@ -503,7 +468,7 @@ We will need to create a new IAM Role and give it permission to execute the **st
     ![][image33]
 11. Select your role from the pull-down menu:
     ![][image34]
-12. Click “Update IAM role” and your role will be added to the running virtual machine\!
+12. Click “Update IAM role” and your role will be added to the running virtual machine!
 13. Verify that the role is now there by clicking on the “Security” tab:
     ![][image35]
 
@@ -527,7 +492,7 @@ Of course, the details of what you see will be different..
 
 Now you can enter this information into the `e11` command:
 
-16. Run the `e11 config` command from your instance. Below, we run it for Simson. (You can get your instance’s id, and your instance’s public IP address, from the AWS dashboard. *Don’t use the “Web browser IP address seen in the “HARVARD CSCI E-11 Dashboard” as seen in the screenshot here above\!)*
+16. Run the `e11 config` command from your instance. Below, we run it for Simson. (You can get your instance’s id, and your instance’s public IP address, from the AWS dashboard. *Don’t use the “Web browser IP address seen in the “HARVARD CSCI E-11 Dashboard” as seen in the screenshot here above!)*
     `ubuntu@sgarfinkelfas:~$ e11 config`
     `preferred_name: [] Simson Garfinkel`
     `email: [] sgarfinkel@fas.harvard.edu`
@@ -555,7 +520,7 @@ Now you can enter this information into the `e11` command:
     `If you do not receive a message in 60 seconds, check your email address and try again.`
     `ubuntu@sgarfinkelfas:~$`
 
-    Note: If you made an error when you ran `e11 config`, you will need to run it again\!
+    Note: If you made an error when you ran `e11 config`, you will need to run it again!
 
 18. Click **(reload)** on the web page or reload the web page by clicking shift\-![][image38]
 
@@ -668,7 +633,7 @@ The configuration file we care about is `/etc/systemd/journald.conf`:
 `#ReadKMsg=yes`
 `#Audit=yes`
 
-As you can see, there are a lot of configuration options\!
+As you can see, there are a lot of configuration options!
 
 1. Using the editor of your choice, edit the file `/etc/systemd/journald.conf`. Change the line that reads:
 
@@ -680,7 +645,7 @@ As you can see, there are a lot of configuration options\!
 
 
 
-**NOTE 1 — Be sure to remove the "\#" at the beginning of the line\! That's the comment character. If you don't remove it, the line is ignored.**
+**NOTE 1 — Be sure to remove the "\#" at the beginning of the line! That's the comment character. If you don't remove it, the line is ignored.**
 
 **NOTE 2 — Remember, this file must be edited as the superuser, so you will probably use one of the following commands to edit the file:**
 
@@ -728,7 +693,7 @@ This command writes all of the attacks in the last two weeks to a file:
 
 `$ journalctl  --since "14 days ago" -g 'Invalid user'`
 
-Note the single quotes versus double quotes. They are different, but in this example, you can use either, as long as you use them in matching pairs\! Most important, they must be **straight quotes** (like this: "14 days ago" and 'Invalid user'), not angle quotes or curly quotes (not like this:  “14 days ago” or '`Invalid user`' or \``Invalid user`\`).
+Note the single quotes versus double quotes. They are different, but in this example, you can use either, as long as you use them in matching pairs! Most important, they must be **straight quotes** (like this: "14 days ago" and 'Invalid user'), not angle quotes or curly quotes (not like this:  “14 days ago” or '`Invalid user`' or \``Invalid user`\`).
 
 Also, notice that **`--since`** has two hyphens in a row, while **`-g`** has a single hyphen.
 
@@ -768,7 +733,7 @@ Let’s look at the last 5 lines:
 `Feb 08 08:42:41 simsong.csci-e-11.org sshd[1724337]: Invalid user user1 from 121.224.115.232 port 32934`
 `Feb 08 11:21:10 simsong.csci-e-11.org sudo[1733127]: ec2-user : TTY=pts/9 ; PWD=/home/ec2-user ; USER=root ; COMMAND=/usr/bin/journalctl -g 'Invalid user'`
 
-Notice that the last line is not an attack, but rather my `su` command – which is also written to the log, and contains the text `Invalid user`\! To fix that, we can tell journalctl to only give us the logs from the `ssh` by adding the `-u ssh` option.
+Notice that the last line is not an attack, but rather my `su` command – which is also written to the log, and contains the text `Invalid user`! To fix that, we can tell journalctl to only give us the logs from the `ssh` by adding the `-u ssh` option.
 
 Also, we can make the dates easier to read by adding by the `--output=short-full` option.
 
@@ -784,7 +749,7 @@ So now our command looks like this:
 `Sat 2025-01-25 12:38:54 UTC simsong.csci-e-11.org sshd[622388]: Invalid user ubuntu from 186.13.143.106 port 59646`
 `Sat 2025-01-25 12:40:48 UTC simsong.csci-e-11.org sshd[622516]: Invalid user deploy from 186.13.143.106 port 35960`
 
-That’s much better\!
+That’s much better!
 
 (Once again, if your server hasn’t been attacked yet, you won’t see any log entries.)
 
@@ -819,7 +784,7 @@ You can use the e11 command to check your system:
   ~~`✔ test_ssh80_service_inactive_and_disabled`~~
 `$`
 
-You may see more tests\!
+You may see more tests!
 
 If you have not enabled access for the grader, you will see something like this:
 
@@ -853,7 +818,7 @@ You can run the `grade` command as many times as you want. The highest grade is 
 
 Once you have been graded, you can suspend your instance and restart it later to do lab2. Or you can leave it running — if you are on the free tier, you will not be charged.
 
-**Do not terminate your instance. If you do, you will need to create a new one, re-run the installer, and redo lab 1 before proceeding to lab 2\!**
+**Do not terminate your instance. If you do, you will need to create a new one, re-run the installer, and redo lab 1 before proceeding to lab 2!**
 
 # **Going Further** {#going-further}
 
@@ -877,7 +842,7 @@ Once you have the token, you can start to explore:
 
 You don’t need to log into the AWS console to access your EC2 instance — you can use the `ssh` client from your Mac or Windows system.
 
-You log into your instance using the SSH protocol. When you created your instance, the public key was stored in the file `/home/ec2-user/.ssh/authorized_keys`. You can add more keys to this file. (Attackers that break into your system frequently add their own\!) So take a look at these files:
+You log into your instance using the SSH protocol. When you created your instance, the public key was stored in the file `/home/ec2-user/.ssh/authorized_keys`. You can add more keys to this file. (Attackers that break into your system frequently add their own!) So take a look at these files:
 
 $ **ls \-al .ssh**
 total 28
@@ -904,7 +869,7 @@ This will allow you to remotely access other machines from your Windows computer
 Interested in building your own version of our server?  Here’s how we did it:
 
 * The CSCI-E-11.ORG domain is hosted with [Amazon’s Route53 service](https://aws.amazon.com/route53/). This makes it easy for us to update the DNS records.
-* The emails are sent via Amazon’s [Simple Email Service](https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/ses-examples.html).  If you create your own SES account, you can send an email to pre-registered email addresses. However, to minimize spam, you cannot email arbitrary email addresses (like us emailing to you) without getting approval from an AWS admin. The first time we asked for approval, we were denied\! We had to appeal.
+* The emails are sent via Amazon’s [Simple Email Service](https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/ses-examples.html).  If you create your own SES account, you can send an email to pre-registered email addresses. However, to minimize spam, you cannot email arbitrary email addresses (like us emailing to you) without getting approval from an AWS admin. The first time we asked for approval, we were denied! We had to appeal.
 * Our “server” is actually a Python function that runs on [Amazon Lambda](https://aws.amazon.com/lambda/) using the Amazon [Serverless Application Model (SAM)](https://aws.amazon.com/serverless/sam/).  (Note: we do *not* use the popular “Serverless” framework from serverless.org.)
 
 You can find our entire source code for the S3 watching system that receives events and sends emails [here](https://github.com/Harvard-CSCI-E-11/spring25/tree/main/staff/s3watch). You can try standing up your own program to watch your S3 bucket. If you want to send an email, you’ll need to register your email address with SES.
