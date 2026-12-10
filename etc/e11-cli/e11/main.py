@@ -4,6 +4,7 @@ Provide the student-facing CSCI E-11 command line interface.
 Parse commands for course setup, access control, checks, and grading.
 Run lab checks locally through the shared grader framework.
 Offer remote grading only after successful checks and user confirmation.
+Allow automation to run checks without offering remote grading.
 Require configured course credentials before contacting the grading API.
 Use the same handlers on Ubuntu 26.04 and in course administration tools.
 """
@@ -429,7 +430,7 @@ def confirm_grading():
 
 def do_check(args):
     """e11 check [lab]
-    Offer remote grading after all local checks pass.
+    Offer remote grading after all local checks pass, unless -nograde is set.
     """
     do_check_syntax(args)       # always run the syntax check first
     if args.lab in ('lab7','lab8'):
@@ -443,6 +444,8 @@ def do_check(args):
         return -1
     if summary['score'] == POINTS_PER_LAB:
         print(f"You got a {POINTS_PER_LAB}/{POINTS_PER_LAB}!")
+        if getattr(args, "nograde", False):
+            return 0
         if not grading_configured(get_config()):
             return -1
         if not confirm_grading():
@@ -683,6 +686,7 @@ def get_parser():
     # e11 check [lab]
     check_parser = subparsers.add_parser('check', help='Check a lab (run from your instance)', parents=[shared_parser])
     check_parser.add_argument(dest='lab', help='Lab to check')
+    check_parser.add_argument('-nograde', action='store_true', help='Run local checks without prompting for or requesting remote grading')
     check_parser.set_defaults(func=do_check)
 
     # e11 check-syntax [lab]

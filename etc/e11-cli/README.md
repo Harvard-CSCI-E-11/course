@@ -46,11 +46,12 @@ The command implements these subcommands:
 
 ## The `e11 check` subcommand
 * `e11 check [lab1|lab2|lab3|lab4|lab5|lab6|lab7|lab8]` - Runs the lab checker for each lab. Not every aspect of the lab is checked, but many are.
+* `e11 check -nograde lab1` - Runs local checks without prompting for or requesting remote grading. Grading credentials are not required, and failed checks still return a failure status.
 
 After a perfect local score, `check` asks `Request grading now? [Y]/n:`.
 Press Enter or answer `y`/`Y` to request remote grading; `n`/`N` declines.
 Invalid answers are retried, and EOF or Ctrl-C cancels the request.
-A missing or blank course key produces an error before any prompt or grading
+Without `-nograde`, a missing or blank course key produces an error before any prompt or grading
 request. Configure your course key and email with `e11 config`, then register.
 The `grade` command also rejects missing course credentials.
 
