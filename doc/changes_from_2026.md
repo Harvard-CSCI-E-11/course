@@ -1,10 +1,11 @@
-Changes from 2025 to 2026
+Changes from 2026 to 2027
 =========================
+
 * We migrated from Ubuntu 24.04 to Ubuntu 26.04 LTS
 * We migrated from Python 3.13 to Python 3.14.
 * We migrated from `poetry` to `uv` as our package manager.
 * [lab7](Lab_7.md) and [lab8](Lab_8.md) were rewritten to use a Raspberry PI to address continuing device availability problems with the Adafruit MEMENTO.
-* [lab7](Lab_7.md) and [lab8](Lab_8.md) now use Python3.14 no longer use Circuit Python.
+* [lab7](Lab_7.md) and [lab8](Lab_8.md) now use Python3.14 and no longer use Circuit Python.
 
 Changes from 2024-2025
 ======================
