@@ -1,7 +1,12 @@
 #!/usr/bin/env python3.14
 """
-The CSCI E-11 e11 program.
-The course uses Python 3.14 on Ubuntu 26.04 and AWS Lambda.
+Provide the student-facing CSCI E-11 command line interface.
+Parse commands for course setup, access control, checks, and grading.
+Run lab checks locally through the shared grader framework.
+Offer remote grading only after successful checks and user confirmation.
+Allow automation to run checks without offering remote grading.
+Require configured course credentials before contacting the grading API.
+Use the same handlers on Ubuntu 26.04 and in course administration tools.
 """
 import argparse
 import importlib
@@ -314,6 +319,17 @@ def do_shutdown(args):
     return 0
 
 
+def grading_configured(cp):
+    """Report missing credentials before offering or requesting remote grading."""
+    if not cp[STUDENT].get(COURSE_KEY, "").strip():
+        print("ERROR: No course key is set. Run 'e11 config' and 'e11 register' before requesting grading.", file=sys.stderr)
+        return False
+    if not cp[STUDENT].get(STUDENT_EMAIL, "").strip():
+        print("ERROR: No email is set. Run 'e11 config' and 'e11 register' before requesting grading.", file=sys.stderr)
+        return False
+    return True
+
+
 # pylint: disable=too-many-return-statements
 def do_grade(args):
     lab = args.lab
@@ -336,13 +352,10 @@ def do_grade(args):
         return 0
 
     cp = get_config()
-    try:
-        auth = {STUDENT_EMAIL:cp[STUDENT][STUDENT_EMAIL],
-                COURSE_KEY:cp[STUDENT][COURSE_KEY]}
-    except KeyError:
-        logger.info("not registered?")
-        print("You must run the e11 register command before using the grade command.",file=sys.stderr)
+    if not grading_configured(cp):
         return -1
+    auth = {STUDENT_EMAIL: cp[STUDENT][STUDENT_EMAIL].strip(),
+            COURSE_KEY: cp[STUDENT][COURSE_KEY].strip()}
 
     ep = endpoint(args)
     print(f"Requesting {ep} to grade {lab} timeout {args.timeout}...")
@@ -399,9 +412,25 @@ def do_update(_):
         print(f"$ {cmd}")
         os.system(cmd)
 
+def confirm_grading():
+    """Accept an explicit answer or Enter; missing input never requests grading."""
+    while True:
+        try:
+            answer = input("Request grading now? [Y]/n: ").strip().lower()
+        except (EOFError, KeyboardInterrupt):
+            print("\nGrading not requested.")
+            return False
+        if answer in ("", "y", "yes"):
+            return True
+        if answer in ("n", "no"):
+            print("Grading not requested.")
+            return False
+        print("Please enter Y or n.")
+
+
 def do_check(args):
     """e11 check [lab]
-    Automatically submits grade request if all checks pass
+    Offer remote grading after all local checks pass, unless -nograde is set.
     """
     do_check_syntax(args)       # always run the syntax check first
     if args.lab in ('lab7','lab8'):
@@ -414,7 +443,14 @@ def do_check(args):
     if summary.get('error',None) or summary.get('fails',0):
         return -1
     if summary['score'] == POINTS_PER_LAB:
-        print(f"You got a {POINTS_PER_LAB}/{POINTS_PER_LAB}! Submitting grade request....")
+        print(f"You got a {POINTS_PER_LAB}/{POINTS_PER_LAB}!")
+        if getattr(args, "nograde", False):
+            return 0
+        if not grading_configured(get_config()):
+            return -1
+        if not confirm_grading():
+            return 0
+        print("Submitting grade request...")
         # Ensure we pass all arguments that do_grade() expects, even when invoked from `check`
         grade_args = argparse.Namespace(**vars(args))
         if not hasattr(grade_args, "verbose"):
@@ -650,6 +686,7 @@ def get_parser():
     # e11 check [lab]
     check_parser = subparsers.add_parser('check', help='Check a lab (run from your instance)', parents=[shared_parser])
     check_parser.add_argument(dest='lab', help='Lab to check')
+    check_parser.add_argument('-nograde', action='store_true', help='Run local checks without prompting for or requesting remote grading')
     check_parser.set_defaults(func=do_check)
 
     # e11 check-syntax [lab]

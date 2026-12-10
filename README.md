@@ -9,6 +9,30 @@ This is the CSCI E-11 git repo for Spring 2027. It contains sample code, templat
 The repository combines student-facing lab material with the staff software that
 supports the course:
 
+```text
+e11-course/
+├── doc/                    Lab 0–8 writeups, images, maintenance notes
+├── lab1/ … lab6/            Student assignments and starter applications
+├── lab_common/             Shared web application code; labs use symlinks
+├── lab7_linux/             Linux leaderboard client
+├── lab7_memento/           CircuitPython client and demonstrations
+├── lab8_linux/             Linux image-upload client
+├── lab8_memento/           Camera programs
+├── lab8/                   Student-populated server project
+├── etc/
+│   ├── install-e11         Workstation installer
+│   └── e11-cli/
+│       ├── e11/            Student CLI, staff CLI, grading infrastructure
+│       ├── lambda-home/    Course website and APIs
+│       ├── lambda-leaderboard/
+│       ├── lambda-users-db/
+│       └── tests/
+├── staff/                  Staff utilities
+├── tests/                  Root utility tests
+├── .github/workflows/      CI workflows
+└── Makefile                Cross-project checks and maintenance
+```
+
 - `lab1/` through `lab6/` contain the sequential Linux/AWS assignments and
   their starter code. Each lab that uses Python has its own `pyproject.toml`,
   lockfile, virtual environment, and `Makefile` interface.
@@ -46,6 +70,14 @@ $ sudo apt install git
 $ git clone https://github.com/Harvard-CSCI-E-11/spring27.git "$HOME/course"
 $ "$HOME/course/etc/install-e11"
 ```
+
+The installer manages shell customization in `$HOME/.bashrc.e11` and adds one
+source line near the top of `$HOME/.bashrc`. Reinstalling replaces the managed
+file and removes startup commands appended by older installers, so each login
+shows the course status once. Keep personal shell settings in `.bashrc`.
+`HOME` selects the user's startup files; `PATH` includes `$HOME/.local/bin` for
+both interactive shells and remote grading commands. Run `make installer-check`
+to check shell syntax and the startup migration and rerun behavior locally.
 
 See [Student internal documentation](student_internal_documentation.md) for
 how the course checkout, the installed `e11` command, and `e11 update` fit
