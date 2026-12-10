@@ -47,6 +47,13 @@ The command implements these subcommands:
 ## The `e11 check` subcommand
 * `e11 check [lab1|lab2|lab3|lab4|lab5|lab6|lab7|lab8]` - Runs the lab checker for each lab. Not every aspect of the lab is checked, but many are.
 
+After a perfect local score, `check` asks `Request grading now? [Y]/n:`.
+Press Enter or answer `y`/`Y` to request remote grading; `n`/`N` declines.
+Invalid answers are retried, and EOF or Ctrl-C cancels the request.
+A missing or blank course key produces an error before any prompt or grading
+request. Configure your course key and email with `e11 config`, then register.
+The `grade` command also rejects missing course credentials.
+
 ## The `e11 grade` subcommand
 * `e11 grade [lab]` - Request lab grading (typically run from course server)
 * `e11 grade [lab] --direct` - Grade directly from this system (requires SSH access to target)
