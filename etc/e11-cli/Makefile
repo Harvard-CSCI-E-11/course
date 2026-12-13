@@ -45,6 +45,10 @@ check-all:
 	(cd lambda-home; make check)
 	(cd lambda-leaderboard; make check)
 
+.PHONY: installer-test
+installer-test: .venv/pyvenv.cfg
+	uv run --locked pytest -q tests/test_installer_startup.py tests/test_course_paths.py
+
 # Record public Git/build provenance in package data before producing a Lambda wheel.
 .PHONY: wheel
 wheel: .venv/pyvenv.cfg
