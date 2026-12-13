@@ -1,4 +1,59 @@
 #!/bin/bash
+# Configure the Ubuntu EC2 workstation used by the CSCI E-11 labs.
+# Direct execution installs tools, services, and the lab starter files.
+# Shell customization lives in a replaceable ~/.bashrc.e11 startup file.
+# Migrate old inline commands and add its source hook only once on reruns.
+# Sourcing this script defines the startup helper without changing the system.
+
+install_bashrc() {
+    # Replace this managed file rather than appending commands: setup is idempotent.
+    cat > "$HOME/.bashrc.e11" <<'EOF'
+# CSCI E-11 shell startup, managed by course/etc/install-e11.
+# The installer replaces this file on each run; put personal changes in .bashrc.
+# PATH is needed by both interactive shells and remote grading commands.
+# Only interactive shells display course status and define convenience aliases.
+# A single source hook in .bashrc prevents duplicate output after reinstalls.
+case ":$PATH:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) export PATH="$HOME/.local/bin:$PATH" ;;
+esac
+case $- in
+    *i*) ;;
+    *) return 0 ;;
+esac
+e11 version
+e11 access check
+free -h|grep -v Swap
+systemctl status -n 0 --no-pager 'lab*'
+alias cp="cp -i"
+alias mv="mv -i"
+alias rm="rm -i"
+EOF
+
+    local cleaned hook='source "$HOME/.bashrc.e11"'
+    cleaned=$(mktemp)
+    touch "$HOME/.bashrc"
+    # Remove exact lines emitted by the old installer, including existing duplicates.
+    sed -e '/^export PATH="\$HOME\/\.local\/bin:\$PATH"$/d' \
+        -e '/^e11 version$/d' \
+        -e '/^e11 access check$/d' \
+        -e '/^free -h|grep -v Swap$/d' \
+        -e "/^systemctl status -n 0 --no-pager 'lab\*'$/d" \
+        -e '/^alias cp="cp -i"$/d' \
+        -e '/^alias mv="mv -i"$/d' \
+        -e '/^alias rm="rm -i"$/d' "$HOME/.bashrc" > "$cleaned"
+    if grep -qxF "$hook" "$cleaned"; then
+        cat "$cleaned" > "$HOME/.bashrc"
+    else
+        # Source before Ubuntu's noninteractive return so remote commands get PATH.
+        { printf '%s\n' '# CSCI E-11 startup; installed once by course/etc/install-e11.' "$hook"; cat "$cleaned"; } > "$HOME/.bashrc"
+    fi
+    rm -f "$cleaned"
+}
+
+if [[ ${BASH_SOURCE[0]} != "$0" ]]; then
+    return 0
+fi
 set -euo pipefail
 
 # configure git
@@ -47,11 +102,8 @@ sudo apt -y update
 sudo apt -y install curl python-is-python3 make npm
 sudo snap install emacs --classic
 
-# Update PATH at the top of the .bashrc file, before the exit for non-interactive shells.
-grep -q 'export PATH="\$HOME/.local/bin:\$PATH"' ~/.bashrc || \
-    sed -i '1s|^|export PATH="$HOME/.local/bin:$PATH"\n|' ~/.bashrc
-
-source $HOME/.bashrc			  # update the PATH
+# Set PATH directly; sourcing an interactive .bashrc can return before setting it.
+export PATH="$HOME/.local/bin:$PATH"
 curl -LsSf https://astral.sh/uv/install.sh | sh
 uv --version
 
@@ -62,11 +114,7 @@ if [ ! -r $SCRIPT_DIR/e11-cli ]; then
 fi
 (cd "$SCRIPT_DIR/e11-cli"; uv tool install --force --python 3.14 .; make man)
 
-# Update .bashrc so that it runs e11 version and e11 access on login
-echo "e11 version" >> $HOME/.bashrc
-echo "e11 access check" >> $HOME/.bashrc
-echo "free -h|grep -v Swap" >> $HOME/.bashrc
-echo "systemctl status -n 0 --no-pager 'lab*'" >> $HOME/.bashrc
+install_bashrc
 
 
 ################################################################
@@ -83,13 +131,6 @@ $SCRIPT_DIR/.install1
 
 # Lab3 setup
 (cd "$SCRIPT_DIR/../lab3" && /bin/rm -f server.py && cp -p simple_flask_application.py server.py)
-
-# Make linux a bit friendlier
-cat >>"$HOME/.bashrc" <<'EOF'
-alias cp="cp -i"
-alias mv="mv -i"
-alias rm="rm -i"
-EOF
 
 ################################################################
 echo Wait for system to complete seeding...

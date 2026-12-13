@@ -34,6 +34,12 @@ check-all:
 	$(MAKE) lint-all
 	$(MAKE) -C etc/e11-cli check-all
 
+# HOME selects shell startup files; PATH includes HOME/.local/bin for e11.
+# Regression tests isolate HOME in temporary directories and do not install tools.
+installer-check:
+	bash -n etc/install-e11
+	$(MAKE) -C etc/e11-cli installer-test
+
 # DNS settings are documented in etc/e11-cli/README.md; command-line variables
 # and exported environment variables are passed to the administration Makefile.
 dns-plan dns-delete dns-test dns-lint:
@@ -69,4 +75,5 @@ clean-all:
 distclean-all: clean-all
 .PHONY: lint-all check-all update-all sync-all lock-all install clean-all distclean-all dns-plan dns-delete dns-test dns-lint
 .PHONY: uv-check-all lambda-build-check lambda-log-retention-plan lambda-log-retention lambda-log-retention-test
+.PHONY: installer-check
 .PHONY: dns-logging-enable dns-logging-status dns-logging-verify dns-logs dns-log-report dns-logging-test dns-logging-lint

@@ -2,31 +2,31 @@
 
 # **CSCI E-11: Artificial Intelligence, the Internet-of-Things, and Cybersecurity** **Harvard Extension School** **Spring 2027**
 
-# **Lab \#2 \- Public & Confidential — A web server with password-based access control**
+# **Lab #2 - Public & Confidential — A web server with password-based access control**
 
 [Introduction and Lab Objectives](#introduction-and-lab-objectives)
 
 [Building on Lab1](#building-on-lab1)
 
-[Getting Started — First Read The Docs\!](#getting-started-—-first-read-the-docs!)
+[Getting Started — First Read The Docs!](#getting-started--first-read-the-docs)
 
-[Verify and Update your inbound rules.](#verify-and-update-your-inbound-rules.)
+[Verify and Update your inbound rules.](#verify-and-update-your-inbound-rules)
 
-[Set your instance’s hostname.](#set-your-instance’s-hostname.)
+[Set your instance’s hostname.](#set-your-instances-hostname)
 
 [Install the nginx web server](#install-the-nginx-web-server)
 
-[Test nginx on port 80 (not secure)](#test-nginx-on-port-80-\(not-secure\))
+[Test nginx on port 80 (not secure)](#test-nginx-on-port-80-not-secure)
 
-[Upgrading nginx to use a TLS certificate from Let’s Encrypt](#upgrading-nginx-to-use-a-tls-certificate-from-let’s-encrypt)
+[Upgrading nginx to use a TLS certificate from Let’s Encrypt](#upgrading-nginx-to-use-a-tls-certificate-from-lets-encrypt)
 
 [Create a simple website](#create-a-simple-website)
 
 [Verify that your web pages are visible](#verify-that-your-web-pages-are-visible)
 
-[Get an A: Fix your app](#get-an-a:-fix-your-app)
+[Get an A: Fix your app](#get-an-a-fix-your-app)
 
-[If you have problems, here are some commands you can type:](#if-you-have-problems,-here-are-some-commands-you-can-type:)
+[If you have problems, here are some commands you can type:](#if-you-have-problems-here-are-some-commands-you-can-type)
 
 [Getting Automated Help](#getting-automated-help)
 
@@ -34,9 +34,9 @@
 
 [Going Further](#going-further)
 
-# **Introduction and Lab Objectives** {#introduction-and-lab-objectives}
+# **Introduction and Lab Objectives**
 
-Welcome to the second lab\! We will continue to use Amazon Web Services for our labs.
+Welcome to the second lab! We will continue to use Amazon Web Services for our labs.
 
 Objectives for this lab:
 
@@ -52,9 +52,9 @@ What we will test when you ask the lab to be graded with the **`e11`** command:
 
 ## **Building on Lab1**
 
-This lab builds on the EC2 instance that was created in Lab \#1. If you stopped it, now is a good time to restart it and re-register it (using “**`e11 register`**”). If you terminated it, please recreate the instance and re-run the installer script, then re-register it with the E11 course management system.
+This lab builds on the EC2 instance that was created in Lab #1. If you stopped it, now is a good time to restart it and re-register it (using “**`e11 register`**”). If you terminated it, please recreate the instance and re-run the installer script, then re-register it with the E11 course management system.
 
-## **Getting Started — First Read The Docs\!**
+## **Getting Started — First Read The Docs!**
 
 This assignment assumes some familiarity with HTTP, TLS, SQL and Python. We are providing you with these resources that you might want to read first:
 
@@ -64,11 +64,11 @@ This assignment assumes some familiarity with HTTP, TLS, SQL and Python. We are 
 
 # Verify and Update your inbound rules.
 
-It’s possible that you created your instance with restrictive inbound rules on its firewall. If you created the instance in Lab \#1 without checking the boxes for “Allow inbound HTTP” and “Allow inbound HTTPS,” then Lab \#2 won’t work for you.
+It’s possible that you created your instance with restrictive inbound rules on its firewall. If you created the instance in Lab #1 without checking the boxes for “Allow inbound HTTP” and “Allow inbound HTTPS,” then Lab #2 won’t work for you.
 
 So right now, you should check your instance’s inbound rules by selecting in the EC2 control panel and inspecting the inbound rules of the security group that is used by the instance. These rules only allow inbound SSH.
 
-You can view these rules by visiting EC2 \> Security Groups, and selecting the security group that likely has the words “launch-wizard” within. You will see a screen similar to the following:
+You can view these rules by visiting EC2 > Security Groups, and selecting the security group that likely has the words “launch-wizard” within. You will see a screen similar to the following:
 
 ![][image2]
 
@@ -80,7 +80,7 @@ If that’s what you see, you will need to add permissions for HTTP and HTTPS. Y
 
 ![][image3]
 
-Click the “Add Rule” and add an inbound rule to allow inbound HTTP (port 80\) with the Source of any IP address (0.0.0.0/0).
+Click the “Add Rule” and add an inbound rule to allow inbound HTTP (port 80) with the Source of any IP address (0.0.0.0/0).
 
 Now click "Add Rule" a second time and add a second inbound rule to allow inbound HTTPS (port 443), again with a source of any IP address (0.0.0.0/0). Your inbound rules will then look like this:
 
@@ -90,13 +90,13 @@ Now click “Save rules:”
 
 ![][image5]
 
-That’s better\!
+That’s better!
 
 # **Set your instance’s hostname.**
 
 Before proceeding, make sure that you have your *smashedemail* on hand. Likely, you received a prior email from us with the subject line “CSCI E-11 Update: New DNS records created for”, etc. Your *smashedemail* will appear within the “Hostname” field in that email. You can also find it on the [CSCI E-11 dashboard](https://csci-e-11.org/).
 
-It’s now time to configure your instance to use that hostname\!
+It’s now time to configure your instance to use that hostname!
 
 Connect to your instance and type this command:
 
@@ -106,7 +106,7 @@ Connect to your instance and type this command:
 
 `$` **`man hostnamectl`**
 
-We’ve noticed some problems  with the ssh server after changing the hostname, so you should now restart the ssh server as a preventative measure:
+We’ve noticed some problems with the ssh server after changing the hostname, so you should now restart the ssh server as a preventative measure:
 
 `$` **`sudo systemctl restart ssh`**
 
@@ -116,7 +116,7 @@ Verify that the DNS hostname for your instance has been created by going to anot
 
 You should see something like this:
 
-```
+```console
 $ nslookup smashedemail.csci-e-11.org
 Server:		127.0.0.53
 Address:	127.0.0.53#53
@@ -130,13 +130,13 @@ The first two lines of the command’s output indicate that we are using the DNS
 
 The second block is the DNS lookup of the host. It says `Non-authoritative answer` because the response came from a server that is not the authoritative server for the [`csci-e-11.org`](http://csci-e-11.org) domain. Here the Address should match the IPv4 address of your instance.
 
-# **Install the nginx web server** {#install-the-nginx-web-server}
+# **Install the nginx web server**
 
 Type this command on your server to install the nginx web server:
 
 `$` **`sudo apt -y install nginx`**
 
-The nginx is a lightweight, “modern” web server that was publicly released in 2004\. It is open source. It is now maintained by F5. You can learn more about nginx at [Nginx \- Wikipedia](https://en.wikipedia.org/wiki/Nginx). Another widely used webserver is the Apache web server.
+The nginx is a lightweight, “modern” web server that was publicly released in 2004. It is open source. It is now maintained by F5. You can learn more about nginx at [Nginx - Wikipedia](https://en.wikipedia.org/wiki/Nginx). Another widely used webserver is the Apache web server.
 
 # **Test nginx on port 80 (not secure)**
 
@@ -146,7 +146,7 @@ From the command line, type:
 
 You should see something like:
 
-```
+```console
 ubuntu@ip-172-31-33-13:~$ curl localhost:80
 <!DOCTYPE html>
 <html>
@@ -184,17 +184,17 @@ If you are using a modern web browser, you may get a security warning like this:
 
 ![][image6]
 
-If so, click “Continue to site.” You should see the message “Welcome to nginx\! If you see this page, the nginx web server is successfully installed and working. Further configuration is required” in your web browser.
+If so, click “Continue to site.” You should see the message “Welcome to nginx! If you see this page, the nginx web server is successfully installed and working. Further configuration is required” in your web browser.
 
 Since you are the site owner, you will now upgrade your site to HTTPS.
 
-# **Upgrading nginx to use a TLS certificate from Let’s Encrypt** {#upgrading-nginx-to-use-a-tls-certificate-from-let’s-encrypt}
+# **Upgrading nginx to use a TLS certificate from Let’s Encrypt**
 
 We will use the Let’s Encrypt `certbot` to install and manage the TLS (Transport Layer Securityh) certificate on the nginx server.
 
 nginx stores its configuration files in the directory `/etc/nginx`. Let’s look at them:
 
-```
+```console
 ubuntu@ip-172-31-14-166:~$ ls -lF /etc/nginx/
 total 68
 drwxr-xr-x 2 root root 4096 May 27 03:28 conf.d/
@@ -220,7 +220,7 @@ The `root root` on every line means that the file is owned by the `root` user (t
 
 Pay attention to the `-lF`
 
-* `-` — The hyphen character tells the `ls` command that options will follow
+* `-` — The hyphen character tells the `ls` command that options will follow.
 * `l` — The `l` tells the `ls` command to provide a "long" directory listing.
 * `F` — The `F` says that directories should end with a `/`.
 
@@ -230,7 +230,7 @@ The web server can manage multiple websites on the same AWS instance. Sites are 
 
 Initially there is only the default website:
 
-```
+```console
 ubuntu@ip-172-31-14-166:~$ ls -lF /etc/nginx/sites-available/
 total 4
 -rw-r--r-- 1 root root 2412 Nov 30  2023 default
@@ -239,7 +239,7 @@ ubuntu@ip-172-31-14-166:~$
 
 And it is enabled:
 
-```
+```console
 ubuntu@ip-172-31-14-166:~$ ls -lF /etc/nginx/sites-enabled/
 total 0
 lrwxrwxrwx 1 root root 34 Aug 13 20:46 default -> /etc/nginx/sites-available/default
@@ -248,13 +248,13 @@ ubuntu@ip-172-31-14-166:~$
 
 The `->` means that the name `default` in the directory `/etc/nginx/sites-enabled/` is a symbolic link that points to the file `/etc/nginx/sites-available/default.`
 
-All of the `nginx` configuration files are kept in the `/etc/nginx/sites-available` directory; they are enabled when a symbolic link is placed in the `/etc/nginx/sites-enabled` directory.  Confused? Read [Symbolic link \- Wikipedia](https://en.wikipedia.org/wiki/Symbolic_link)
+All of the `nginx` configuration files are kept in the `/etc/nginx/sites-available` directory; they are enabled when a symbolic link is placed in the `/etc/nginx/sites-enabled` directory.  Confused? Read [Symbolic link - Wikipedia](https://en.wikipedia.org/wiki/Symbolic_link)
 
 Look at the contents of the file `/etc/nginx/sites-available/default`:
 
 `$` **`cat /etc/nginx/sites-available/default`**
 
-**BEFORE YOU DO ANYTHING ELSE, MAKE A BACKUP OF THIS FILE\!**
+**BEFORE YOU DO ANYTHING ELSE, MAKE A BACKUP OF THIS FILE!**
 
 `$` **`sudo cp /etc/nginx/sites-available/default /etc/nginx/sites-available/default.bak`**
 
@@ -296,7 +296,7 @@ Look to see how certbot modified your configuration file:
 
 The `certbot.timer` service will automatically check your certificates twice a day and renew them as necessary.
 
-# **Create a simple website** {#create-a-simple-website}
+# **Create a simple website**
 
 When `nginx` serves static web pages, what is happening behind the scenes is this:
 
@@ -308,7 +308,7 @@ When `nginx` serves static web pages, what is happening behind the scenes is thi
 
 In the default configuration file, the root and index directives looks like this:
 
-```
+```nginx
 root /var/www/html;
 
 index index.html index.htm index.nginx-debian.html;
@@ -318,12 +318,12 @@ Thus, when you access your webserver, the file `/var/www/html/index.nginx-debian
 
 You will now create two web files:
 
-```
+```text
 /var/www/html/public.html
 /var/www/html/confidential/confidential.html
 ```
 
-By default, the `/var/www/html` directory is owned by `root` — that is, the superuser. We can see these directories but we cannot add files to them without using the `sudo` command. Below, we will use the `sudo` command to change the ownership of this directory to the `ubuntu` user — that is, the same user that we are logged in as:
+By default, the `/var/www/html` directory is owned by `root` — that is, the superuser. We can see these directories but we cannot add files to them without using the `sudo` command. Below, we will use the `sudo` command to change the ownership of this directory to the `ubuntu` user — that is, the same user that we are logged in as:
 
 `$` **`sudo chown -R ubuntu /var/www/html/`**
 
@@ -335,19 +335,19 @@ We have also given you two files that you can use as a starter point. You can in
 
 `$` **`cp $HOME/course/lab2/confidential/confidential.html /var/www/html/confidential/`**
 
-These `cp` commands will fail if you have not changed the ownership of the directory with the chown command above\!
+These `cp` commands will fail if you have not changed the ownership of the directory with the chown command above!
 
-# **Verify that your web pages are visible** {#verify-that-your-web-pages-are-visible}
+# **Verify that your web pages are visible**
 
-This is the easy part\! Go to these two URLs and verify that both of your web pages are visible:
+This is the easy part! Go to these two URLs and verify that both of your web pages are visible:
 
 [https://*smashedemail*.csci-e-11.org/public.html](https://smashedemail.csci-e-11.org/public.html)
 
 [https://*smashedemail*.csci-e-11.org/confidential/confidential.html](https://smashedemail.csci-e-11.org/confidential/confidential.html)
 
-Oh wait\! We want the data in the `confidential/` directory to be password-protected\!
+Oh wait! We want the data in the `confidential/` directory to be password-protected!
 
-# **Get an A: Fix your app** {#get-an-a:-fix-your-app}
+# **Get an A: Fix your app**
 
 Now your goal is to password-protect the `confidential/` directory so that it can only be read using a username/password.
 
@@ -362,7 +362,6 @@ Here’s how you will do it:
    `$` **`sudo apt install apache2-utils`**
 
 
-
 2. You will create the password file `/home/web-passwords` with the username `student` and the password `secret`.  The command you use will look like this:
 
    `$` **`sudo htpasswd -c /home/web-passwords`**
@@ -371,14 +370,14 @@ Here’s how you will do it:
 
    `$` **`man htpasswd`**
 
-   (Question: Why does doc warn so strenuously against using the \-b option? Hint: It’s not just because someone might be looking over your shoulder as you type the password.)
+   (Question: Why does doc warn so strenuously against using the -b option? Hint: It’s not just because someone might be looking over your shoulder as you type the password.)
 
 3. You will modify the configuration file `/etc/nginx/sites-available/default` to protect the `location` `/confidential`. Do this by adding these lines:
 
-   ```
+   ```nginx
    location /confidential {
-            auth_basic "CSCI E-11";
-            auth_basic_user_file /home/web-passwords;
+       auth_basic "CSCI E-11";
+       auth_basic_user_file /home/web-passwords;
    }
    ```
 
@@ -399,7 +398,6 @@ Here’s how you will do it:
    `$` **`sudo chmod 755 /home/web-passwords`**
 
 
-
 You will find instructions for how to set up the password-protected directory here:
 
 * [Restricting Access with HTTP Basic Authentication | NGINX Documentation](https://docs.nginx.com/nginx/admin-guide/security-controls/configuring-http-basic-authentication/)
@@ -410,9 +408,8 @@ Once you have completed your task, go back to the two URLs and verify that the f
 
 [https://*smashedemail*.csci-e-11.org/confidential/confidential.html](https://smashedemail.csci-e-11.org/confidential/confidential.html)
 
-##
 
-## **If you have problems, here are some commands you can type:** {#if-you-have-problems,-here-are-some-commands-you-can-type:}
+## **If you have problems, here are some commands you can type:**
 
 test the configuration of the nginx web server with:
 
@@ -430,13 +427,13 @@ Look the nginx service log with:
 
 `$` **`sudo journalctl -u nginx -f`**
 
-# **Getting Automated Help** {#getting-automated-help}
+# **Getting Automated Help**
 
 The `e11` command can find basic problems with this lab with this command:
 
 `$` **`e11 check lab2`**
 
-# **Getting Graded** {#getting-graded}
+# **Getting Graded**
 
 You can request grading of your instance using the `e11 grade` command:
 
@@ -444,7 +441,7 @@ You can request grading of your instance using the `e11 grade` command:
 
 You can run the `grade` command as many times as you want. The highest grade is the one that we will export to Canvas. We will record your highest grade in Canvas the week after the lab is due.
 
-# **Going Further** {#going-further}
+# **Going Further**
 
 In this lab we set up a web server to serve static web pages.
 
@@ -464,7 +461,7 @@ The `php8.3-fpm` program will run until your Ubuntu 26.04 instance shuts down. I
 
 You would then add this block to the webserver’s default file to enable PHP processing on files ending `.php`:
 
-```
+```nginx
 location ~ \.php$ {
     include snippets/fastcgi-php.conf;
     fastcgi_pass unix:/var/run/php/php8.3-fpm.sock;
@@ -473,9 +470,9 @@ location ~ \.php$ {
 }
 ```
 
-Ask yourself — what security concerns would you have if PHP were running?
+Ask yourself — what security concerns would you have if PHP were running?
 
-**(If you do enable PHP, be sure to turn it off — reportedly it breaks the grader\!)**
+**(If you do enable PHP, be sure to turn it off — reportedly it breaks the grader!)**
 
 [image1]: <images/2-logo.png>
 [image2]: <images/2-securitygroup.png>

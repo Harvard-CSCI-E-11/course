@@ -2,19 +2,19 @@
 
 # **CSCI E-11: Artificial Intelligence, the Internet-of-Things, and Cybersecurity** **Harvard Extension School** **Spring 2027**
 
-# **Lab \#3 \- Lookup Grades — A simple database-driven web app written in python**
+# **Lab #3 - Lookup Grades — A simple database-driven web app written in python**
 
 [Introduction and Lab Objectives](#introduction-and-lab-objectives)
 
 [Building on Lab 2](#building-on-lab-2)
 
-[Getting Started — First Read The Docs\!](#getting-started-—-first-read-the-docs!)
+[Getting Started — First Read The Docs!](#getting-started--first-read-the-docs)
 
 [Add Another Name to Your TLS certificate](#add-another-name-to-your-tls-certificate)
 
 [Expanding your certificate](#expanding-your-certificate)
 
-[uv: A modern Python package manager](#uv:-a-modern-python-package-manager)
+[uv: A modern Python package manager](#uv-a-modern-python-package-manager)
 
 [Making uv work with lab 3](#making-uv-work-with-lab-3)
 
@@ -22,7 +22,7 @@
 
 [Running a flask application from gunicorn](#running-a-flask-application-from-gunicorn)
 
-[Understanding the difference between “start” and “enable”](#understanding-the-difference-between-“start”-and-“enable”)
+[Understanding the difference between “start” and “enable”](#understanding-the-difference-between-start-and-enable)
 
 [Setting up the nginx reverse proxy](#setting-up-the-nginx-reverse-proxy)
 
@@ -44,24 +44,24 @@
 
 [Learn about Prepared Statements](#learn-about-prepared-statements)
 
-[Get an A: Fix your app](#get-an-a:-fix-your-app)
+[Get an A: Fix your app](#get-an-a-fix-your-app)
 
 [Using the e11 command](#using-the-e11-command)
 
 [Going Further](#going-further)
 
-# **Introduction and Lab Objectives** {#introduction-and-lab-objectives}
+# **Introduction and Lab Objectives**
 
-Welcome to the third lab\! We will continue to use Amazon Web Services for our labs.
+Welcome to the third lab! We will continue to use Amazon Web Services for our labs.
 
 Objectives for this lab:
 
 * Add a second website to your web server.
-* Certificate \- Expand your Let’s Encrypt certificate to include a second website.
-* uv \- Set up the Python environment
-* Flask \- Install Flask to allow for applications to run on your web server.
+* Certificate - Expand your Let’s Encrypt certificate to include a second website.
+* uv - Set up the Python environment
+* Flask - Install Flask to allow for applications to run on your web server.
 * Add a Reverse Proxy to allow your one server to host multiple websites
-* Deploy a simple application that performs a simple database lookup. **NOTE:** The code we give you contains an SQL injection vulnerability\! (You have to fix it.)
+* Deploy a simple application that performs a simple database lookup. **NOTE:** The code we give you contains an SQL injection vulnerability! (You have to fix it.)
 
 What will be graded by e11:
 
@@ -70,9 +70,9 @@ What will be graded by e11:
 * The database-driven application running
 * The SQL injection vulnerability corrected
 
-# **Building on Lab 2** {#building-on-lab-2}
+# **Building on Lab 2**
 
-This assignment builds on the instance created in Lab 1 and 2\. If you stopped it, now is a good time to restart it. If you terminated the instance please create a new one and re-run the installer and re-register the server with the E11 course management system.
+This assignment builds on the instance created in Lab 1 and 2. If you stopped it, now is a good time to restart it. If you terminated the instance please create a new one and re-run the installer and re-register the server with the E11 course management system.
 
 In Lab 2 we created a TLS certificate for *smashedemail.csci-e-11.org* and added support for that certificate to the nginx web server.
 
@@ -82,9 +82,9 @@ Lab 3 builds upon Lab 2, but you will find new files in the [lab3 folder of the 
 
 * `lab3/README.md` — describes some of what’s different
 
-* `lab3/lab3.service-simple_flask_application` — A Linux service for your first flask application that serves the application on port 8003\.
+* `lab3/lab3.service-simple_flask_application` — A Linux service for your first flask application that serves the application on port 8003.
 
-* `lab3/lab3.service-student_server` — A Linux service for your second flask application that also serves the application on port 8003\. You can only run one server at a time\!
+* `lab3/lab3.service-student_server` — A Linux service for your second flask application that also serves the application on port 8003. You can only run one server at a time!
 
 * `lab3/lab3-nginx-patch` — The changes you will make to the nginx configuration file to pass through requests to the gunicorn server running on port 8003
 
@@ -92,29 +92,29 @@ Lab 3 builds upon Lab 2, but you will find new files in the [lab3 folder of the 
 
 * `lab3/student_server.py` —The student server
 
-# **Getting Started — First Read The Docs\!** {#getting-started-—-first-read-the-docs!}
+# **Getting Started — First Read The Docs!**
 
 This assignment assumes some familiarity with HTTP, TLS, SQL and Python. We are providing you with these resources that you might want to read first:
 
 Python uv and Flask:
 
-* [Introduction | Documentation | uv \- Python dependency management and packaging made easy](https://docs.astral.sh/uv/)
+* [Introduction | Documentation | uv - Python dependency management and packaging made easy](https://docs.astral.sh/uv/)
 * [Flask](https://flask.palletsprojects.com/en/stable/)
 
 Using nginx and gunicorn to serve a python application over HTTP:
 
 * [NGINX Reverse Proxy | NGINX Documentation](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/)
-* [Deploying Gunicorn \- Nginx Configuration](https://docs.gunicorn.org/en/latest/deploy.html)
+* [Deploying Gunicorn - Nginx Configuration](https://docs.gunicorn.org/en/latest/deploy.html)
 
 Docs about SQL Injection:
 
 * [xkcd: Exploits of a Mom](https://xkcd.com/327/)
-* [327: Exploits of a Mom \- explain xkcd](https://www.explainxkcd.com/wiki/index.php/327:_Exploits_of_a_Mom)
-* [SQL injection \- Wikipedia](https://en.wikipedia.org/wiki/SQL_injection)
+* [327: Exploits of a Mom - explain xkcd](https://www.explainxkcd.com/wiki/index.php/327:_Exploits_of_a_Mom)
+* [SQL injection - Wikipedia](https://en.wikipedia.org/wiki/SQL_injection)
 
 Try out SQL injection attacks here: [SQL Injection (W3Cshools)](https://www.w3schools.com/sql/sql_injection.asp)
 
-# **Add Another Name to Your TLS certificate** {#add-another-name-to-your-tls-certificate}
+# **Add Another Name to Your TLS certificate**
 
 In Lab 2 you set the hostname of your instance to be *smashedemail*.csci-e-11.org, where  *smashedemail* is somehow related to your email address.
 
@@ -122,17 +122,17 @@ However, when we created that DNS name for you in the csci-e-11.org domain, for 
 
 *smashedemail*.csci-e-11.org
 
-*smashedemail*\-lab1.csci-e-11.org
+*smashedemail*-lab1.csci-e-11.org
 
-*smashedemail*\-lab2.csci-e-11.org
+*smashedemail*-lab2.csci-e-11.org
 
-*smashedemail*\-lab3.csci-e-11.org
+*smashedemail*-lab3.csci-e-11.org
 
-*smashedemail*\-lab4.csci-e-11.org
+*smashedemail*-lab4.csci-e-11.org
 
-*smashedemail*\-lab5.csci-e-11.org
+*smashedemail*-lab5.csci-e-11.org
 
-*smashedemail*\-lab6.csci-e-11.org
+*smashedemail*-lab6.csci-e-11.org
 
 Each of these DNS entries have the same IP address. You will now configure your web server so that it serves different pages for each domain name. These domain names are sometimes called “virtual hosts” because they are not all different physical hosts. We will now configure the webserver so support these four additional virtual hosts, and then tell the Let’s Encrypt certbot to give each one its own public key server certificate.
 
@@ -158,7 +158,7 @@ The first thing you need to do now is to extend the certificate to include the n
 
 You will find some files to help you get started installed at /home/ubuntu/course/lab3/.
 
-## **Expanding your certificate** {#expanding-your-certificate}
+## **Expanding your certificate**
 
 The openssl command allows you to perform many cryptographic operations from the command line.
 
@@ -166,9 +166,9 @@ Below, we use the command to examine the server certificate. Try this example wi
 
 `$` **`openssl s_client -host sgarfinkelfas.csci-e-11.org -port 443 </dev/null | openssl x509 -noout -text`**
 
-You will see output similar to the following. Your certificate will have slightly different values, of course\!
+You will see output similar to the following. Your certificate will have slightly different values, of course!
 
-```
+```text
 depth=2 C = US, O = Internet Security Research Group, CN = ISRG Root X1
 verify return:1
 depth=1 C = US, O = Let's Encrypt, CN = E5
@@ -257,13 +257,13 @@ Now look at the options that the certbot command gives you:
 
 `$` **`certbot -h`**
 
-You will see that you want to use the certbot \-d command to specify both the old and the new domain names:
+You will see that you want to use the certbot -d command to specify both the old and the new domain names:
 
 `$` **`sudo certbot -d smashedemail.csci-e-11.org -d smashedemail-lab3.csci-e-11.org`**
 
 You should see output that looks like this:
 
-```
+```console
 $ sudo certbot -d sgarfinkelfas.csci-e-11.org -d sgarfinkelfas-lab3.csci-e-11.org
 Saving debug log to /var/log/letsencrypt/letsencrypt.log
 
@@ -313,11 +313,13 @@ Now look at the default file:
 
 You will see that there are five blocks that begin with this line:
 
+```nginx
 server {
+```
 
 Each of these blocks is a server control block:
 
-* The first creates the default server that listens on port 80\.
+* The first creates the default server that listens on port 80.
 * The second creates the TLS server on port 443 with the name [smashedemail.csci-e-11.org](http://sgarfinkelfas.csci-e-11.org).
 * The third creates a server on port 80 for the name [smashedemail.csci-e-11.org](http://sgarfinkelfas.csci-e-11.org) that redirects to [https://smashedemail.csci-e-11.org/](https://sgarfinkelfas.csci-e-11.org/)
 * The fourth creates a TLS server on port 443 with the name [smashedemail-lab3.csci-e-11.org](http://sgarfinkelfas-lab3.csci-e-11.org).
@@ -331,22 +333,21 @@ Restart the nginx webserver and test your certificate:
 
 Now use **openssl** to look at the certificate again and you will see that there are two names:
 
-```
+```text
 X509v3 Subject Alternative Name:
     DNS:smashedemail-lab3.csci-e-11.org, DNS:smashedemail.csci-e-11.org
 ```
 
 Restart your web browser and go to the website. You should see the same web page, but the certificate error should be gone. (If you had previously “clicked through” the security warning via the *Advanced* button, subsequent accesses might not repeat the full-page warning, but rather display a small *Not secure* or similar tag near the URL. You should not be seeing that now, either.)l
 
-#
 
-# **uv: A modern Python package manager** {#uv:-a-modern-python-package-manager}
+# **uv: A modern Python package manager**
 
 We use [uv](https://docs.astral.sh/uv/) to install each lab’s locked Python dependencies in a virtual environment named `.venv` inside that lab directory. The course installer installs uv. The leading dot hides `.venv` from a normal `ls`; use `ls -la` to see it.
 
-## **Making uv work with lab 3** {#making-uv-work-with-lab-3}
+## **Making uv work with lab 3**
 
-The uv projects for this class are all set up, but you do need to activate the environments. To get started with lab 3, type these commands. (At the end of the second and third lines are comments, introduced by the comment character \#. These are present for your benefit; you do not need to type them.)
+The uv projects for this class are all set up, but you do need to activate the environments. To get started with lab 3, type these commands. (At the end of the second and third lines are comments, introduced by the comment character #. These are present for your benefit; you do not need to type them.)
 
 `$` **`cd ~/course/lab3`**
 
@@ -354,18 +355,18 @@ The uv projects for this class are all set up, but you do need to activate the e
 
 `$` **`source .venv/bin/activate`** `# activate the virtual environment, setting PATH and prompt`
 
-# **Running a simple Flask application from the command line** {#running-a-simple-flask-application-from-the-command-line}
+# **Running a simple Flask application from the command line**
 
 Flask is a framework for creating Python web applications. It is widely used. You can learn about it here: [Flask](https://flask.palletsprojects.com/en/stable/)
 
 In the lab3 directory we have given you two simple flask applications:
 
-* simple\_flask\_application.py — prints **Hello from Flask\!** in the web browser
-* student\_database.py — A simple web-based application for searching a student database in a local SQLite web server.
+* simple_flask_application.py — prints **Hello from Flask!** in the web browser
+* student_database.py — A simple web-based application for searching a student database in a local SQLite web server.
 
 Here are the contents of the simple flask application:
 
-```
+```python
 # simple_flask_application.py
 #
 from flask import Flask
@@ -382,7 +383,7 @@ if __name__ == '__main__':
 ################
 ```
 
-That’s pretty simple\! The @app.route('/') statement routes a single web page (called “/”) and makes it display the HTML snippet.
+That’s pretty simple! The @app.route('/') statement routes a single web page (called “/”) and makes it display the HTML snippet.
 
 We can run this application from the Linux command line using this command:
 
@@ -390,15 +391,15 @@ We can run this application from the Linux command line using this command:
 
 Now, in another window (which you can open by doing another *Connect* from AWS), you can test the application with the curl command, which fetches a URL and displays the results:
 
-```
+```console
 $ curl http://localhost:8003/
 <h1>Hello from Flask!</h1>
 $
 ```
 
-One of the main uses of curl is for debugging. For example, we can view the full HTTP headers by adding the \-D \- option.:
+One of the main uses of curl is for debugging. For example, we can view the full HTTP headers by adding the -D - option.:
 
-```
+```console
 $ curl -D - http://localhost:8003/
 HTTP/1.1 200 OK
 Server: Werkzeug/3.1.3 Python/3.12.3
@@ -441,7 +442,7 @@ Now we need to set up the gunicorn server:
 
 Before you go on, type ^C  (control-C) in the window where Flask is running so that the program exits:
 
-```
+```console
 $ flask --debug --app simple_flask_application:app run --reload --port=8003
  * Serving Flask app 'simple_flask_application:app'
  * Debug mode: on
@@ -454,7 +455,7 @@ Press CTRL+C to quit
 ^C$
 ```
 
-# **Running a flask application from gunicorn** {#running-a-flask-application-from-gunicorn}
+# **Running a flask application from gunicorn**
 
 Gunicorn (which apparently stands for “[green unicorn](https://en.wikipedia.org/wiki/Gunicorn)”) is an application server for Python applications. It is a production server, meaning that it can handle a heavy load. In this section, you will create a new service on your Linux instance that will run the lab3 server with gunicorn in the background whenever your server is running.
 
@@ -462,7 +463,7 @@ Let’s set it up.
 
 In this section we will be using the following files in the lab3 folder:
 
-```
+```text
 -rw-rw-r-- 1 ubuntu ubuntu   456 Aug 14 23:55 lab3.service-simple_flask_application
 -rw-rw-r-- 1 ubuntu ubuntu   456 Aug 14 23:55 lab3.service-student_server
 -rw-rw-r-- 1 ubuntu ubuntu   239 Aug 14 23:19 simple_flask_application.py
@@ -474,15 +475,15 @@ There are other files as well in this directory, but you can ignore them for now
 
 We have given you two files whose names start with lab3.service:
 
-lab3.service-simple\_flask\_application — This file contains the gunicorn command line for serving the application out of the file simple\_flask\_application.py.You will use this file first.
+lab3.service-simple_flask_application — This file contains the gunicorn command line for serving the application out of the file simple_flask_application.py.You will use this file first.
 
-lab3.service-student\_server — This file contains the gunicorn command line for serving the application out of the file student\_server.py. You will use this file second.
+lab3.service-student_server — This file contains the gunicorn command line for serving the application out of the file student_server.py. You will use this file second.
 
 In order for Ubuntu 26.04 to run your server as a service (as opposed to from the command line), you need to copy the appropriate file to the location /etc/systemd/system/lab3.service and then start the service. We gave you two versions of this file so that you will not need to edit it.
 
-Here are the contents of the file lab3.service-simple\_fask\_application:
+Here are the contents of the file lab3.service-simple_fask_application:
 
-```
+```ini
 ### install in /etc/systemd/system/lab3.service
 ### then run:
 ###  sudo systemctl daemon-reload
@@ -510,7 +511,7 @@ Once installed, this service will:
 * Run gunicorn, have it bind to port 8003, run the server at the app entry point, and reload the application whenever any of its source files are changed.
 * Restart gunicorn every second if it crashes (useful if you have a typo that you then fix.)
 
-***Also note — Once you have the gunicorn service running, you can no longer run the flask application on the command line with port 8003, because that port will now be in use\!***
+***Also note — Once you have the gunicorn service running, you can no longer run the flask application on the command line with port 8003, because that port will now be in use!***
 
 Install and run the service with these commands:
 
@@ -540,7 +541,7 @@ However, hopefully you don’t have any errors, and you see something like this:
 
 You can now use the curl command:
 
-```
+```console
 $ curl -D - http://localhost:8003/
 HTTP/1.1 200 OK
 Server: gunicorn
@@ -554,9 +555,9 @@ Content-Length: 27
 
 Notice that this time, the header has this line: Server: gunicorn.
 
-(In case you are wondering, we are using port 8003 because this is lab \#3. Each lab will have its own port number.)
+(In case you are wondering, we are using port 8003 because this is lab #3. Each lab will have its own port number.)
 
-# **Understanding the difference between “start” and “enable”** {#understanding-the-difference-between-“start”-and-“enable”}
+# **Understanding the difference between “start” and “enable”**
 
 On Linux systems like Ubuntu 26.04, services can be started or stopped, and they can separately be enabled or disabled.
 
@@ -568,13 +569,13 @@ systemctl enable *servicename* — This tells Ubuntu 26.04 to run the service a
 
 systemctl disable *servicename* — This tells Ubuntu 26.04 not to run the service automatically when the instance boots up.
 
-In this course, we ask that you start the lab service while you are working on the lab and then stop the lab service when you have completed the lab. It's important to stop the service because every running service takes memory, and we are having you use very small virtual machines. If you left all of the services for all of the labs running, your instance would run out of memory\!
+In this course, we ask that you start the lab service while you are working on the lab and then stop the lab service when you have completed the lab. It's important to stop the service because every running service takes memory, and we are having you use very small virtual machines. If you left all of the services for all of the labs running, your instance would run out of memory!
 
 In this course, we do not want you to enable the lab services. If you have a significant bug in your lab service, it might prevent your machine from running properly. If your service is enabled, then when you reboot your instance, it will automatically start up. This could make it very difficult for you to recover the instance in those circumstances.
 
 (It would still be possible, but it would be so difficult that we would recommend that you create a new instance. What you would do to recover an instance in this situation is boot the instance in single-user mode and disable the service, or mount the instance’s root disk from another instance.)
 
-# **Setting up the nginx reverse proxy** {#setting-up-the-nginx-reverse-proxy}
+# **Setting up the nginx reverse proxy**
 
 At this point the gunicorn server is starting automatically and serving the simple application.
 
@@ -588,23 +589,23 @@ When nginx is set up as a reverse proxy, here’s what happens:
 
 This is done by adding commands to the location block within the server block for the server block that is listening the virtual host.
 
-Let’s do this now\!
+Let’s do this now!
 
 Edit the file /etc/nginx/sites-available/default on your system with your editor of choice:
 
 `$` **`sudo nano /etc/nginx/sites-available/default`**
 
-\-or-
+-or-
 
 `$` **`sudo vi /etc/nginx/sites-available/default`**
 
-\-or-
+-or-
 
 `$` **`sudo emacs /etc/nginx/sites-available/default`**
 
 Look for the server section that has your lab3 certificate. To ensure you’re editing the correct section, match the last few lines below, up to and including the closing brace. Within that server section, you will replace the `location /` block.
 
-```
+```nginx
 server {
 
         # SSL configuration
@@ -663,11 +664,11 @@ server {
 }
 ```
 
-**(Don’t enable PHP — Users have reported that this breaks the grader\!)**
+**(Don’t enable PHP — Users have reported that this breaks the grader!)**
 
 Here is the new code to substitute for the `location /` block above:
 
-```
+```nginx
 location / {
     proxy_pass http://127.0.0.1:8003;
     proxy_http_version 1.1;
@@ -687,7 +688,7 @@ location / {
 
 Test the configuration:
 
-```
+```console
 $ sudo nginx -t
 nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
 nginx: configuration file /etc/nginx/nginx.conf test is successful
@@ -702,13 +703,13 @@ Finally, connect to your lab3 virtual host to verify that the simple flask appli
 
 **![][image6]**
 
-# **Creating a Student Database and Installing the Vulnerable Database Application** {#creating-a-student-database-and-installing-the-vulnerable-database-application}
+# **Creating a Student Database and Installing the Vulnerable Database Application**
 
 Now we are going to install a web application on your instance that is susceptible to an SQL injection attack.
 
 The server is vulnerable to an SQL injection attack because it does not use prepared SQL statements. [SQLite3 offers prepared statements](https://stackoverflow.com/questions/48587659/does-pythons-sqlite3-module-support-prepared-statements/48587835), and later in this lab you will fix your program to use them. But first we’re going to see if anyone tries to exploit your application after you publicize it.
 
-## **The Right Starting Place** {#the-right-starting-place}
+## **The Right Starting Place**
 
 Make sure you are in the correct directory by executing:
 
@@ -718,15 +719,15 @@ Then, activate the uv environment:
 
 `$` **`source .venv/bin/activate`**
 
-## **Creating the student database** {#creating-the-student-database}
+## **Creating the student database**
 
-We’ve given you a program called [student\_data.py](https://github.com/Harvard-CSCI-E-11/spring27/blob/main/lab3/student_data.py) that creates a database of fake student data using the [Faker](https://pypi.org/project/Faker/) python package and returns a connection to the open database. You can run this program using to see the fake data:
+We’ve given you a program called [student_data.py](https://github.com/Harvard-CSCI-E-11/spring27/blob/main/lab3/student_data.py) that creates a database of fake student data using the [Faker](https://pypi.org/project/Faker/) python package and returns a connection to the open database. You can run this program using to see the fake data:
 
 `(lab3-py3.14) ubuntu@smashedmeail:~/course/lab3$` **`python student_data.py`**
 
 The data is stored in a local SQLite3 database called students.db:
 
-```
+```console
 ubuntu@smashedemail:~/course/lab3$ ls -l students.db
 -rw-r--r-- 1 ubuntu ubuntu 16384 Aug 15 23:22 students.db
 ubuntu@smashedemail:~/course/lab3$
@@ -734,7 +735,7 @@ ubuntu@smashedemail:~/course/lab3$
 
 Test to make sure you created some records. Our results are shown below:
 
-```
+```console
 $ sudo apt install sqlite3
 $ echo -e ".mode column \n select * from students limit 5;" | sqlite3 students.db
 name            email                           student_id  gpa   sat
@@ -748,15 +749,15 @@ Adam Johnson    richard40@brewer.com            S55892      2.03  1593
 
 (Of course, your students will be different, as these are randomly generated.)
 
-This is a pipeline: the SQL commands .mode column and select \* from students limit 5; are output by the echo command (\-e means interpret escape characters) and then sent to the standard input of the sqlite3 command, which runs the commands.
+This is a pipeline: the SQL commands .mode column and select \* from students limit 5; are output by the echo command (-e means interpret escape characters) and then sent to the standard input of the sqlite3 command, which runs the commands.
 
 Write down a few of the student ID numbers. You will need them in the next step.
 
-## **Installing the vulnerable app** {#installing-the-vulnerable-app}
+## **Installing the vulnerable app**
 
-The vulnerable app is stored in the file /home/ubuntu/course/lab3/student\_server.py.
+The vulnerable app is stored in the file /home/ubuntu/course/lab3/student_server.py.
 
-First, we need to change the lab3.service file so that gunicorn will run the file student\_server.py instead of simple\_flask\_application.py:
+First, we need to change the lab3.service file so that gunicorn will run the file student_server.py instead of simple_flask_application.py:
 
 `$` **`sudo cp ~/course/lab3/lab3.service-student_server /etc/systemd/system/lab3.service`**
 
@@ -774,11 +775,11 @@ If you have problems, you can use this command to view the last 100 log lines in
 
 (NOTE: If you have previous experience with Linux, you may be expecting that the logs will be stored in text files in the /var/log directory. Modern Linux systems store their logs in structured binary index files in the /var/log/journal directory.)
 
-# **Test your web application** {#test-your-web-application}
+# **Test your web application**
 
 Your web server with the vulnerable web application should now be running.
 
-## **Test with normal code** {#test-with-normal-code}
+## **Test with normal code**
 
 To demonstrate the vulnerability, first run the web application normally. Go to the web page:
 
@@ -794,21 +795,27 @@ And press Submit:
 
 When the student ID S71840 was entered above, the program created this SQL command:
 
-select \* from students where student\_id \= "S71840"
+```sql
+select * from students where student_id = "S71840"
+```
 
-## **Demonstrate the vulnerability** {#demonstrate-the-vulnerability}
+## **Demonstrate the vulnerability**
 
 Now, try entering this text in the STUDENT ID box:
 
+```text
 " or ""="
+```
 
 This will cause the SQL statement to become:
 
-select \* from students where student\_id \= "" or ""=""
+```sql
+select * from students where student_id = "" or ""=""
+```
 
-Now click SUBMIT\!
+Now click SUBMIT!
 
-## **Debugging** {#debugging}
+## **Debugging**
 
 Is something not working? Here are some things to try:
 
@@ -817,22 +824,22 @@ Is something not working? Here are some things to try:
    `$` **`sudo journalctl -r -u lab3.service -n 100`**
 
 2. Post a question in the class forum on Canvas.
-3. Ask the TA’s for help\!
+3. Ask the TA’s for help!
 
-# **Learn about Prepared Statements** {#learn-about-prepared-statements}
+# **Learn about Prepared Statements**
 
 The way to fix the vulnerable web application is to make it use a prepared SQL statement.
 
 A *prepared SQL statement* is an SQL statement template that has placeholders for values that might be provided by the user. For example, here is an SQL statement that inserts a new record into your database:
 
-```
+```sql
 insert into students (name,email,student_id,gpa,sat)
 values ('Alyssa P. Hacker','alyssa@hacker.com','APH100',5.0,800);
 ```
 
 Here is a prepared version of that same statement:
 
-```
+```sql
 insert into students (name,email,student_id,gpa,sat)
 values (?, ?, ?, ?, ?);
 ```
@@ -843,16 +850,16 @@ Please review:
 
 Our program makefake.py uses a prepared statement to insert each record:
 
-```
+```python
 cur.execute("insert into students values (?,?,?,?,?);",
             (name,email,student_id,gpa,sat_score))
 ```
 
-# **Get an A: Fix your app** {#get-an-a:-fix-your-app}
+# **Get an A: Fix your app**
 
-Modify your program student\_server.py to use a prepared statement.
+Modify your program student_server.py to use a prepared statement.
 
-# **Using the e11 command** {#using-the-e11-command}
+# **Using the e11 command**
 
 You can check your server with this command:
 
@@ -868,7 +875,7 @@ When you are finished, we recommend that you stop the lab3 service to conserve y
 
 `$` **`sudo systemctl stop lab3.service`**
 
-# **Going Further** {#going-further}
+# **Going Further**
 
 The Linux systemctl command is really powerful. Check out its documentation with:
 
@@ -876,7 +883,7 @@ The Linux systemctl command is really powerful. Check out its documentation with
 
 There’s a lot more you can do with the nginx config file and gunicorn. Here are some pages from the documentation you might want to review:
 
-* [Deploying Gunicorn \- Nginx Configuration](https://docs.gunicorn.org/en/latest/deploy.html)
+* [Deploying Gunicorn - Nginx Configuration](https://docs.gunicorn.org/en/latest/deploy.html)
 
 In this lab, we communicate between the nginx module and the gunicorn server over a TCP port. However, nginx can also communicate over a Unix domain socket. This is more efficient and slightly more secure, but a bit harder to set up.
 
@@ -891,11 +898,11 @@ This lab uses a local SQL server. However, what we are storing could easily be s
 
 Having problems? Here are some notes:
 
-## **nginx \-t must be run as root with sudo:**
+## **nginx -t must be run as root with sudo:**
 
 Without sudo:
 
-```
+```console
 ubuntu@simsong40acm:~$ nginx -t
 2026/02/20 19:01:37 [warn] 47388#47388: the "user" directive makes sense only if the master process runs with super-user privileges, ignored in /etc/nginx/nginx.conf:1
 2026/02/20 19:01:37 [emerg] 47388#47388: cannot load certificate "/etc/letsencrypt/live/simsong40acm.csci-e-11.org/fullchain.pem": BIO_new_file() failed (SSL: error:8000000D:system library::Permission denied:calling fopen(/etc/letsencrypt/live/simsong40acm.csci-e-11.org/fullchain.pem, r) error:10080002:BIO routines::system lib)
@@ -904,7 +911,7 @@ nginx: configuration file /etc/nginx/nginx.conf test failed
 
 With sudo:
 
-```
+```console
 ubuntu@simsong40acm:~$ sudo nginx -t
 nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
 nginx: configuration file /etc/nginx/nginx.conf test is successful
@@ -914,7 +921,7 @@ nginx: configuration file /etc/nginx/nginx.conf test is successful
 
 This is what you should see:
 
-```
+```console
 ubuntu@simsong40acm:~$ ls -l /etc/nginx/
 total 68
 drwxr-xr-x 2 root root 4096 Feb  9 14:03 conf.d
@@ -947,7 +954,7 @@ ubuntu@simsong40acm:~$
 
 Here is what one looks like:
 
-```
+```console
 ubuntu@simsong40acm:~$ cat /etc/nginx/sites-enabled/default  | sed s/simsong40acm/smashedemail/
 ##
 # You should look at the following URL's in order to grasp a solid understanding
