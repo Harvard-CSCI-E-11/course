@@ -449,8 +449,10 @@ To get an A you need to:
 
    ```
    API_KEY: "lab4:27cb6bef97f29b71"
-   API_SECRET_KEY: "04238c0e048c5d2ba4a1657b497d9a83"
+   API_SECRET_KEY: "XXXXXXXXXXXXXXX"
    ```
+
+   (replace `XXXXXXXXXXXXXXX` with an actual secret key.)
 
 2. Use this information to post a message to your message board with the text “Give me an A”
 
