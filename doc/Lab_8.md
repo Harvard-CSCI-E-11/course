@@ -49,14 +49,16 @@ In the lab8/memento directory you will find some code to get you started.  For e
 
 You will also need to edit the file settings.toml on the CircuitPython device. When you are finished with camera3.py and have it uploading to your lab6 image board, it should look something like this:
 
-`CIRCUITPY_WIFI_SSID = "xxxxxx"`
-`CIRCUITPY_WIFI_PASSWORD = "xxxxx"`
-`API_KEY = "lab8:xxxxxxaxxxxxx"`
-`API_SECRET_KEY = "xxxxxxxxxxxx"`
-`EMAIL = "xxxxx@xxxxxx"`
-`COURSE_KEY = "xxxxx"`
-`TZ = "America/New_York"`
-`LAB = "lab8"`
+```
+CIRCUITPY_WIFI_SSID = "xxxxxx"
+CIRCUITPY_WIFI_PASSWORD = "xxxxx"
+API_KEY = "lab8:xxxxxxaxxxxxx"
+API_SECRET_KEY = "xxxxxxxxxxxx"
+EMAIL = "xxxxx@xxxxxx"
+COURSE_KEY = "xxxxx"
+TZ = "America/New_York"
+LAB = "lab8"
+```
 
 Of course, everything that is an `x` above should be something real. The `EMAIL` and `COURSE_KEY` should be taken from the CSCI-E-11 dashboard.
 
@@ -71,14 +73,16 @@ Note:
 
 To get an A, you’ll need to bring up your imageboard on the lab8 domain, [`smashedemail-lab8.csci-e-11.org`](http://smashedemail-lab8.csci-e-11.org) and make a new API\_KEY. Then your `settings.toml` file will look like this:
 
-`CIRCUITPY_WIFI_SSID = "xxxxxx"`
-`CIRCUITPY_WIFI_PASSWORD = "xxxxx"`
-`API_KEY = "lab8:xxxxxxaxxxxxx"`
-`API_SECRET_KEY = "xxxxxxxxxxxx"`
-`EMAIL = "xxxxx@xxxxxx"`
-`COURSE_KEY = "xxxxx"`
-`TZ = "America/New_York"`
-`LAB = "lab8"`
+```
+CIRCUITPY_WIFI_SSID = "xxxxxx"
+CIRCUITPY_WIFI_PASSWORD = "xxxxx"
+API_KEY = "lab8:xxxxxxaxxxxxx"
+API_SECRET_KEY = "xxxxxxxxxxxx"
+EMAIL = "xxxxx@xxxxxx"
+COURSE_KEY = "xxxxx"
+TZ = "America/New_York"
+LAB = "lab8"
+```
 
 To set up the photoboard, you will need to:
 

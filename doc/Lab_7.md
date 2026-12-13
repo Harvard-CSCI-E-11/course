@@ -163,27 +163,31 @@ Some students noted that they needed to set a **Privacy & Security** setting on 
 
 Once you have done that, go to the command line on your Mac and type:
 
-`% ls -l /dev/c*`
+`%` **`ls -l /dev/c*`**
 
 On Simson’s Macintosh, this is before the MEMENTO was plugged in:
 
-simsong@Seasons-2 e11 % ls \-l /dev/c\*
+```
+simsong@Seasons-2 e11 % ls -l /dev/c*
 
 crw--w--w-  1 simsong  staff          0 Dec  6 20:12 /dev/console
 crw-rw-rw-  1 root     wheel  0x9000007 Dec  6 20:12 /dev/cu.Bluetooth-Incoming-Port
 crw-rw-rw-  1 root     wheel  0x9000001 Dec  6 19:03 /dev/cu.debug-console
 crw-rw-rw-  1 root     wheel  0x9000003 Dec  6 20:12 /dev/cu.DockingK10C
 crw-rw-rw-  1 root     wheel  0x9000005 Dec  6 20:12 /dev/cu.Shokz
+```
 
 and this is afterwards:
 
-simsong@Seasons-2 e11 % ls \-l /dev/c\*
+```
+simsong@Seasons-2 e11 % ls -l /dev/c*
 crw--w--w-  1 simsong  staff          0 Dec  6 20:12 /dev/console
 crw-rw-rw-  1 root     wheel  0x9000007 Dec  6 20:12 /dev/cu.Bluetooth-Incoming-Port
 crw-rw-rw-  1 root     wheel  0x9000001 Dec  6 19:03 /dev/cu.debug-console
 crw-rw-rw-  1 root     wheel  0x9000003 Dec  6 20:12 /dev/cu.DockingK10C
 crw-rw-rw-  1 root     wheel  0x9000005 Dec  6 20:12 /dev/cu.Shokz
 crw-rw-rw-  1 root     wheel  0x9000009 Dec  9 18:32 /dev/cu.usbmodem2101
+```
 
 Notice the new device  `/dev/cu.usbmodem2101`. That’s the port for the MEMENTO, which is how we will program it.
 
@@ -193,20 +197,24 @@ It’s a bit tricker to use detect the MEMENTO on Windows, as the device names a
 
 Before:
 
-PS C:\\Users\\simsong\> Get-CimInstance Win32\_SerialPort | Format-Table DeviceID, Name
+```
+PS C:\Users\simsong> Get-CimInstance Win32_SerialPort | Format-Table DeviceID, Name
 
 DeviceID Name
-\-------- \----
+-------- ----
 COM1     Communications Port (COM1)
+```
 
 After:
 
-PS C:\\Users\\simsong\> Get-CimInstance Win32\_SerialPort | Format-Table DeviceID, Name
+```
+PS C:\Users\simsong> Get-CimInstance Win32_SerialPort | Format-Table DeviceID, Name
 
 DeviceID Name
-\-------- \----
+-------- ----
 COM1     Communications Port (COM1)
 COM4     USB Serial Device (COM4)
+```
 
 ##
 
@@ -303,21 +311,23 @@ Ada Fruit has created many tutorials for the MEMENTO. You can find them here: [h
 
 The basic MEMENTO has a single neopixel light. You can use this program to set it to green:
 
+```
 import board
 import digitalio
-import neopixel\_write
+import neopixel_write
 
-pin \= digitalio.DigitalInOut(board.NEOPIXEL)
-pin.direction \= digitalio.Direction.OUTPUT
-neopixel\_write.neopixel\_write(pin, bytearray(\[50,0,0\]))
+pin = digitalio.DigitalInOut(board.NEOPIXEL)
+pin.direction = digitalio.Direction.OUTPUT
+neopixel_write.neopixel_write(pin, bytearray([50,0,0]))
+```
 
 This will turn the LED to red:
 
-neopixel\_write.neopixel\_write(pin, bytearray(\[0,50,0\]))
+`neopixel_write.neopixel_write(pin, bytearray([0,50,0]))`
 
 And this will turn the LED to blue:
 
-neopixel\_write.neopixel\_write(pin, bytearray(\[0,0,50\]))
+`neopixel_write.neopixel_write(pin, bytearray([0,0,50]))`
 
 You can paste this code directly into the Thonny Shell window and it should work.
 
@@ -343,13 +353,17 @@ You will install circup with the **`pipx`** command. But first you need to insta
 
 If you are on Windows, you can install pipx with scoop:
 
-`$ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`
-`$ Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression`
-	**`Pipx Install using Scoop`**`:`
+`$` **`Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`**
 
-`$ scoop install pipx`
+`$` **`Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression`**
 
-## `$ pipx ensurepath` {#$-pipx-ensurepath}
+Pipx Install using Scoop:
+
+`$` **`scoop install pipx`**
+
+<a id="$-pipx-ensurepath"></a>
+
+`$` **`pipx ensurepath`**
 
 ##
 
@@ -361,13 +375,13 @@ First, install Homebrew using the instructions here: [https://brew.sh/](https://
 
 Next, use brew to install pipx:
 
-`$ brew install pipx`
+`$` **`brew install pipx`**
 
 ## **MacOS: Installing circup with pipx**
 
 Once you have the `pipx` command installed, you can use it to install `circup`:
 
-`$  pipx install circup`
+`$` **`pipx install circup`**
 
 Remember — you need to run this command *on your desktop computer* (and not on the computer in AWS).
 
@@ -387,7 +401,7 @@ You should install Python 3.14, as that is the version used in this course. You 
 
 Once you have installed Python, you will need to install [pipx](https://pipx.pypa.io/stable/installation/). After you have installed pipx, you can use it to install `circup`:
 
-	`$ pipx install circup`
+`$` **`pipx install circup`**
 
 ## **Using circup**
 
@@ -397,72 +411,76 @@ The **`ampy`** command that lets you navigate through the device’s file system
 
 Once you have circup installed at your command line, you can use these commandsZ:
 
-	**`circup --help`** 		Print commands available
+`$` **`circup --help`** — Print commands available
 
-	**`circup list`**		Lists available models
+`$` **`circup list`** — Lists available models
 
-	**`circup install`**		Installs a module
+`$` **`circup install`** — Installs a module
 
-	**`circup uninstall`**	Uninstalls a model
+`$` **`circup uninstall`** — Uninstalls a model
 
 So if you bought the neopixel ring for the memento and want to play with it, you could install the neopixel library:
 
-	**`circup install neopixel`**
+`$` **`circup install neopixel`**
 
 If you don’t have `pipx`, you can install poetry on your desktop ([installation guide here](https://python-poetry.org/docs/)):
 
 (These commands would also work on Windows…)
 
-`$ mkdir tools`
-`$ cd tools`
-`$ poetry init`
-`This command will guide you through creating your pyproject.toml config.`
+```
+$ mkdir tools
+$ cd tools
+$ poetry init
+This command will guide you through creating your pyproject.toml config.
 
-`Package name [fun]:`
-`Version [0.1.0]:`
-`Description []:`
-`Author [Simson Garfinkel <simsong@acm.org>, n to skip]:`
-`License []:`
-`Compatible Python versions [>=3.13]:`
+Package name [fun]:
+Version [0.1.0]:
+Description []:
+Author [Simson Garfinkel <simsong@acm.org>, n to skip]:
+License []:
+Compatible Python versions [>=3.13]:
 
-`Would you like to define your main dependencies interactively? (yes/no) [yes] no`
-**`...`**
-`$ poetry add circup adafruit-ampy`
-`$ poetry run circup install neopixel`
+Would you like to define your main dependencies interactively? (yes/no) [yes] no
+...
+$ poetry add circup adafruit-ampy
+$ poetry run circup install neopixel
+```
 
 And then you could paste this small program into [code.py](http://code.py) using Thonny to spin the Neopixel wheel (don’t forget to click ![][image19])
 
+```
 import time
 import board
 import neopixel
 
-PIXEL\_PIN \= board.A1   \# Try A0 if A1 does not work
-NUM\_PIXELS \= 8
+PIXEL_PIN = board.A1   # Try A0 if A1 does not work
+NUM_PIXELS = 8
 
-pixels \= neopixel.NeoPixel(
-    PIXEL\_PIN,
-    NUM\_PIXELS,
+pixels = neopixel.NeoPixel(
+    PIXEL_PIN,
+    NUM_PIXELS,
     bpp=4,
-    pixel\_order=neopixel.GRBW,
+    pixel_order=neopixel.GRBW,
 )
 
-current \= 0
+current = 0
 
-for i in range(NUM\_PIXELS \* 4):
-    \# Clear all pixels
+for i in range(NUM_PIXELS * 4):
+    # Clear all pixels
     pixels.fill((0, 0, 0, 0))
 
-    \# Light the current pixel red
-    pixels\[current\] \= (255, 0, 0, 0\)
+    # Light the current pixel red
+    pixels[current] = (255, 0, 0, 0)
 
-    \# Add a 1-pixel green tail behind it
-    pixels\[(current \- 1\) % NUM\_PIXELS\] \= (0, 40, 0, 0\)
+    # Add a 1-pixel green tail behind it
+    pixels[(current - 1) % NUM_PIXELS] = (0, 40, 0, 0)
 
     pixels.show()
     time.sleep(0.08)
 
-    \# Advance to next pixel
-    current \= (current \+ 1\) % NUM\_PIXELS
+    # Advance to next pixel
+    current = (current + 1) % NUM_PIXELS
+```
 
 ![][image20]
 
@@ -524,15 +542,15 @@ We find it easiest to manage these devices using a combination of the command-li
 
 We recommend that you install:
 
-`$ circup install adafruit_ntp` 		— adafruit NTP client
+`$` **`circup install adafruit_ntp`** 		— adafruit NTP client
 
-`$ circup install adafruit_requests` 		— Support for internet
+`$` **`circup install adafruit_requests`** 		— Support for internet
 
-`$ circup install adafruit_display_text` 	— Drawing text
+`$` **`circup install adafruit_display_text`** 	— Drawing text
 
-`$ circup install adafruit_sdcard`		— managing the SD card. If you want it for lab8\!
+`$` **`circup install adafruit_sdcard`**		— managing the SD card. If you want it for lab8\!
 
-`$ circup install adafruit_pycamera`		— Full support for the camera
+`$` **`circup install adafruit_pycamera`**		— Full support for the camera
 
 Remember:
 
@@ -541,7 +559,7 @@ Remember:
 
 Here is a fun program to try on your MEMENTO:
 
-	[code\_bounce.py](https://github.com/Harvard-CSCI-E-11/spring27/blob/main/lab7_memento/code_bounce.py)
+[code\_bounce.py](https://github.com/Harvard-CSCI-E-11/spring27/blob/main/lab7_memento/code_bounce.py)
 
 Just paste it into code.py, save it and hit the run button in Thonny. If that doesn’t work, reset the board (sometimes this is needed). To exit the program, click the ![][image22] (STOP) button in Thonny or click the shutter button (the button with the ✌(OKAY) along the edge).
 
@@ -551,10 +569,12 @@ The MEMENTO connects to the Internet using your local Wi-Fi. To do this, it need
 
 Your `settings.toml` file should look like this:
 
-`CIRCUITPY_WIFI_SSID = "your_wifi_network_name"`
-`CIRCUITPY_WIFI_PASSWORD = "your_wifi_password"`
-`E11_EMAIL = "your email address"`
-`E11_COURSE_KEY = "your course key"`
+```
+CIRCUITPY_WIFI_SSID = "your_wifi_network_name"
+CIRCUITPY_WIFI_PASSWORD = "your_wifi_password"
+E11_EMAIL = "your email address"
+E11_COURSE_KEY = "your course key"
+```
 
 (As a reminder, you can find your E11 email address and course key on the E11 dashboard at [https://csci-e-11.org/](https://csci-e-11.org/)).
 
@@ -562,7 +582,7 @@ Circuit python reads this file when it starts up and assigns each to an environm
 
 Now, load this program into code.py:
 
-	[code\_leaderboard\_client.py](https://github.com/Harvard-CSCI-E-11/spring27/blob/main/lab7_memento/code_leaderboard_client.py)
+[code\_leaderboard\_client.py](https://github.com/Harvard-CSCI-E-11/spring27/blob/main/lab7_memento/code_leaderboard_client.py)
 
 Run it\! You can monitor the leaderboard at [https://leaderboard.csci-e-11.org/](https://leaderboard.csci-e-11.org/) .
 
@@ -570,7 +590,7 @@ You will get email with your grade when your MEMENTO successfully registers itse
 
 If you didn’t purchase an MEMENTO or another a computer that can run Circuit Python, fear not\! There is a python client that you can run on a Mac or Windows or Linux computer. Just download it and run it:
 
-	[linux\_client.py](https://github.com/Harvard-CSCI-E-11/spring27/blob/main/lab7_linux/linux_client.py)
+[linux\_client.py](https://github.com/Harvard-CSCI-E-11/spring27/blob/main/lab7_linux/linux_client.py)
 
 Here are some web pages we found particularly helpful:
 
@@ -617,7 +637,7 @@ You can learn more about it here:
 
 The leaderboard client is here:
 
-	[https://github.com/Harvard-CSCI-E-11/spring27/blob/main/lab7\_linux/linux\_client.py](https://github.com/Harvard-CSCI-E-11/spring27/blob/main/lab7_linux/linux_client.py)
+[https://github.com/Harvard-CSCI-E-11/spring27/blob/main/lab7\_linux/linux\_client.py](https://github.com/Harvard-CSCI-E-11/spring27/blob/main/lab7_linux/linux_client.py)
 
 If you do not install the connections manager, you will see an error message like this:
 
@@ -630,8 +650,12 @@ To run the client, paste it into the `code.py` window of your Thonny editor and 
 The leaderboard on the MEMENTO is printing messages with the wrong time\! That’s because time is not set on the MEMENTO. Fix this\!. There are several ways you can do this:
 
 * You can install the [Circuit Python NTP client](https://docs.circuitpython.org/projects/ntp/en/latest/) and then add these two lines to your leaderboard\_client.py program:
-  `pool = adafruit_connection_manager.get_radio_socketpool(wifi.radio)`
-  `ntp = adafruit_ntp.NTP(pool, tz_offset=0, cache_seconds=3600)`
+
+  ```
+  pool = adafruit_connection_manager.get_radio_socketpool(wifi.radio)
+  ntp = adafruit_ntp.NTP(pool, tz_offset=0, cache_seconds=3600)
+  ```
+
 * The time is returned in the /api/update call. Find where it is returned and use it to set the time (or at least fix the output).
 * Draw on your feather's TFT with pretty fonts. Post the photos to the forum. (Hint: you'll need to load fonts onto your feather\! See: [Using Fonts | Adafruit GFX Graphics Library](https://learn.adafruit.com/adafruit-gfx-graphics-library/using-fonts) )
 

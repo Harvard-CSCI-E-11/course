@@ -58,7 +58,7 @@ This assignment builds on the instance created in Lab 1 and updated in Labs 2 an
 
 NOTE: If you **terminated** your instance, we highly recommend that you stop terminating your instance at the end of the labs\! Just **stop** the instance, do not terminate it.
 
-**terminating the instance — **This erases the instance’s drive and removes it from your AWS control panel.
+**terminating the instance** — This erases the instance’s drive and removes it from your AWS control panel.
 
 **stopping the instance** — This gives up your instance’s IP address but keeps the instance’s virtual drive.
 
@@ -68,15 +68,15 @@ In Lab 3 we added support for the *smashedemail-lab3.csci-e-11.org* virtual host
 
 Lab 4 builds upon Lab 3\. In particular, many of the files in the [lab4 folder of the git repo](https://github.com/Harvard-CSCI-E-11/spring25/tree/main/lab4) are copies of the same files in the lab4 folder. The only files that are different will be:
 
-	`lab4/Makefile` — contains new targets
+* `lab4/Makefile` — contains new targets
 
-	`lab4/README.m`d — describes what’s different
+* `lab4/README.md` — describes what’s different
 
-	`lab4/lab4.service` — A new Linux service to run gunicorn for the lab4 server on port 8004\.
+* `lab4/lab4.service` — A new Linux service to run gunicorn for the lab4 server on port 8004\.
 
-	`lab4/lab4-nginx-patch` — Now we `proxy_pass` to port `8004`
+* `lab4/lab4-nginx-patch` — Now we `proxy_pass` to port `8004`
 
-	`lab4/server/` — The new server\!
+* `lab4/server/` — The new server\!
 
 # **Getting Started — Read The Docs\!**
 
@@ -194,19 +194,19 @@ First, make sure the application works.
 
 In one window type:
 
-`$ cd ~/course/lab4`
+`$` **`cd ~/course/lab4`**
 
 Use uv to install the dependencies recorded in the lab’s lock file.
 
-`$ uv sync --locked`
+`$` **`uv sync --locked`**
 
 And now we run the application from the command line to make sure it is working before we automate the running of the application.
 
-`$ uv run --locked flask --app server.main:app run --debug --port 8004 --reload`
+`$` **`uv run --locked flask --app server.main:app run --debug --port 8004 --reload`**
 
 In a second window type:
 
-`$ curl http://localhost:8004/`
+`$` **`curl http://localhost:8004/`**
 
 When you have verified that this is working (that is, the Message Board html is echoed back to you), type ^C in the first window to stop the flask application
 
@@ -218,17 +218,17 @@ In lab3 you installed the lab3 gunicorn service. Here you install the lab4 gunic
 
 Review the file:
 
-`$ cd ~/course/lab4`
+`$` **`cd ~/course/lab4`**
 
-`$ cat lab4.service`
+`$` **`cat lab4.service`**
 
 If it looks good, install it:
 
-`$ sudo cp lab4.service /etc/systemd/system/`
+`$` **`sudo cp lab4.service /etc/systemd/system/`**
 
 # **Add Another Virtual Host** {#add-another-virtual-host}
 
-In Lab 2 you set the hostname of your instance to be *`smashedemail`*`.csci-e-11.org`*,* where  *`smashedemail`* is related to your email address.
+In Lab 2 you set the hostname of your instance to be *`smashedemail`*`.csci-e-11.org`, where  *`smashedemail`* is related to your email address.
 
 When we created that DNS name for you in the `csci-e-11.org` domain, we actually created several other DNSs, all pointing to the same IP address:
 
@@ -246,9 +246,9 @@ When we created that DNS name for you in the `csci-e-11.org` domain, we actually
 
 *`smashedemail`*`-lab6.csci-e-11.org`
 
-[*`smashedemail-lab7.csci-e-11.org`](http://smashedemail-lab7.csci-e-11.org)*
+[*`smashedemail-lab7.csci-e-11.org`*](http://smashedemail-lab7.csci-e-11.org)
 
-[*`smashedemail-lab8.csci-e-11.org`](http://smashedemail-lab7.csci-e-11.org)*
+[*`smashedemail-lab8.csci-e-11.org`*](http://smashedemail-lab7.csci-e-11.org)
 
 Each of these DNS entries have the same IP address.
 
@@ -268,13 +268,15 @@ In this lab we will configure the `lab4` server so that it serves yet another da
 
 Use the `cerbot -d` command to expand the Let’s Encrypt certificate:
 
-`$ sudo certbot -d smashedemail.csci-e-11.org \`
-  **`-d smashedemail-lab3.csci-e-11.org \`**
-  **`-d smashedemail-lab4.csci-e-11.org`**
+```
+$ sudo certbot -d smashedemail.csci-e-11.org \
+  -d smashedemail-lab3.csci-e-11.org \
+  -d smashedemail-lab4.csci-e-11.org
+```
 
 Above we use `\` to allow the command to bridge multiple lines, but you can put everything on the same line if you wish:
 
-`$ sudo certbot -d smashedemail.csci-e-11.org -d smashedemail-lab3.csci-e-11.org -d smashedemail-lab4.csci-e-11.org`
+`$` **`sudo certbot -d smashedemail.csci-e-11.org -d smashedemail-lab3.csci-e-11.org -d smashedemail-lab4.csci-e-11.org`**
 
 **Remember to choose to expand the certificate when the certbot command asks\!**
 
@@ -284,29 +286,33 @@ As you did in lab3, edit (using sudo)  the file `/etc/nginx/sites-available/defa
 
 Look for this code:
 
-        `location / {`
-                `# First attempt to serve request as file, then`
-                `# as directory, then fall back to displaying a 404.`
-                `try_files $uri $uri/ =404;`
-        `}`
+```
+location / {
+        # First attempt to serve request as file, then
+        # as directory, then fall back to displaying a 404.
+        try_files $uri $uri/ =404;
+}
+```
 
 And change it to:
 
-        `location / {`
-        `proxy_pass http://127.0.0.1:8004;`
-        `proxy_http_version 1.1;`
+```
+location / {
+    proxy_pass http://127.0.0.1:8004;
+    proxy_http_version 1.1;
 
-        `proxy_set_header Upgrade $http_upgrade;`
-        `proxy_set_header Connection "upgrade";`
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
 
-        `proxy_set_header Host $host;`
-        `proxy_set_header X-Real-IP $remote_addr;`
-        `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`
-        `proxy_set_header X-Forwarded-Proto $scheme;`
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
 
-        `proxy_read_timeout 86400;`
-        `proxy_send_timeout 86400;`
-        `}`
+    proxy_read_timeout 86400;
+    proxy_send_timeout 86400;
+}
+```
 
 NOTE: Make sure that you set the port to be 8004\! (Each lab uses a different port number\!)
 
@@ -316,25 +322,25 @@ You may wish to review [Lab \#3](Lab_3.md) for instructions on how to edit this 
 
 Test the config file with:
 
-`$ sudo nginx -t`
+`$` **`sudo nginx -t`**
 
 ## **Restart the servers** {#restart-the-servers}
 
 Restart the server with:
 
-`$ sudo systemctl restart nginx lab4`
+`$` **`sudo systemctl restart nginx lab4`**
 
 ## **Test** {#test}
 
 Test your lab4 server with:
 
-`$ curl https://smashedemail-lab4.csci-e-11.org/`
+`$` **`curl https://smashedemail-lab4.csci-e-11.org/`**
 
 You should see the filled-in template for the lab4 application web page.
 
 It should look different from what you get with:
 
-`$ curl https://smashedemail-lab3.csci-e-11.org/`
+`$` **`curl https://smashedemail-lab3.csci-e-11.org/`**
 
 Neither should generate an error
 
@@ -354,17 +360,17 @@ We have given you a makefile target to initialize the SQLite database and create
 
 **Be sure you are in the lab4 directory,** then execute these commands:
 
-`make init-db` — Initializes the database (erasing any API\_KEYs)
+`$` **`make init-db`** — Initializes the database (erasing any API\_KEYs)
 
-`make new-apikey` — Creates a new API\_KEY and API\_SECRET\_KEY.  ***Save these\!***
+`$` **`make new-apikey`** — Creates a new API\_KEY and API\_SECRET\_KEY.  ***Save these\!***
 
-`make dump-db` — Shows you what is in the database. Notice that the API\_SECRET\_KEY is not stored, only the hashed key and the hashing parameters.
+`$` **`make dump-db`** — Shows you what is in the database. Notice that the API\_SECRET\_KEY is not stored, only the hashed key and the hashing parameters.
 
 The system of using a hashed value and a secret key is called Hash-Based Message Authentication Communication, or HMAC. You’ll often see these keys labeled as HMAC\_KEY. See [https://en.wikipedia.org/wiki/HMAC](https://en.wikipedia.org/wiki/HMAC)
 
 # **Try it out\!** {#try-it-out!}
 
-1. Go to the web page *smashedemail-*lab4.csci-e-11.org
+1. Go to the web page *smashedemail*\-lab4.csci-e-11.org
 
 2. Enter the API\_KEY and the API\_SECRET\_KEY from above
 
@@ -374,11 +380,11 @@ The system of using a hashed value and a secret key is called Hash-Based Message
 
 5. From the command line window in \~/lab4:
 
-   `$ make dump-db`
+   `$` **`make dump-db`**
 
 Your screen should look something like this:
 
-**`![][image2]`**
+![][image2]
 
 # **Debugging** {#debugging}
 
@@ -386,48 +392,50 @@ Is something not working? Here are some things to try:
 
 1. Make sure that the `lab4` Linux service that launches `gunicorn` is running:
 
-   `$ systemctl status lab4.service`
+   `$` **`systemctl status lab4.service`**
 
 2. You can look at the logs for the lab4 service with journalctl:
 
-   `$ journalctl -u lab4.service`
+   `$` **`journalctl -u lab4.service`**
 
 3. You can watch the logs as they happen by adding the `-f` (follow) option:
 
-   `$ journalctl -u lab4.service -f`
+   `$` **`journalctl -u lab4.service -f`**
 
 Here’s what it looks like on a good system:
 
-`ubuntu@sgarfinkelfas:~/course/lab4$ journalctl -u lab4.service`
+```
+ubuntu@sgarfinkelfas:~/course/lab4$ journalctl -u lab4.service
 
-`Aug 17 23:47:58 sgarfinkelfas.csci-e-11.org systemd[1]: Started lab4.service - Gunicorn instance to serve Flask application for lab 4.`
-`Aug 17 23:47:58 sgarfinkelfas.csci-e-11.org gunicorn[29609]: [2025-08-17 23:47:58 +0000] [29609] [INFO] Starting gunicorn 23.0.0`
-`Aug 17 23:47:58 sgarfinkelfas.csci-e-11.org gunicorn[29609]: [2025-08-17 23:47:58 +0000] [29609] [INFO] Listening at: http://127.0.0.1:8004 (29609)`
-`Aug 17 23:47:58 sgarfinkelfas.csci-e-11.org gunicorn[29609]: [2025-08-17 23:47:58 +0000] [29609] [INFO] Using worker: sync`
-`Aug 17 23:47:58 sgarfinkelfas.csci-e-11.org gunicorn[29618]: [2025-08-17 23:47:58 +0000] [29618] [INFO] Booting worker with pid: 29618`
-`Aug 17 23:47:58 sgarfinkelfas.csci-e-11.org gunicorn[29619]: [2025-08-17 23:47:58 +0000] [29619] [INFO] Booting worker with pid: 29619`
-`Aug 17 23:52:18 sgarfinkelfas.csci-e-11.org gunicorn[29619]: [2025-08-17 23:52:18 +0000] [29619] [INFO] Worker reloading: /home/ubuntu/course/lab4/server/db.py modified`
-`Aug 17 23:52:18 sgarfinkelfas.csci-e-11.org gunicorn[29619]: [2025-08-17 23:52:18 +0000] [29619] [INFO] Worker exiting (pid: 29619)`
-`Aug 17 23:52:18 sgarfinkelfas.csci-e-11.org gunicorn[29618]: [2025-08-17 23:52:18 +0000] [29618] [INFO] Worker reloading: /home/ubuntu/course/lab4/server/db.py modified`
-`Aug 17 23:52:18 sgarfinkelfas.csci-e-11.org gunicorn[29618]: [2025-08-17 23:52:18 +0000] [29618] [INFO] Worker exiting (pid: 29618)`
-`Aug 17 23:52:18 sgarfinkelfas.csci-e-11.org gunicorn[29703]: [2025-08-17 23:52:18 +0000] [29703] [INFO] Booting worker with pid: 29703`
-`Aug 17 23:52:18 sgarfinkelfas.csci-e-11.org gunicorn[29704]: [2025-08-17 23:52:18 +0000] [29704] [INFO] Booting worker with pid: 29704`
+Aug 17 23:47:58 sgarfinkelfas.csci-e-11.org systemd[1]: Started lab4.service - Gunicorn instance to serve Flask application for lab 4.
+Aug 17 23:47:58 sgarfinkelfas.csci-e-11.org gunicorn[29609]: [2025-08-17 23:47:58 +0000] [29609] [INFO] Starting gunicorn 23.0.0
+Aug 17 23:47:58 sgarfinkelfas.csci-e-11.org gunicorn[29609]: [2025-08-17 23:47:58 +0000] [29609] [INFO] Listening at: http://127.0.0.1:8004 (29609)
+Aug 17 23:47:58 sgarfinkelfas.csci-e-11.org gunicorn[29609]: [2025-08-17 23:47:58 +0000] [29609] [INFO] Using worker: sync
+Aug 17 23:47:58 sgarfinkelfas.csci-e-11.org gunicorn[29618]: [2025-08-17 23:47:58 +0000] [29618] [INFO] Booting worker with pid: 29618
+Aug 17 23:47:58 sgarfinkelfas.csci-e-11.org gunicorn[29619]: [2025-08-17 23:47:58 +0000] [29619] [INFO] Booting worker with pid: 29619
+Aug 17 23:52:18 sgarfinkelfas.csci-e-11.org gunicorn[29619]: [2025-08-17 23:52:18 +0000] [29619] [INFO] Worker reloading: /home/ubuntu/course/lab4/server/db.py modified
+Aug 17 23:52:18 sgarfinkelfas.csci-e-11.org gunicorn[29619]: [2025-08-17 23:52:18 +0000] [29619] [INFO] Worker exiting (pid: 29619)
+Aug 17 23:52:18 sgarfinkelfas.csci-e-11.org gunicorn[29618]: [2025-08-17 23:52:18 +0000] [29618] [INFO] Worker reloading: /home/ubuntu/course/lab4/server/db.py modified
+Aug 17 23:52:18 sgarfinkelfas.csci-e-11.org gunicorn[29618]: [2025-08-17 23:52:18 +0000] [29618] [INFO] Worker exiting (pid: 29618)
+Aug 17 23:52:18 sgarfinkelfas.csci-e-11.org gunicorn[29703]: [2025-08-17 23:52:18 +0000] [29703] [INFO] Booting worker with pid: 29703
+Aug 17 23:52:18 sgarfinkelfas.csci-e-11.org gunicorn[29704]: [2025-08-17 23:52:18 +0000] [29704] [INFO] Booting worker with pid: 29704
+```
 
 4. Look at other system logs as they appear:
 
-   `$ journalctl -f`
+   `$` **`journalctl -f`**
 
 5. Try running `gunicorn` service manually by running the code inside the lab4 service.
 
-   **`sudo systemctl stop lab4`**
+   `$` **`sudo systemctl stop lab4`**
 
-   **`cd ~/course/lab4`**
+   `$` **`cd ~/course/lab4`**
 
-   **`.venv/bin/gunicorn --reload -w 2 -b 127.0.0.1:8004 server.main:app`**
+   `$` **`.venv/bin/gunicorn --reload -w 2 -b 127.0.0.1:8004 server.main:app`**
 
    Press Control-C to stop the manual server, then restart the lab4 service:
 
-   **`sudo systemctl restart lab4`**
+   `$` **`sudo systemctl restart lab4`**
 
 6. Use the `git diff` command to see which lines you’ve changed in the git repo.
 7. Post a question in the [class forum on Canvas.](https://canvas.harvard.edu/courses/150159/discussion_topics)
@@ -439,18 +447,20 @@ To get an A you need to:
 
 1. Create an API\_KEY and an API\_SECRET\_KEY and store them in a file called `/home/ubuntu/lab4-answers.yaml.` It should look like this:
 
-   `API_KEY: "lab4:27cb6bef97f29b71"`
-   `API_SECRET_KEY: "04238c0e048c5d2ba4a1657b497d9a83"`
+   ```
+   API_KEY: "lab4:27cb6bef97f29b71"
+   API_SECRET_KEY: "04238c0e048c5d2ba4a1657b497d9a83"
+   ```
 
 2. Use this information to post a message to your message board with the text “Give me an A”
 
 When you think you have it all working, check with:
 
-`$ e11 check lab4`
+`$` **`e11 check lab4`**
 
 And request grading with:
 
-`$ e11 grade lab4`
+`$` **`e11 grade lab4`**
 
 You can run the `grade` command as many times as you want. We will record your highest grade in Canvas the week after the lab is due.
 

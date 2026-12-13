@@ -279,9 +279,9 @@ Notice that the instance thinks that its IP address is 172.31.10.16. That’s th
 
 Once you log in, be sure that your instance is up-to-date by typing this command:
 
-`$ sudo apt update`
+`$` **`sudo apt update`**
 
-Note that you do not type the `$` is the example above, but you do type the text that is in the **`bold green fixed-width`** `font`. The `$` is the bash prompt. (In our screen shot above, the prompt is actually `ubuntu@ip-172-31-10-16:~$`.)
+The `$` is the bash prompt. Type the command shown in **`bold monospace`**. (In our screen shot above, the prompt is actually `ubuntu@ip-172-31-10-16:~$`.)
 
 The `$` is a generic prompt. It tells you that Linux’s bash shell is ready to accept your next command.
 
@@ -293,29 +293,29 @@ Welcome to the Linux command line\! You will be spending a lot of time here for 
 
 You are logged into your instance as the `ubuntu` user. You can list all of the processes that your user is currently running with this command:
 
-`$ ps ux`
+`$` **`ps ux`**
 
-**T**he `u` option means generate a user-oriented output, and the `x` option means list all running processes belonging to the current user, even those that were not started by an interactive prompt.
+The `u` option means generate a user-oriented output, and the `x` option means list all running processes belonging to the current user, even those that were not started by an interactive prompt.
 
 If you add an `a` option you will list all of the processes currently running. Give it a try:
 
-`$ ps aux`
+`$` **`ps aux`**
 
 ## **lsof** {#lsof}
 
 The lsof command lists every open file in use by every program. Give it a try:
 
-`$ lsof`
+`$` **`lsof`**
 
 ## **netstat** {#netstat}
 
 The `netstat` command shows all of the open network connections. However, to run it, you will first need to install it. Before you do that, you need to update the apt database:
 
-`$ sudo apt update`
+`$` **`sudo apt update`**
 
-`$ sudo apt install net-tools`
+`$` **`sudo apt install net-tools`**
 
-`$ netstat -t`
+`$` **`netstat -t`**
 
 ## **\-h, \--help, and man** {#-h,---help,-and-man}
 
@@ -323,13 +323,13 @@ Many commands will display help if you run them with a single argument of `-h` o
 
 The `man` command prints the manual pages for nearly all commands:
 
-`$ man ps`
+`$` **`man ps`**
 
-`$ man lsof`
+`$` **`man lsof`**
 
-`$ man netstat`
+`$` **`man netstat`**
 
-`$ man man`
+`$` **`man man`**
 
 ## **apt install** {#apt-install}
 
@@ -353,7 +353,7 @@ System software typically needs to be installed by the system administrator acco
 
 We will eventually want to use the tool `make`, which lets us build programs automatically. We won’t use it in this lab but will want it later, so let’s install that too:
 
-`$ sudo apt install make`
+`$` **`sudo apt install make`**
 
 # The `sudo` command means that the command `apt install make` is run as the super user. {#the-sudo-command-means-that-the-command-apt-install-make-is-run-as-the-super-user.}
 
@@ -383,11 +383,11 @@ This message is telling you that there are 1322 “objects” in the git repo at
 
 There’s a lot of other software that needs to be installed for CSCI E-11. Rather than making you install it all, we’ve created our own installer program. You can run it with a single command:
 
-`$ "$HOME/course/etc/install-e11"`
+`$` **`"$HOME/course/etc/install-e11"`**
 
 Once the installer finishes, run the following command:
 
-`$ source $HOME/.bashrc`
+`$` **`source $HOME/.bashrc`**
 
 **NOTE: This may take 5-10 minutes to complete\!**
 
@@ -404,27 +404,29 @@ The second command above (the `source` command) updates your `PATH` environment 
 
 The next time you log in after you run the installer, you will see something that looks like this:
 
-`*** System restart required ***`
-`E11 local version: 0.2.2`
-`E11 server version: 0.2.2 (deployed 2025-12-03T17:51:27-0500)`
-`CSCI E-11 Course admin and grader DO NOT HAVE ACCESS to this instance.`
-               `total        used        free      shared  buff/cache   available`
-`Mem:           909Mi       286Mi        76Mi       1.0Mi       642Mi       622Mi`
-`Swap:             0B          0B          0B`
+```
+*** System restart required ***
+E11 local version: 0.2.2
+E11 server version: 0.2.2 (deployed 2025-12-03T17:51:27-0500)
+CSCI E-11 Course admin and grader DO NOT HAVE ACCESS to this instance.
+               total        used        free      shared  buff/cache   available
+Mem:           909Mi       286Mi        76Mi       1.0Mi       642Mi       622Mi
+Swap:             0B          0B          0B
+```
 
 The “System restart required” indicates that some of the installed software requires that you reboot your instance. You can do this by typing:
 
-`$ sudo shutdown -r now`
+`$` **`sudo shutdown -r now`**
 
 Don’t do this now\! But you want to do it at some point.
 
 The next two lines indicate the version of the `e11` command running on your instance and the matching version running on [`csci-e-11.org`](http://csci-e-11.org). If these two numbers do not match, you can use the e11 update command to update your version:
 
-`$ e11 update`
+`$` **`e11 update`**
 
 The next line indicates that the grader software cannot log into your instance to grade it. You need to give access, which you do with this command:
 
-`$ e11 access on`
+`$` **`e11 access on`**
 
 The final lines indicate that there is 76 MiB of free memory on this instance, but 622 MiB of available memory. This is possible because 642MiB of the 909MiB available to the operating system is being used by purgable buffers. Labs 3, 4, 5, 6 and 7 all consume memory if you leave their servers running, and in some cases, this will cause problems. You can avoid these problems by shutting down each lab service after you have received a grade. We will give you instructions on how to do this.
 
@@ -432,7 +434,7 @@ The line with “Swap” indicates how much virtual memory is available. By defa
 
 Finally, you can get more information about the `e11` command by typing:
 
-`$ man e11`
+`$` **`man e11`**
 
 # **Tell us about your AWS instance** {#tell-us-about-your-aws-instance}
 
@@ -447,15 +449,15 @@ You can get the public IP address and your InstanceID from the account console. 
 
 You can get your IP address with the command:
 
- `$ curl -s https://checkip.amazonaws.com`
+`$` **`curl -s https://checkip.amazonaws.com`**
 
 Here is an example:
 
-`![][image21]`
+![][image21]
 
 You can get your AWS Instance ID using this command:
 
-`$ aws sts get-caller-identity`
+`$` **`aws sts get-caller-identity`**
 
 If you run this command now, you will see an error message like this:
 
@@ -509,7 +511,7 @@ We will need to create a new IAM Role and give it permission to execute the **st
 
 14. Verify that your instance can now run that command:
 
-    `$ aws sts get-caller-identity`
+    `$` **`aws sts get-caller-identity`**
 
     ![][image36]
 
@@ -528,32 +530,38 @@ Of course, the details of what you see will be different..
 Now you can enter this information into the `e11` command:
 
 16. Run the `e11 config` command from your instance. Below, we run it for Simson. (You can get your instance’s id, and your instance’s public IP address, from the AWS dashboard. *Don’t use the “Web browser IP address seen in the “HARVARD CSCI E-11 Dashboard” as seen in the screenshot here above\!)*
-    `ubuntu@sgarfinkelfas:~$ e11 config`
-    `preferred_name: [] Simson Garfinkel`
-    `email: [] sgarfinkel@fas.harvard.edu`
-    `course_key: [] d11f49`
-    `public_ip: [] 3.133.144.134`
-    `instanceId: [] i-051217472c438d44b`
-    `Writing configuration to /home/ubuntu/e11-config.ini:`
-    `[student]`
-    `preferred_name = Simson Garfinkel`
-    `email = sgarfinkel@fas.harvard.edu`
-    `course_key = d11f49`
-    `public_ip = 3.133.144.134`
-    `instanceid = i-051217472c438d44b`
+
+    ```
+    ubuntu@sgarfinkelfas:~$ e11 config
+    preferred_name: [] Simson Garfinkel
+    email: [] sgarfinkel@fas.harvard.edu
+    course_key: [] d11f49
+    public_ip: [] 3.133.144.134
+    instanceId: [] i-051217472c438d44b
+    Writing configuration to /home/ubuntu/e11-config.ini:
+    [student]
+    preferred_name = Simson Garfinkel
+    email = sgarfinkel@fas.harvard.edu
+    course_key = d11f49
+    public_ip = 3.133.144.134
+    instanceid = i-051217472c438d44b
 
 
-    `Done!`
-    `ubuntu@sgarfinkelfas:~$`
+    Done!
+    ubuntu@sgarfinkelfas:~$
+    ```
 
 
 
 17. Run the `e11 register` command. Below we run it:
-    `ubuntu@sgarfinkelfas:~$ e11 register`
-    `Attempting to register...`
-    `Registered!`
-    `If you do not receive a message in 60 seconds, check your email address and try again.`
-    `ubuntu@sgarfinkelfas:~$`
+
+    ```
+    ubuntu@sgarfinkelfas:~$ e11 register
+    Attempting to register...
+    Registered!
+    If you do not receive a message in 60 seconds, check your email address and try again.
+    ubuntu@sgarfinkelfas:~$
+    ```
 
     Note: If you made an error when you ran `e11 config`, you will need to run it again\!
 
@@ -569,9 +577,11 @@ Now you can enter this information into the `e11` command:
 
 Some students don’t like the course staff's ability to log into their VMs. If you feel that you don’t want anybody to be able to log in other than you, you can turn off access with the `e11 access` command:
 
-`ubuntu@sgarfinkelfas:~$ e11 access off`
-`2025-09-13 08:21:23,335 INFO [e11 __main__.py:70 do_access_off] Revoking access from course admins...`
-`ubuntu@sgarfinkelfas:~$`
+```
+ubuntu@sgarfinkelfas:~$ e11 access off
+2025-09-13 08:21:23,335 INFO [e11 __main__.py:70 do_access_off] Revoking access from course admins...
+ubuntu@sgarfinkelfas:~$
+```
 
 Now if you reload the dashboard and click **check**, you should see:
 
@@ -597,76 +607,80 @@ Modern Linux systems use a new logging system called `systemd` and a logging pro
 
 The configuration files for systemd are kept in the directory `/etc/systemd`:
 
-`[ec2-user@ip-172-31-17-177 ~]$ ls -l  /etc/systemd/`
-`total 64`
-`-rw-r--r--.  1 root root   845 Feb 28  2024 coredump.conf`
-`-rw-r--r--.  1 root root   766 Feb 28  2024 homed.conf`
-`-rw-r--r--.  1 root root  1282 Feb 28  2024 journald.conf`
-`-rw-r--r--.  1 root root  1539 Jun 17 21:20 logind.conf`
-`drwxr-xr-x.  2 root root     6 Jun 17 21:21 network`
-`-rw-r--r--.  1 root root   846 Feb 28  2024 networkd.conf`
-`-rw-r--r--.  1 root root   804 Feb 28  2024 oomd.conf`
-`-rw-r--r--.  1 root root   670 Feb 28  2024 pstore.conf`
-`-rw-r--r--.  1 root root  1398 Jun 17 21:20 resolved.conf`
-`-rw-r--r--.  1 root root   953 Feb 28  2024 sleep.conf`
-`drwxr-xr-x. 21 root root 16384 Nov 22 05:04 system`
-`-rw-r--r--.  1 root root  2080 Jun 17 21:20 system.conf`
-`drwxr-xr-x.  2 root root    28 Nov 22 05:04 system.conf.d`
-`-rw-r--r--.  1 root root   856 Jun 17 21:20 timesyncd.conf`
-`drwxr-xr-x.  5 root root   107 Nov 22 05:02 user`
-`-rw-r--r--.  1 root root  1415 Jun 17 21:20 user.conf`
-`[ec2-user@ip-172-31-17-177 ~]$`
+```
+[ec2-user@ip-172-31-17-177 ~]$ ls -l  /etc/systemd/
+total 64
+-rw-r--r--.  1 root root   845 Feb 28  2024 coredump.conf
+-rw-r--r--.  1 root root   766 Feb 28  2024 homed.conf
+-rw-r--r--.  1 root root  1282 Feb 28  2024 journald.conf
+-rw-r--r--.  1 root root  1539 Jun 17 21:20 logind.conf
+drwxr-xr-x.  2 root root     6 Jun 17 21:21 network
+-rw-r--r--.  1 root root   846 Feb 28  2024 networkd.conf
+-rw-r--r--.  1 root root   804 Feb 28  2024 oomd.conf
+-rw-r--r--.  1 root root   670 Feb 28  2024 pstore.conf
+-rw-r--r--.  1 root root  1398 Jun 17 21:20 resolved.conf
+-rw-r--r--.  1 root root   953 Feb 28  2024 sleep.conf
+drwxr-xr-x. 21 root root 16384 Nov 22 05:04 system
+-rw-r--r--.  1 root root  2080 Jun 17 21:20 system.conf
+drwxr-xr-x.  2 root root    28 Nov 22 05:04 system.conf.d
+-rw-r--r--.  1 root root   856 Jun 17 21:20 timesyncd.conf
+drwxr-xr-x.  5 root root   107 Nov 22 05:02 user
+-rw-r--r--.  1 root root  1415 Jun 17 21:20 user.conf
+[ec2-user@ip-172-31-17-177 ~]$
+```
 
 The configuration file we care about is `/etc/systemd/journald.conf`:
 
-`[ec2-user@ip-172-31-17-177 ~]$ cat /etc/systemd/journald.conf`
-`#  This file is part of systemd.`
-`#`
-`#  systemd is free software; you can redistribute it and/or modify it under the`
-`#  terms of the GNU Lesser General Public License as published by the Free`
-`#  Software Foundation; either version 2.1 of the License, or (at your option)`
-`#  any later version.`
-`#`
-`# Entries in this file show the compile time defaults. Local configuration`
-`# should be created by either modifying this file, or by creating "drop-ins" in`
-`# the journald.conf.d/ subdirectory. The latter is generally recommended.`
-`# Defaults can be restored by simply deleting this file and all drop-ins.`
-`#`
-`# Use 'systemd-analyze cat-config systemd/journald.conf' to display the full config.`
-`#`
-`# See journald.conf(5) for details.`
+```
+[ec2-user@ip-172-31-17-177 ~]$ cat /etc/systemd/journald.conf
+#  This file is part of systemd.
+#
+#  systemd is free software; you can redistribute it and/or modify it under the
+#  terms of the GNU Lesser General Public License as published by the Free
+#  Software Foundation; either version 2.1 of the License, or (at your option)
+#  any later version.
+#
+# Entries in this file show the compile time defaults. Local configuration
+# should be created by either modifying this file, or by creating "drop-ins" in
+# the journald.conf.d/ subdirectory. The latter is generally recommended.
+# Defaults can be restored by simply deleting this file and all drop-ins.
+#
+# Use 'systemd-analyze cat-config systemd/journald.conf' to display the full config.
+#
+# See journald.conf(5) for details.
 
-`[Journal]`
-`#Storage=auto`
-`#Compress=yes`
-`#Seal=yes`
-`#SplitMode=uid`
-`#SyncIntervalSec=5m`
-`#RateLimitIntervalSec=30s`
-`#RateLimitBurst=10000`
-`#SystemMaxUse=`
-`#SystemKeepFree=`
-`#SystemMaxFileSize=`
-`#SystemMaxFiles=100`
-`#RuntimeMaxUse=`
-`#RuntimeKeepFree=`
-`#RuntimeMaxFileSize=`
-`#RuntimeMaxFiles=100`
-`#MaxRetentionSec=`
-`#MaxFileSec=1month`
-`#ForwardToSyslog=no`
-`#ForwardToKMsg=no`
-`#ForwardToConsole=no`
-`#ForwardToWall=yes`
-`#TTYPath=/dev/console`
-`#MaxLevelStore=debug`
-`#MaxLevelSyslog=debug`
-`#MaxLevelKMsg=notice`
-`#MaxLevelConsole=info`
-`#MaxLevelWall=emerg`
-`#LineMax=48K`
-`#ReadKMsg=yes`
-`#Audit=yes`
+[Journal]
+#Storage=auto
+#Compress=yes
+#Seal=yes
+#SplitMode=uid
+#SyncIntervalSec=5m
+#RateLimitIntervalSec=30s
+#RateLimitBurst=10000
+#SystemMaxUse=
+#SystemKeepFree=
+#SystemMaxFileSize=
+#SystemMaxFiles=100
+#RuntimeMaxUse=
+#RuntimeKeepFree=
+#RuntimeMaxFileSize=
+#RuntimeMaxFiles=100
+#MaxRetentionSec=
+#MaxFileSec=1month
+#ForwardToSyslog=no
+#ForwardToKMsg=no
+#ForwardToConsole=no
+#ForwardToWall=yes
+#TTYPath=/dev/console
+#MaxLevelStore=debug
+#MaxLevelSyslog=debug
+#MaxLevelKMsg=notice
+#MaxLevelConsole=info
+#MaxLevelWall=emerg
+#LineMax=48K
+#ReadKMsg=yes
+#Audit=yes
+```
 
 As you can see, there are a lot of configuration options\!
 
@@ -684,15 +698,15 @@ As you can see, there are a lot of configuration options\!
 
 **NOTE 2 — Remember, this file must be edited as the superuser, so you will probably use one of the following commands to edit the file:**
 
-`$ sudo nano /etc/systemd/journald.conf`
+`$` **`sudo nano /etc/systemd/journald.conf`**
 
-`$ sudo vim /etc/systemd/journald.conf`
+`$` **`sudo vim /etc/systemd/journald.conf`**
 
-`$ sudo emacs /etc/systemd/journald.conf`
+`$` **`sudo emacs /etc/systemd/journald.conf`**
 
 2. Restart the journal daemon:
 
-   `$ sudo systemctl restart systemd-journald`
+   `$` **`sudo systemctl restart systemd-journald`**
 
 Your instance will now retain logs for 6 months.
 
@@ -702,21 +716,21 @@ Your instance is equipped with a server with the Secure Shell program. When you 
 
 The Linux command `last` will show every time you log into your server:
 
-`$ last`
+`$` **`last`**
 
 However, the `last` command does not show login *attempts*. To see those, look at the SSH logs. You do that with the `journalctl` command, with an argument  **`-g`** that indicates a string to search the journal entries:
 
-`$ journalctl -g sshd`
+`$` **`journalctl -g sshd`**
 
 If you want to see the invalid user attempts, you can use this command:
 
-`$ journalctl -g 'Invalid user'`
+`$` **`journalctl -g 'Invalid user'`**
 
 After your computer has been running for a while, you will notice that a lot of people have tried to break into it. But if you don’t see anything at first, that just means you haven’t waited long enough…
 
 The times are in UTC; you can change them to local time by changing the TZ variable. For example:
 
-`$ export TZ="America/New_York"`
+`$` **`export TZ="America/New_York"`**
 
 ![][image43]
 
@@ -726,7 +740,7 @@ Want to learn everything that `journalctl` can do? Type **`man journalctl`**.
 
 This command writes all of the attacks in the last two weeks to a file:
 
-`$ journalctl  --since "14 days ago" -g 'Invalid user'`
+`$` **`journalctl  --since "14 days ago" -g 'Invalid user'`**
 
 Note the single quotes versus double quotes. They are different, but in this example, you can use either, as long as you use them in matching pairs\! Most important, they must be **straight quotes** (like this: "14 days ago" and 'Invalid user'), not angle quotes or curly quotes (not like this:  “14 days ago” or '`Invalid user`' or \``Invalid user`\`).
 
@@ -736,37 +750,41 @@ Also, notice that **`--since`** has two hyphens in a row, while **`-g`** has a s
 
 Want to learn about systemd time? Type:
 
-`$ man systemd.time`
+`$` **`man systemd.time`**
 
 This command writes the attacks to a file called `attacks.log` (enter it all on one line):
 
-`$ journalctl  --since "14 days ago" -g 'Invalid user' > attacks.log`
+`$` **`journalctl  --since "14 days ago" -g 'Invalid user' > attacks.log`**
 
 Let’s look at how big the file is:
 
-`$ ls -l attacks.log`
+`$` **`ls -l attacks.log`**
 
-`$ wc -l attacks.log`
+`$` **`wc -l attacks.log`**
 
 Let’s look at the first 5 lines:
 
-`$ head -5 attacks.log`
+`$` **`head -5 attacks.log`**
 
-`Jan 25 12:00:03 simsong.csci-e-11.org sshd[620240]: Invalid user csci-e-11-veritas-E11-3.14.68.84 from 137.83.22.241 port 51916`
-`Jan 25 12:35:11 simsong.csci-e-11.org sshd[622193]: Invalid user sammy from 177.11.184.55 port 29669`
-`Jan 25 12:36:32 simsong.csci-e-11.org sshd[622262]: Invalid user steam from 186.13.143.106 port 58872`
-`Jan 25 12:38:54 simsong.csci-e-11.org sshd[622388]: Invalid user ubuntu from 186.13.143.106 port 59646`
-`Jan 25 12:40:48 simsong.csci-e-11.org sshd[622516]: Invalid user deploy from 186.13.143.106 port 35960`
+```
+Jan 25 12:00:03 simsong.csci-e-11.org sshd[620240]: Invalid user csci-e-11-veritas-E11-3.14.68.84 from 137.83.22.241 port 51916
+Jan 25 12:35:11 simsong.csci-e-11.org sshd[622193]: Invalid user sammy from 177.11.184.55 port 29669
+Jan 25 12:36:32 simsong.csci-e-11.org sshd[622262]: Invalid user steam from 186.13.143.106 port 58872
+Jan 25 12:38:54 simsong.csci-e-11.org sshd[622388]: Invalid user ubuntu from 186.13.143.106 port 59646
+Jan 25 12:40:48 simsong.csci-e-11.org sshd[622516]: Invalid user deploy from 186.13.143.106 port 35960
+```
 
 Let’s look at the last 5 lines:
 
-`$ tail -5 attacks.log`
+`$` **`tail -5 attacks.log`**
 
-`Feb 08 08:38:53 simsong.csci-e-11.org sshd[1724137]: Invalid user ubuntu from 121.188.189.5 port 33524`
-`Feb 08 08:38:55 simsong.csci-e-11.org sshd[1724139]: Invalid user pi from 121.188.189.5 port 33675`
-`Feb 08 08:38:57 simsong.csci-e-11.org sshd[1724141]: Invalid user baikal from 121.188.189.5 port 33905`
-`Feb 08 08:42:41 simsong.csci-e-11.org sshd[1724337]: Invalid user user1 from 121.224.115.232 port 32934`
-`Feb 08 11:21:10 simsong.csci-e-11.org sudo[1733127]: ec2-user : TTY=pts/9 ; PWD=/home/ec2-user ; USER=root ; COMMAND=/usr/bin/journalctl -g 'Invalid user'`
+```
+Feb 08 08:38:53 simsong.csci-e-11.org sshd[1724137]: Invalid user ubuntu from 121.188.189.5 port 33524
+Feb 08 08:38:55 simsong.csci-e-11.org sshd[1724139]: Invalid user pi from 121.188.189.5 port 33675
+Feb 08 08:38:57 simsong.csci-e-11.org sshd[1724141]: Invalid user baikal from 121.188.189.5 port 33905
+Feb 08 08:42:41 simsong.csci-e-11.org sshd[1724337]: Invalid user user1 from 121.224.115.232 port 32934
+Feb 08 11:21:10 simsong.csci-e-11.org sudo[1733127]: ec2-user : TTY=pts/9 ; PWD=/home/ec2-user ; USER=root ; COMMAND=/usr/bin/journalctl -g 'Invalid user'
+```
 
 Notice that the last line is not an attack, but rather my `su` command – which is also written to the log, and contains the text `Invalid user`\! To fix that, we can tell journalctl to only give us the logs from the `ssh` by adding the `-u ssh` option.
 
@@ -774,15 +792,17 @@ Also, we can make the dates easier to read by adding by the `--output=short-full
 
 So now our command looks like this:
 
-`$ journalctl -u ssh --output=short-full --since "14 days ago" –g 'Invalid user' > attacks2.log`
+`$` **`journalctl -u ssh --output=short-full --since "14 days ago" –g 'Invalid user' > attacks2.log`**
 
-`$ head attacks2.log`
+`$` **`head attacks2.log`**
 
-`Sat 2025-01-25 12:00:03 UTC simsong.csci-e-11.org sshd[620240]: Invalid user csci-e-11-veritas-E11-3.14.68.84 from 137.83.22.241 port 51916`
-`Sat 2025-01-25 12:35:11 UTC simsong.csci-e-11.org sshd[622193]: Invalid user sammy from 177.11.184.55 port 29669`
-`Sat 2025-01-25 12:36:32 UTC simsong.csci-e-11.org sshd[622262]: Invalid user steam from 186.13.143.106 port 58872`
-`Sat 2025-01-25 12:38:54 UTC simsong.csci-e-11.org sshd[622388]: Invalid user ubuntu from 186.13.143.106 port 59646`
-`Sat 2025-01-25 12:40:48 UTC simsong.csci-e-11.org sshd[622516]: Invalid user deploy from 186.13.143.106 port 35960`
+```
+Sat 2025-01-25 12:00:03 UTC simsong.csci-e-11.org sshd[620240]: Invalid user csci-e-11-veritas-E11-3.14.68.84 from 137.83.22.241 port 51916
+Sat 2025-01-25 12:35:11 UTC simsong.csci-e-11.org sshd[622193]: Invalid user sammy from 177.11.184.55 port 29669
+Sat 2025-01-25 12:36:32 UTC simsong.csci-e-11.org sshd[622262]: Invalid user steam from 186.13.143.106 port 58872
+Sat 2025-01-25 12:38:54 UTC simsong.csci-e-11.org sshd[622388]: Invalid user ubuntu from 186.13.143.106 port 59646
+Sat 2025-01-25 12:40:48 UTC simsong.csci-e-11.org sshd[622516]: Invalid user deploy from 186.13.143.106 port 35960
+```
 
 That’s much better\!
 
@@ -798,54 +818,60 @@ To get an A, you will need to find the user and remove it with the **`deluser`**
 
 The `e11` command can find basic problems with this lab with this command:
 
-`$ e11 check lab1`
+`$` **`e11 check lab1`**
 
 If the command doesn’t work, you can also try:
 
-`$ e11 doctor`
+`$` **`e11 doctor`**
 
 # **Getting Graded** {#getting-graded}
 
 You can use the e11 command to check your system:
 
-`$ e11 check lab1`
-`=== lab1 Results ===`
-`Score: 5.0 / 5.0`
+```
+$ e11 check lab1
+=== lab1 Results ===
+Score: 5.0 / 5.0
 
-`-- PASSES --`
-  `✔ test_autograder_key_present`
-  `✔ test_hacker_user_deleted`
-  ~~`✔ test_no_ssh_on_port_80`~~
-  ~~`✔ test_ssh80_service_inactive_and_disabled`~~
-`$`
+-- PASSES --
+  ✔ test_autograder_key_present
+  ✔ test_hacker_user_deleted
+  ✔ test_no_ssh_on_port_80
+  ✔ test_ssh80_service_inactive_and_disabled
+$
+```
+
+The original handout crosses out `test_no_ssh_on_port_80` and `test_ssh80_service_inactive_and_disabled` in both grading examples.
 
 You may see more tests\!
 
 If you have not enabled access for the grader, you will see something like this:
 
-`$ e11 check lab1`
-`=== lab1 Results ===`
-`Score: 3.75 / 5.0`
+```
+$ e11 check lab1
+=== lab1 Results ===
+Score: 3.75 / 5.0
 
-`-- PASSES --`
-  `✔ test_hacker_user_deleted`
-  ~~`✔ test_no_ssh_on_port_80`~~
-  ~~`✔ test_ssh80_service_inactive_and_disabled`~~
+-- PASSES --
+  ✔ test_hacker_user_deleted
+  ✔ test_no_ssh_on_port_80
+  ✔ test_ssh80_service_inactive_and_disabled
 
-`-- FAILURES --`
+-- FAILURES --
 
-`✘ test_autograder_key_present: Expected pattern not found: ssh\-ed25519\ AAAAC3NzaC1lZDI1NTE5AAAAIEK/6zvwwWOO\+ui4zbUYN558g\+LKh5N8f3KpoyKKrmoR\ auto\-grader\-do\-not\-delete`
-`----- context -----`
-    `1  ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFf8CTMuTHq2ak59hMseTqten9v9QI30DUgH+C6Z0Xv4 Seasons`
-`$`
+✘ test_autograder_key_present: Expected pattern not found: ssh\-ed25519\ AAAAC3NzaC1lZDI1NTE5AAAAIEK/6zvwwWOO\+ui4zbUYN558g\+LKh5N8f3KpoyKKrmoR\ auto\-grader\-do\-not\-delete
+----- context -----
+    1  ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFf8CTMuTHq2ak59hMseTqten9v9QI30DUgH+C6Z0Xv4 Seasons
+$
+```
 
 If you see that, you need to turn access on for the grader:
 
-`$ e11 access on`
+`$` **`e11 access on`**
 
 Remember, you can request that the lab be graded at any time using this command:
 
-`$ e11 grade lab1`
+`$` **`e11 grade lab1`**
 
 Note: If you have not passed all of the tests, we will continue to grade your lab once a day in the 5 days leading up to the assignment being due. After the assignment is due, you can continue to run the `check` command, but you can no longer be graded.
 
@@ -865,11 +891,11 @@ If you are interested in learning more about your EC2 instance, here are some th
 
 The instance metadata service is protected with an authentication token. To use it, you first need to get a token:
 
-**TOKEN=$(curl \-X PUT "http://169.254.169.254/latest/api/token" \-H "X-aws-ec2-metadata-token-ttl-seconds: 21600")**
+`$` **`TOKEN=$(curl -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 21600")`**
 
 Once you have the token, you can start to explore:
 
-**curl \-H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/**
+`$` **`curl -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/`**
 
 ##
 
@@ -879,13 +905,15 @@ You don’t need to log into the AWS console to access your EC2 instance — you
 
 You log into your instance using the SSH protocol. When you created your instance, the public key was stored in the file `/home/ec2-user/.ssh/authorized_keys`. You can add more keys to this file. (Attackers that break into your system frequently add their own\!) So take a look at these files:
 
-$ **ls \-al .ssh**
+```
+$ ls -al .ssh
 total 28
 drwx------.  2 ec2-user ec2-user    71 Jan 14 16:00 ./
 drwx------. 13 ec2-user ec2-user 16384 Jan 18 23:33 ../
-\-rw-------.  1 ec2-user ec2-user    92 Jan 14 02:39 authorized\_keys
-\-rw-------.  1 ec2-user ec2-user   828 Jan 14 16:00 known\_hosts
-\-rw-r--r--.  1 ec2-user ec2-user    92 Jan 14 16:00 known\_hosts.old
+-rw-------.  1 ec2-user ec2-user    92 Jan 14 02:39 authorized_keys
+-rw-------.  1 ec2-user ec2-user   828 Jan 14 16:00 known_hosts
+-rw-r--r--.  1 ec2-user ec2-user    92 Jan 14 16:00 known_hosts.old
+```
 
 The `known_hosts` file is a list of other servers that this server has contacted with ssh. Do you have one?
 
@@ -895,7 +923,7 @@ If you are using a Windows computer, we recommend installing [Windows Subsystem 
 
 Install both the ssh client and server:
 
-**`sudo apt install openssh-server`**
+`$` **`sudo apt install openssh-server`**
 
 This will allow you to remotely access other machines from your Windows computer. If you want to access your Windows computer remotely via SSH, you will need to do some additional work. [This article we found](https://jmmv.dev/2022/02/wsl-ssh-access.html) contains the necessary instructions. s
 

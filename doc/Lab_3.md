@@ -78,19 +78,19 @@ In Lab 2 we created a TLS certificate for *smashedemail.csci-e-11.org* and added
 
 Lab 3 builds upon Lab 2, but you will find new files in the [lab3 folder of the git repo](https://github.com/Harvard-CSCI-E-11/spring27/tree/main/lab3/):
 
-	lab3/Makefile — a Makefile with new targets
+* `lab3/Makefile` — a Makefile with new targets
 
-	lab3/README.md — describes some of what’s different
+* `lab3/README.md` — describes some of what’s different
 
-	lab3/lab3.service-simple\_flask\_application — A Linux service for your first flask application that serves the application on port 8003\.
+* `lab3/lab3.service-simple_flask_application` — A Linux service for your first flask application that serves the application on port 8003\.
 
-	lab3/lab3.service-student\_server — A Linux service for your second flask application that also serves the application on port 8003\. You can only run one server at a time\!
+* `lab3/lab3.service-student_server` — A Linux service for your second flask application that also serves the application on port 8003\. You can only run one server at a time\!
 
-	lab3/lab3-nginx-patch — The changes you will make to the nginx configuration file to pass through requests to the gunicorn server running on port 8003
+* `lab3/lab3-nginx-patch` — The changes you will make to the nginx configuration file to pass through requests to the gunicorn server running on port 8003
 
-	lab3/simple\_flask\_application.py — The simple flask application
+* `lab3/simple_flask_application.py` — The simple flask application
 
-	lab3/student\_server.py —The student server
+* `lab3/student_server.py` —The student server
 
 # **Getting Started — First Read The Docs\!** {#getting-started-—-first-read-the-docs!}
 
@@ -116,7 +116,7 @@ Try out SQL injection attacks here: [SQL Injection (W3Cshools)](https://www.w3sc
 
 # **Add Another Name to Your TLS certificate** {#add-another-name-to-your-tls-certificate}
 
-In Lab 2 you set the hostname of your instance to be *smashedemail*.csci-e-11.org*,* where  *smashedemail* is somehow related to your email address.
+In Lab 2 you set the hostname of your instance to be *smashedemail*.csci-e-11.org, where  *smashedemail* is somehow related to your email address.
 
 However, when we created that DNS name for you in the csci-e-11.org domain, for you, we actually created several other DNSs, all pointing to the same IP address:
 
@@ -150,7 +150,7 @@ You should see a certificate error:
 
 ![][image2]
 
-That’s because the original certificate was just fo*r [https://smashedemail.csci-e-11.org](https://smashedemail.csci-e-11.org)* and not for [*https://smashedemail-lab3.csci-e-11.org*](https://smashedemail-lab3.csci-e-11.org). If you override the warning (via the *Advanced* button) you’ll see your original default page for the first domain:
+That’s because the original certificate was just for [*https://smashedemail.csci-e-11.org*](https://smashedemail.csci-e-11.org) and not for [*https://smashedemail-lab3.csci-e-11.org*](https://smashedemail-lab3.csci-e-11.org). If you override the warning (via the *Advanced* button) you’ll see your original default page for the first domain:
 
 ![][image3]
 
@@ -164,15 +164,16 @@ The openssl command allows you to perform many cryptographic operations from the
 
 Below, we use the command to examine the server certificate. Try this example with your server certificate host and server certificate by changing **sgarfinkelfas** to your **smashedmail**.
 
-$ **openssl s\_client \-host sgarfinkelfas.csci-e-11.org \-port 443 \</dev/null | openssl x509 \-noout \-text**
+`$` **`openssl s_client -host sgarfinkelfas.csci-e-11.org -port 443 </dev/null | openssl x509 -noout -text`**
 
 You will see output similar to the following. Your certificate will have slightly different values, of course\!
 
-depth=2 C \= US, O \= Internet Security Research Group, CN \= ISRG Root X1
+```
+depth=2 C = US, O = Internet Security Research Group, CN = ISRG Root X1
 verify return:1
-depth=1 C \= US, O \= Let's Encrypt, CN \= E5
+depth=1 C = US, O = Let's Encrypt, CN = E5
 verify return:1
-depth=0 CN \= sgarfinkelfas.csci-e-11.org
+depth=0 CN = sgarfinkelfas.csci-e-11.org
 verify return:1
 DONE
 Certificate:
@@ -181,11 +182,11 @@ Certificate:
         Serial Number:
             05:da:0c:fc:df:f1:48:4d:c2:11:76:24:75:0d:54:55:8d:01
         Signature Algorithm: ecdsa-with-SHA384
-        Issuer: C \= US, O \= Let's Encrypt, CN \= E5
+        Issuer: C = US, O = Let's Encrypt, CN = E5
         Validity
             Not Before: Aug 14 13:06:36 2025 GMT
             Not After : Nov 12 13:06:35 2025 GMT
-        Subject: CN \= sgarfinkelfas.csci-e-11.org
+        Subject: CN = sgarfinkelfas.csci-e-11.org
         Subject Public Key Info:
             Public Key Algorithm: id-ecPublicKey
                 Public-Key: (256 bit)
@@ -209,7 +210,7 @@ Certificate:
             X509v3 Authority Key Identifier:
                 9F:2B:5F:CF:3C:21:4F:9D:04:B7:ED:2B:2C:C4:C6:70:8B:D2:D7:0D
             Authority Information Access:
-                CA Issuers \- URI:http://e5.i.lencr.org/
+                CA Issuers - URI:http://e5.i.lencr.org/
             X509v3 Subject Alternative Name:
                 DNS:sgarfinkelfas.csci-e-11.org
             X509v3 Certificate Policies:
@@ -250,21 +251,23 @@ Certificate:
         37:5c:4c:ad:dc:33:6f:a1:fd:fa:9e:bf:bc:e4:29:59:5d:52:
         39:9e:7e:a2:5c:a1:4c:d8:1f:f2:b5:06:41:3d:0c:22:78:4c:
         60:6d:3a:e6:bc:ab:70:ba:b3:87:10:a2
+```
 
 Now look at the options that the certbot command gives you:
 
-$ **certbot \-h**
+`$` **`certbot -h`**
 
 You will see that you want to use the certbot \-d command to specify both the old and the new domain names:
 
-$ **sudo certbot \-d [smashedemail.csci-e-11.org](http://smashedemail.csci-e-11.org) \-d smashedemail-lab3.csci-e-11.org**
+`$` **`sudo certbot -d smashedemail.csci-e-11.org -d smashedemail-lab3.csci-e-11.org`**
 
 You should see output that looks like this:
 
-$ **sudo certbot \-d [sgarfinkelfas.csci-e-11.org](http://sgarfinkelfas.csci-e-11.org) \-d sgarfinkelfas-lab3.csci-e-11.org**
+```
+$ sudo certbot -d sgarfinkelfas.csci-e-11.org -d sgarfinkelfas-lab3.csci-e-11.org
 Saving debug log to /var/log/letsencrypt/letsencrypt.log
 
-\- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \-
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 You have an existing certificate that contains a portion of the domains you
 requested (ref: /etc/letsencrypt/renewal/sgarfinkelfas.csci-e-11.org.conf)
 
@@ -275,8 +278,8 @@ sgarfinkelfas-lab3.csci-e-11.org.
 
 Do you want to expand and replace this existing certificate with the new
 certificate?
-\- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \-
-(E)xpand/(C)ancel: **E**
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+(E)xpand/(C)ancel: E
 Renewing an existing certificate for sgarfinkelfas.csci-e-11.org and sgarfinkelfas-lab3.csci-e-11.org
 
 Successfully received certificate.
@@ -291,12 +294,13 @@ Successfully deployed certificate for sgarfinkelfas.csci-e-11.org to /etc/nginx/
 Successfully deployed certificate for sgarfinkelfas-lab3.csci-e-11.org to /etc/nginx/sites-enabled/default
 Your existing certificate has been successfully renewed, and the new certificate has been installed.
 
-\- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \-
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 If you like Certbot, please consider supporting our work by:
- \* Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
- \* Donating to EFF:                    https://eff.org/donate-le
-\- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \- \-
+ * Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
+ * Donating to EFF:                    https://eff.org/donate-le
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 $
+```
 
 Notice:
 
@@ -305,7 +309,7 @@ Notice:
 
 Now look at the default file:
 
-$ **more /etc/nginx/sites-enabled/default**
+`$` **`more /etc/nginx/sites-enabled/default`**
 
 You will see that there are five blocks that begin with this line:
 
@@ -321,14 +325,16 @@ Each of these blocks is a server control block:
 
 Restart the nginx webserver and test your certificate:
 
-$ **sudo systemctl daemon-reload**
+`$` **`sudo systemctl daemon-reload`**
 
-$ **sudo systemctl restart nginx.service**
+`$` **`sudo systemctl restart nginx.service`**
 
 Now use **openssl** to look at the certificate again and you will see that there are two names:
 
-            X509v3 Subject Alternative Name:
-                DNS:smashedemail-lab3.csci-e-11.org, DNS:smashedemail.csci-e-11.org
+```
+X509v3 Subject Alternative Name:
+    DNS:smashedemail-lab3.csci-e-11.org, DNS:smashedemail.csci-e-11.org
+```
 
 Restart your web browser and go to the website. You should see the same web page, but the certificate error should be gone. (If you had previously “clicked through” the security warning via the *Advanced* button, subsequent accesses might not repeat the full-page warning, but rather display a small *Not secure* or similar tag near the URL. You should not be seeing that now, either.)l
 
@@ -342,9 +348,11 @@ We use [uv](https://docs.astral.sh/uv/) to install each lab’s locked Python de
 
 The uv projects for this class are all set up, but you do need to activate the environments. To get started with lab 3, type these commands. (At the end of the second and third lines are comments, introduced by the comment character \#. These are present for your benefit; you do not need to type them.)
 
-$ **cd \~/course/lab3**
-$ **uv sync --locked**		   \# install the dependencies
-$ **source .venv/bin/activate** \# activate the virtual environment, setting PATH and prompt
+`$` **`cd ~/course/lab3`**
+
+`$` **`uv sync --locked`** `# install the dependencies`
+
+`$` **`source .venv/bin/activate`** `# activate the virtual environment, setting PATH and prompt`
 
 # **Running a simple Flask application from the command line** {#running-a-simple-flask-application-from-the-command-line}
 
@@ -357,36 +365,41 @@ In the lab3 directory we have given you two simple flask applications:
 
 Here are the contents of the simple flask application:
 
-\# simple\_flask\_application.py
-\#
+```
+# simple_flask_application.py
+#
 from flask import Flask
 
-app \= Flask(\_\_name\_\_)
+app = Flask(__name__)
 
 @app.route('/')
 def index():
-    return "\<h1\>Hello from Flask\!\</h1\>\\n"
+    return "<h1>Hello from Flask!</h1>\n"
 
-if \_\_name\_\_ \== '\_\_main\_\_':
+if __name__ == '__main__':
     app.run(host='127.0.0.1', port=5000)
 
-\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#
+################
+```
 
 That’s pretty simple\! The @app.route('/') statement routes a single web page (called “/”) and makes it display the HTML snippet.
 
 We can run this application from the Linux command line using this command:
 
-$ **flask \--app simple\_flask\_application:app run \--reload \--port=8003**
+`$` **`flask --app simple_flask_application:app run --reload --port=8003`**
 
 Now, in another window (which you can open by doing another *Connect* from AWS), you can test the application with the curl command, which fetches a URL and displays the results:
 
-$ **curl http://localhost:8003/**
-\<h1\>Hello from Flask\!\</h1\>
+```
+$ curl http://localhost:8003/
+<h1>Hello from Flask!</h1>
 $
+```
 
 One of the main uses of curl is for debugging. For example, we can view the full HTTP headers by adding the \-D \- option.:
 
-$ **curl \-D \- http://localhost:8003/**
+```
+$ curl -D - http://localhost:8003/
 HTTP/1.1 200 OK
 Server: Werkzeug/3.1.3 Python/3.12.3
 Date: Thu, 14 Aug 2025 23:23:21 GMT
@@ -394,8 +407,9 @@ Content-Type: text/html; charset=utf-8
 Content-Length: 27
 Connection: close
 
-\<h1\>Hello from Flask\!\</h1\>
+<h1>Hello from Flask!</h1>
 $
+```
 
 Note the line that states Server: Werkzeug/3.1.3 Python/3.12.3.
 
@@ -427,16 +441,18 @@ Now we need to set up the gunicorn server:
 
 Before you go on, type ^C  (control-C) in the window where Flask is running so that the program exits:
 
-$ **flask \--debug \--app simple\_flask\_application:app run \--reload \--port=8003**
- \* Serving Flask app 'simple\_flask\_application:app'
- \* Debug mode: on
+```
+$ flask --debug --app simple_flask_application:app run --reload --port=8003
+ * Serving Flask app 'simple_flask_application:app'
+ * Debug mode: on
 WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
- \* Running on http://127.0.0.1:8004
+ * Running on http://127.0.0.1:8004
 Press CTRL+C to quit
- \* Restarting with stat
- \* Debugger is active\!
- \* Debugger PIN: 130-083-806
-**^C**$
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 130-083-806
+^C$
+```
 
 # **Running a flask application from gunicorn** {#running-a-flask-application-from-gunicorn}
 
@@ -446,11 +462,13 @@ Let’s set it up.
 
 In this section we will be using the following files in the lab3 folder:
 
-\-rw-rw-r-- 1 ubuntu ubuntu   456 Aug 14 23:55 lab3.service-simple\_flask\_application
-\-rw-rw-r-- 1 ubuntu ubuntu   456 Aug 14 23:55 lab3.service-student\_server
-\-rw-rw-r-- 1 ubuntu ubuntu   239 Aug 14 23:19 simple\_flask\_application.py
-\-rw-rw-r-- 1 ubuntu ubuntu  1429 Aug 15 23:22 student\_data.py
-\-rw-rw-r-- 1 ubuntu ubuntu  2792 Aug 16 01:17 student\_server.py
+```
+-rw-rw-r-- 1 ubuntu ubuntu   456 Aug 14 23:55 lab3.service-simple_flask_application
+-rw-rw-r-- 1 ubuntu ubuntu   456 Aug 14 23:55 lab3.service-student_server
+-rw-rw-r-- 1 ubuntu ubuntu   239 Aug 14 23:19 simple_flask_application.py
+-rw-rw-r-- 1 ubuntu ubuntu  1429 Aug 15 23:22 student_data.py
+-rw-rw-r-- 1 ubuntu ubuntu  2792 Aug 16 01:17 student_server.py
+```
 
 There are other files as well in this directory, but you can ignore them for now. (If you are interested, you can look inside the Makefile to see how the Python environment is set up and run.)
 
@@ -464,26 +482,28 @@ In order for Ubuntu 26.04 to run your server as a service (as opposed to from th
 
 Here are the contents of the file lab3.service-simple\_fask\_application:
 
-\#\#\# install in /etc/systemd/system/lab3.service
-\#\#\# then run:
-\#\#\#  sudo systemctl daemon-reload
-\#\#\#  sudo systemctl start lab3.service
+```
+### install in /etc/systemd/system/lab3.service
+### then run:
+###  sudo systemctl daemon-reload
+###  sudo systemctl start lab3.service
 
-\[Unit\]
+[Unit]
 Description=Gunicorn instance to serve Flask application for Lab 3
 After=network.target
 
-\[Service\]
+[Service]
 User=ubuntu
 Group=ubuntu
 WorkingDirectory=/home/ubuntu/course/lab3
 Environment="PATH=/home/ubuntu/course/lab3/.venv/bin"
-ExecStart=/home/ubuntu/course/lab3/.venv/bin/gunicorn \-w 2 \-b 127.0.0.1:8003 \--reload simple\_flask\_application:app
+ExecStart=/home/ubuntu/course/lab3/.venv/bin/gunicorn -w 2 -b 127.0.0.1:8003 --reload simple_flask_application:app
 Restart=always
 RestartSec=1
 
-\[Install\]
+[Install]
 WantedBy=multi-user.target
+```
 
 Once installed, this service will:
 
@@ -494,13 +514,15 @@ Once installed, this service will:
 
 Install and run the service with these commands:
 
-$ **sudo cp \~/course/lab3/lab3.service-simple\_flask\_application /etc/systemd/system/lab3.service**
-$ **sudo systemctl daemon-reload**
-$ **sudo systemctl start lab3.service**    \# start now
+`$` **`sudo cp ~/course/lab3/lab3.service-simple_flask_application /etc/systemd/system/lab3.service`**
+
+`$` **`sudo systemctl daemon-reload`**
+
+`$` **`sudo systemctl start lab3.service`** `# start now`
 
 You can verify that the service is running with:
 
-$ **sudo systemctl status lab3.service**
+`$` **`sudo systemctl status lab3.service`**
 
 If you see something like this, you have an error:
 
@@ -508,7 +530,7 @@ If you see something like this, you have an error:
 
 You can inspect the error log with journalctl:
 
-$ **sudo journalctl \-u lab3.service \-e**
+`$` **`sudo journalctl -u lab3.service -e`**
 
 However, hopefully you don’t have any errors, and you see something like this:
 
@@ -518,7 +540,8 @@ However, hopefully you don’t have any errors, and you see something like this:
 
 You can now use the curl command:
 
-$ **curl \-D \- http://localhost:8003/**
+```
+$ curl -D - http://localhost:8003/
 HTTP/1.1 200 OK
 Server: gunicorn
 Date: Thu, 14 Aug 2025 23:57:51 GMT
@@ -526,7 +549,8 @@ Connection: close
 Content-Type: text/html; charset=utf-8
 Content-Length: 27
 
-\<h1\>Hello from Flask\!\</h1\>
+<h1>Hello from Flask!</h1>
+```
 
 Notice that this time, the header has this line: Server: gunicorn.
 
@@ -568,105 +592,111 @@ Let’s do this now\!
 
 Edit the file /etc/nginx/sites-available/default on your system with your editor of choice:
 
-$ **sudo nano /etc/nginx/sites-available/default**
+`$` **`sudo nano /etc/nginx/sites-available/default`**
 
 \-or-
 
-$ **sudo vi /etc/nginx/sites-available/default**
+`$` **`sudo vi /etc/nginx/sites-available/default`**
 
 \-or-
 
-$ **sudo emacs /etc/nginx/sites-available/default**
+`$` **`sudo emacs /etc/nginx/sites-available/default`**
 
-Look for the server section that has your lab3 certificate. It should look like these lines; the second with the red highlights is what we will replace. To ensure you’re editing the correct section, make sure to match the last few lines below, up to and including the closing brace\! Then go back and replace the red-highlighted text.
+Look for the server section that has your lab3 certificate. To ensure you’re editing the correct section, match the last few lines below, up to and including the closing brace. Within that server section, you will replace the `location /` block.
 
+```
 server {
 
-        \# SSL configuration
-        \#
-        \# listen 443 ssl default\_server;
-        \# listen \[::\]:443 ssl default\_server;
-        \#
-        \# Note: You should disable gzip for SSL traffic.
-        \# See: https://bugs.debian.org/773332
-        \#
-        \# Read up on ssl\_ciphers to ensure a secure configuration.
-        \# See: https://bugs.debian.org/765782
-        \#
-        \# Self signed certs generated by the ssl-cert package
-        \# Don't use them in a production server\!
-        \#
-        \# include snippets/snakeoil.conf;
+        # SSL configuration
+        #
+        # listen 443 ssl default_server;
+        # listen [::]:443 ssl default_server;
+        #
+        # Note: You should disable gzip for SSL traffic.
+        # See: https://bugs.debian.org/773332
+        #
+        # Read up on ssl_ciphers to ensure a secure configuration.
+        # See: https://bugs.debian.org/765782
+        #
+        # Self signed certs generated by the ssl-cert package
+        # Don't use them in a production server!
+        #
+        # include snippets/snakeoil.conf;
 
         root /var/www/html;
 
-        \# Add index.php to the list if you are using PHP
+        # Add index.php to the list if you are using PHP
         index index.html index.htm index.nginx-debian.html;
-    server\_name smashedemail-lab3.csci-e-11.org; \# managed by Certbot
+    server_name smashedemail-lab3.csci-e-11.org; # managed by Certbot
 
         location / {
-                \# First attempt to serve request as file, then
-                \# as directory, then fall back to displaying a 404\.
-                try\_files $uri $uri/ \=404;
+                # First attempt to serve request as file, then
+                # as directory, then fall back to displaying a 404.
+                try_files $uri $uri/ =404;
         }
 
-        \# pass PHP scripts to FastCGI server
-        \#
-        \#location \~ \\.php$ {
-        \#       include snippets/fastcgi-php.conf;
-        \#
-        \#       \# With php-fpm (or other unix sockets):
-        \#       fastcgi\_pass unix:/run/php/php7.4-fpm.sock;
-        \#       \# With php-cgi (or other tcp sockets):
-        \#       fastcgi\_pass 127.0.0.1:9000;
-        \#}
+        # pass PHP scripts to FastCGI server
+        #
+        #location ~ \.php$ {
+        #       include snippets/fastcgi-php.conf;
+        #
+        #       # With php-fpm (or other unix sockets):
+        #       fastcgi_pass unix:/run/php/php7.4-fpm.sock;
+        #       # With php-cgi (or other tcp sockets):
+        #       fastcgi_pass 127.0.0.1:9000;
+        #}
 
-        \# deny access to .htaccess files, if Apache's document root
-        \# concurs with nginx's one
-        \#
-        \#location \~ /\\.ht {
-        \#       deny all;
-        \#}
+        # deny access to .htaccess files, if Apache's document root
+        # concurs with nginx's one
+        #
+        #location ~ /\.ht {
+        #       deny all;
+        #}
 
-    listen \[::\]:443 ssl; \# managed by Certbot
-    listen 443 ssl; \# managed by Certbot
-    ssl\_certificate /etc/letsencrypt/live/smashedemail.csci-e-11.org/fullchain.pem; \# managed by Certbot
-    ssl\_certificate\_key /etc/letsencrypt/live/smashedemail.csci-e-11.org/privkey.pem; \# managed by Certbot
-    include /etc/letsencrypt/options-ssl-nginx.conf; \# managed by Certbot
-    ssl\_dhparam /etc/letsencrypt/ssl-dhparams.pem; \# managed by Certbot
+    listen [::]:443 ssl; # managed by Certbot
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/smashedemail.csci-e-11.org/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/smashedemail.csci-e-11.org/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
 
 }
+```
 
 **(Don’t enable PHP — Users have reported that this breaks the grader\!)**
 
-Here is the new code to substitute for the red-highlighted section above:
+Here is the new code to substitute for the `location /` block above:
 
-        **location / {**
-            **proxy\_pass http://127.0.0.1:8003;**
-            **proxy\_http\_version 1.1;**
+```
+location / {
+    proxy_pass http://127.0.0.1:8003;
+    proxy_http_version 1.1;
 
-            **proxy\_set\_header Upgrade $http\_upgrade;**
-            **proxy\_set\_header Connection "upgrade";**
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
 
-            **proxy\_set\_header Host $host;**
-            **proxy\_set\_header X-Real-IP $remote\_addr;**
-            **proxy\_set\_header X-Forwarded-For $proxy\_add\_x\_forwarded\_for;**
-            **proxy\_set\_header X-Forwarded-Proto $scheme;**
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
 
-            **proxy\_read\_timeout 86400;**
-            **proxy\_send\_timeout 86400;**
-        **}**
+    proxy_read_timeout 86400;
+    proxy_send_timeout 86400;
+}
+```
 
 Test the configuration:
 
-$ **sudo nginx \-t**
+```
+$ sudo nginx -t
 nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
 nginx: configuration file /etc/nginx/nginx.conf test is successful
 $
+```
 
 And tell the nginx service to reload:
 
-$ **sudo systemctl reload nginx**
+`$` **`sudo systemctl reload nginx`**
 
 Finally, connect to your lab3 virtual host to verify that the simple flask application is running:
 
@@ -682,35 +712,39 @@ The server is vulnerable to an SQL injection attack because it does not use prep
 
 Make sure you are in the correct directory by executing:
 
-$ **cd \~/course/lab3**
+`$` **`cd ~/course/lab3`**
 
 Then, activate the uv environment:
 
-	**source .venv/bin/activate**
+`$` **`source .venv/bin/activate`**
 
 ## **Creating the student database** {#creating-the-student-database}
 
 We’ve given you a program called [student\_data.py](https://github.com/Harvard-CSCI-E-11/spring27/blob/main/lab3/student_data.py) that creates a database of fake student data using the [Faker](https://pypi.org/project/Faker/) python package and returns a connection to the open database. You can run this program using to see the fake data:
 
-(lab3-py3.14) ubuntu@smashedmeail:\~/course/lab3$ **python student\_data.py**
+`(lab3-py3.14) ubuntu@smashedmeail:~/course/lab3$` **`python student_data.py`**
 
 The data is stored in a local SQLite3 database called students.db:
 
-ubuntu@smashedemail:\~/course/lab3$ **ls \-l students.db**
-\-rw-r--r-- 1 ubuntu ubuntu 16384 Aug 15 23:22 students.db
-ubuntu@smashedemail:\~/course/lab3$
+```
+ubuntu@smashedemail:~/course/lab3$ ls -l students.db
+-rw-r--r-- 1 ubuntu ubuntu 16384 Aug 15 23:22 students.db
+ubuntu@smashedemail:~/course/lab3$
+```
 
-Test to make sure you created some records; our results are shown below in blue:
+Test to make sure you created some records. Our results are shown below:
 
-$ **sudo apt install sqlite3**
-$ **echo \-e ".mode column \\n select \* from students limit 5;" | sqlite3 students.db**
-name            email                           student\_id  gpa   sat
-\--------------  \------------------------------  \----------  \----  \----
+```
+$ sudo apt install sqlite3
+$ echo -e ".mode column \n select * from students limit 5;" | sqlite3 students.db
+name            email                           student_id  gpa   sat
+--------------  ------------------------------  ----------  ----  ----
 Diana Long      ilee@jones-higgins.net          S82218      2.22  838
 Hunter Warren   phernandez@smith-francis.com    S40437      3.88  1521
 Kathryn Wilson  garciarobin@gmail.com           S71840      3.19  1131
 Peter Sullivan  rebeccahensley@boyer-white.com  S24004      3.29  1221
 Adam Johnson    richard40@brewer.com            S55892      2.03  1593
+```
 
 (Of course, your students will be different, as these are randomly generated.)
 
@@ -724,19 +758,19 @@ The vulnerable app is stored in the file /home/ubuntu/course/lab3/student\_serve
 
 First, we need to change the lab3.service file so that gunicorn will run the file student\_server.py instead of simple\_flask\_application.py:
 
-$ **sudo cp \~/course/lab3/lab3.service-student\_server /etc/systemd/system/lab3.service**
+`$` **`sudo cp ~/course/lab3/lab3.service-student_server /etc/systemd/system/lab3.service`**
 
-$ **sudo systemctl daemon-reload**
+`$` **`sudo systemctl daemon-reload`**
 
-$ **sudo systemctl restart lab3**
+`$` **`sudo systemctl restart lab3`**
 
 Verify that the application running on port 8003 has been updated:
 
-$ **curl http://localhost:8003/**
+`$` **`curl http://localhost:8003/`**
 
 If you have problems, you can use this command to view the last 100 log lines in reverse event order:
 
-$ **sudo journalctl \-r \-u lab3.service \-n 100**
+`$` **`sudo journalctl -r -u lab3.service -n 100`**
 
 (NOTE: If you have previous experience with Linux, you may be expecting that the logs will be stored in text files in the /var/log directory. Modern Linux systems store their logs in structured binary index files in the /var/log/journal directory.)
 
@@ -780,7 +814,7 @@ Is something not working? Here are some things to try:
 
 1. Look at the last 100 lines of your webserver’s with the journalctl command:
 
-   $ **sudo journalctl \-r \-u lab3.service \-n 100**
+   `$` **`sudo journalctl -r -u lab3.service -n 100`**
 
 2. Post a question in the class forum on Canvas.
 3. Ask the TA’s for help\!
@@ -791,13 +825,17 @@ The way to fix the vulnerable web application is to make it use a prepared SQL s
 
 A *prepared SQL statement* is an SQL statement template that has placeholders for values that might be provided by the user. For example, here is an SQL statement that inserts a new record into your database:
 
-insert into students (name,email,student\_id,gpa,sat)
+```
+insert into students (name,email,student_id,gpa,sat)
 values ('Alyssa P. Hacker','alyssa@hacker.com','APH100',5.0,800);
+```
 
 Here is a prepared version of that same statement:
 
-insert into students (name,email,student\_id,gpa,sat)
+```
+insert into students (name,email,student_id,gpa,sat)
 values (?, ?, ?, ?, ?);
+```
 
 Please review:
 
@@ -805,8 +843,10 @@ Please review:
 
 Our program makefake.py uses a prepared statement to insert each record:
 
+```
 cur.execute("insert into students values (?,?,?,?,?);",
-            (name,email,student\_id,gpa,sat\_score))
+            (name,email,student_id,gpa,sat_score))
+```
 
 # **Get an A: Fix your app** {#get-an-a:-fix-your-app}
 
@@ -816,23 +856,23 @@ Modify your program student\_server.py to use a prepared statement.
 
 You can check your server with this command:
 
-$ **e11 check lab3**
+`$` **`e11 check lab3`**
 
 You can request that your lab be graded with:
 
-$ **e11 grade lab3**
+`$` **`e11 grade lab3`**
 
 You can run the grade command as many times as you want. The highest grade is the one that we will export to Canvas. We will record your highest grade in Canvas the week after the lab is due.
 
 When you are finished, we recommend that you stop the lab3 service to conserve your instance’s RAM:
 
-$ **sudo systemctl stop lab3.service**
+`$` **`sudo systemctl stop lab3.service`**
 
 # **Going Further** {#going-further}
 
 The Linux systemctl command is really powerful. Check out its documentation with:
 
-$ **man systemctl**
+`$` **`man systemctl`**
 
 There’s a lot more you can do with the nginx config file and gunicorn. Here are some pages from the documentation you might want to review:
 
@@ -855,293 +895,301 @@ Having problems? Here are some notes:
 
 Without sudo:
 
-ubuntu@simsong40acm:\~$ **nginx \-t**
-2026/02/20 19:01:37 \[warn\] 47388\#47388: the "user" directive makes sense only if the master process runs with super-user privileges, ignored in /etc/nginx/nginx.conf:1
-2026/02/20 19:01:37 \[emerg\] 47388\#47388: cannot load certificate "/etc/letsencrypt/live/simsong40acm.csci-e-11.org/fullchain.pem": BIO\_new\_file() failed (SSL: error:8000000D:system library::Permission denied:calling fopen(/etc/letsencrypt/live/simsong40acm.csci-e-11.org/fullchain.pem, r) error:10080002:BIO routines::system lib)
+```
+ubuntu@simsong40acm:~$ nginx -t
+2026/02/20 19:01:37 [warn] 47388#47388: the "user" directive makes sense only if the master process runs with super-user privileges, ignored in /etc/nginx/nginx.conf:1
+2026/02/20 19:01:37 [emerg] 47388#47388: cannot load certificate "/etc/letsencrypt/live/simsong40acm.csci-e-11.org/fullchain.pem": BIO_new_file() failed (SSL: error:8000000D:system library::Permission denied:calling fopen(/etc/letsencrypt/live/simsong40acm.csci-e-11.org/fullchain.pem, r) error:10080002:BIO routines::system lib)
 nginx: configuration file /etc/nginx/nginx.conf test failed
+```
 
 With sudo:
 
-ubuntu@simsong40acm:\~$ **sudo nginx \-t**
+```
+ubuntu@simsong40acm:~$ sudo nginx -t
 nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
 nginx: configuration file /etc/nginx/nginx.conf test is successful
+```
 
 ## **Be careful about extraneous files in the /etc/nginx directories**
 
 This is what you should see:
 
-ubuntu@simsong40acm:\~$ **ls \-l /etc/nginx/**
+```
+ubuntu@simsong40acm:~$ ls -l /etc/nginx/
 total 68
 drwxr-xr-x 2 root root 4096 Feb  9 14:03 conf.d
-\-rw-r--r-- 1 root root 1125 Nov 30  2023 fastcgi.conf
-\-rw-r--r-- 1 root root 1055 Nov 30  2023 fastcgi\_params
-\-rw-r--r-- 1 root root 2837 Nov 30  2023 koi-utf
-\-rw-r--r-- 1 root root 2223 Nov 30  2023 koi-win
-\-rw-r--r-- 1 root root 5465 Nov 30  2023 mime.types
+-rw-r--r-- 1 root root 1125 Nov 30  2023 fastcgi.conf
+-rw-r--r-- 1 root root 1055 Nov 30  2023 fastcgi_params
+-rw-r--r-- 1 root root 2837 Nov 30  2023 koi-utf
+-rw-r--r-- 1 root root 2223 Nov 30  2023 koi-win
+-rw-r--r-- 1 root root 5465 Nov 30  2023 mime.types
 drwxr-xr-x 2 root root 4096 Feb  9 14:03 modules-available
 drwxr-xr-x 2 root root 4096 Feb  9 14:03 modules-enabled
-\-rw-r--r-- 1 root root 1446 Nov 30  2023 nginx.conf
-\-rw-r--r-- 1 root root  180 Nov 30  2023 proxy\_params
-\-rw-r--r-- 1 root root  636 Nov 30  2023 scgi\_params
+-rw-r--r-- 1 root root 1446 Nov 30  2023 nginx.conf
+-rw-r--r-- 1 root root  180 Nov 30  2023 proxy_params
+-rw-r--r-- 1 root root  636 Nov 30  2023 scgi_params
 drwxr-xr-x 2 root root 4096 Feb 20 18:59 sites-available
 drwxr-xr-x 2 root root 4096 Feb 20 18:50 sites-enabled
 drwxr-xr-x 2 root root 4096 Feb 20 18:50 snippets
-\-rw-r--r-- 1 root root  664 Nov 30  2023 uwsgi\_params
-\-rw-r--r-- 1 root root 3071 Nov 30  2023 win-utf
-ubuntu@simsong40acm:\~$ **ls \-l /etc/nginx/sites-available/**
+-rw-r--r-- 1 root root  664 Nov 30  2023 uwsgi_params
+-rw-r--r-- 1 root root 3071 Nov 30  2023 win-utf
+ubuntu@simsong40acm:~$ ls -l /etc/nginx/sites-available/
 total 16
-\-rw-r--r-- 1 root root 6732 Feb 20 18:59 default
-\-rw-r--r-- 1 root root 6352 Feb 20 18:59 default.old
-ubuntu@simsong40acm:\~$ **ls \-l /etc/nginx/sites-enabled/**
+-rw-r--r-- 1 root root 6732 Feb 20 18:59 default
+-rw-r--r-- 1 root root 6352 Feb 20 18:59 default.old
+ubuntu@simsong40acm:~$ ls -l /etc/nginx/sites-enabled/
 total 0
-lrwxrwxrwx 1 root root 34 Feb 20 18:50 default \-\> /etc/nginx/sites-available/default
-ubuntu@simsong40acm:\~$
+lrwxrwxrwx 1 root root 34 Feb 20 18:50 default -> /etc/nginx/sites-available/default
+ubuntu@simsong40acm:~$
+```
 
 ## **Be careful about typos in your nginx.conf file**
 
 Here is what one looks like:
 
-ubuntu@simsong40acm:\~$ cat /etc/nginx/sites-enabled/default  | sed s/simsong40acm/smashedemail/
-\#\#
-\# You should look at the following URL's in order to grasp a solid understanding
-\# of Nginx configuration files in order to fully unleash the power of Nginx.
-\# https://www.nginx.com/resources/wiki/start/
-\# https://www.nginx.com/resources/wiki/start/topics/tutorials/config\_pitfalls/
-\# https://wiki.debian.org/Nginx/DirectoryStructure
-\#
-\# In most cases, administrators will remove this file from sites-enabled/ and
-\# leave it as reference inside of sites-available where it will continue to be
-\# updated by the nginx packaging team.
-\#
-\# This file will automatically load configuration files provided by other
-\# applications, such as Drupal or Wordpress. These applications will be made
-\# available underneath a path with that package name, such as /drupal8.
-\#
-\# Please see /usr/share/doc/nginx-doc/examples/ for more detailed examples.
-\#\#
+```
+ubuntu@simsong40acm:~$ cat /etc/nginx/sites-enabled/default  | sed s/simsong40acm/smashedemail/
+##
+# You should look at the following URL's in order to grasp a solid understanding
+# of Nginx configuration files in order to fully unleash the power of Nginx.
+# https://www.nginx.com/resources/wiki/start/
+# https://www.nginx.com/resources/wiki/start/topics/tutorials/config_pitfalls/
+# https://wiki.debian.org/Nginx/DirectoryStructure
+#
+# In most cases, administrators will remove this file from sites-enabled/ and
+# leave it as reference inside of sites-available where it will continue to be
+# updated by the nginx packaging team.
+#
+# This file will automatically load configuration files provided by other
+# applications, such as Drupal or Wordpress. These applications will be made
+# available underneath a path with that package name, such as /drupal8.
+#
+# Please see /usr/share/doc/nginx-doc/examples/ for more detailed examples.
+##
 
-\# Default server configuration
-\#
+# Default server configuration
+#
 server {
-	listen 80 default\_server;
-	listen \[::\]:80 default\_server;
+	listen 80 default_server;
+	listen [::]:80 default_server;
 
-	\# SSL configuration
-	\#
-	\# listen 443 ssl default\_server;
-	\# listen \[::\]:443 ssl default\_server;
-	\#
-	\# Note: You should disable gzip for SSL traffic.
-	\# See: https://bugs.debian.org/773332
-	\#
-	\# Read up on ssl\_ciphers to ensure a secure configuration.
-	\# See: https://bugs.debian.org/765782
-	\#
-	\# Self signed certs generated by the ssl-cert package
-	\# Don't use them in a production server\!
-	\#
-	\# include snippets/snakeoil.conf;
+	# SSL configuration
+	#
+	# listen 443 ssl default_server;
+	# listen [::]:443 ssl default_server;
+	#
+	# Note: You should disable gzip for SSL traffic.
+	# See: https://bugs.debian.org/773332
+	#
+	# Read up on ssl_ciphers to ensure a secure configuration.
+	# See: https://bugs.debian.org/765782
+	#
+	# Self signed certs generated by the ssl-cert package
+	# Don't use them in a production server!
+	#
+	# include snippets/snakeoil.conf;
 
 	root /var/www/html;
 
-	\# Add index.php to the list if you are using PHP
+	# Add index.php to the list if you are using PHP
 	index index.html index.htm index.nginx-debian.html;
 
-	server\_name \_;
+	server_name _;
 
 	location / {
-		\# First attempt to serve request as file, then
-		\# as directory, then fall back to displaying a 404\.
-		try\_files $uri $uri/ \=404;
+		# First attempt to serve request as file, then
+		# as directory, then fall back to displaying a 404.
+		try_files $uri $uri/ =404;
 	}
 
-	\# pass PHP scripts to FastCGI server
-	\#
-	\#location \~ \\.php$ {
-	\#	include snippets/fastcgi-php.conf;
-	\#
-	\#	\# With php-fpm (or other unix sockets):
-	\#	fastcgi\_pass unix:/run/php/php7.4-fpm.sock;
-	\#	\# With php-cgi (or other tcp sockets):
-	\#	fastcgi\_pass 127.0.0.1:9000;
-	\#}
+	# pass PHP scripts to FastCGI server
+	#
+	#location ~ \.php$ {
+	#	include snippets/fastcgi-php.conf;
+	#
+	#	# With php-fpm (or other unix sockets):
+	#	fastcgi_pass unix:/run/php/php7.4-fpm.sock;
+	#	# With php-cgi (or other tcp sockets):
+	#	fastcgi_pass 127.0.0.1:9000;
+	#}
 
-	\# deny access to .htaccess files, if Apache's document root
-	\# concurs with nginx's one
-	\#
-	\#location \~ /\\.ht {
-	\#	deny all;
-	\#}
+	# deny access to .htaccess files, if Apache's document root
+	# concurs with nginx's one
+	#
+	#location ~ /\.ht {
+	#	deny all;
+	#}
 }
 
-\# Virtual Host configuration for example.com
-\#
-\# You can move that to a different file under sites-available/ and symlink that
-\# to sites-enabled/ to enable it.
-\#
-\#server {
-\#	listen 80;
-\#	listen \[::\]:80;
-\#
-\#	server\_name example.com;
-\#
-\#	root /var/www/example.com;
-\#	index index.html;
-\#
-\#	location / {
-\#		try\_files $uri $uri/ \=404;
-\#	}
-\#}
+# Virtual Host configuration for example.com
+#
+# You can move that to a different file under sites-available/ and symlink that
+# to sites-enabled/ to enable it.
+#
+#server {
+#	listen 80;
+#	listen [::]:80;
+#
+#	server_name example.com;
+#
+#	root /var/www/example.com;
+#	index index.html;
+#
+#	location / {
+#		try_files $uri $uri/ =404;
+#	}
+#}
 
 server {
 
-	\# SSL configuration
-	\#
-	\# listen 443 ssl default\_server;
-	\# listen \[::\]:443 ssl default\_server;
-	\#
-	\# Note: You should disable gzip for SSL traffic.
-	\# See: https://bugs.debian.org/773332
-	\#
-	\# Read up on ssl\_ciphers to ensure a secure configuration.
-	\# See: https://bugs.debian.org/765782
-	\#
-	\# Self signed certs generated by the ssl-cert package
-	\# Don't use them in a production server\!
-	\#
-	\# include snippets/snakeoil.conf;
+	# SSL configuration
+	#
+	# listen 443 ssl default_server;
+	# listen [::]:443 ssl default_server;
+	#
+	# Note: You should disable gzip for SSL traffic.
+	# See: https://bugs.debian.org/773332
+	#
+	# Read up on ssl_ciphers to ensure a secure configuration.
+	# See: https://bugs.debian.org/765782
+	#
+	# Self signed certs generated by the ssl-cert package
+	# Don't use them in a production server!
+	#
+	# include snippets/snakeoil.conf;
 
 	root /var/www/html;
 
-	\# Add index.php to the list if you are using PHP
+	# Add index.php to the list if you are using PHP
 	index index.html index.htm index.nginx-debian.html;
-    server\_name smashedemail.csci-e-11.org; \# managed by Certbot
-\# lab2\_patch
+    server_name smashedemail.csci-e-11.org; # managed by Certbot
+# lab2_patch
 
  location /confidential {
-                 auth\_basic "CSCI E-11";
-                 auth\_basic\_user\_file /home/web-passwords;
+                 auth_basic "CSCI E-11";
+                 auth_basic_user_file /home/web-passwords;
         }
 
 	location / {
-		\# First attempt to serve request as file, then
-		\# as directory, then fall back to displaying a 404\.
-		try\_files $uri $uri/ \=404;
+		# First attempt to serve request as file, then
+		# as directory, then fall back to displaying a 404.
+		try_files $uri $uri/ =404;
 	}
 
-	\# pass PHP scripts to FastCGI server
-	\#
-	\#location \~ \\.php$ {
-	\#	include snippets/fastcgi-php.conf;
-	\#
-	\#	\# With php-fpm (or other unix sockets):
-	\#	fastcgi\_pass unix:/run/php/php7.4-fpm.sock;
-	\#	\# With php-cgi (or other tcp sockets):
-	\#	fastcgi\_pass 127.0.0.1:9000;
-	\#}
+	# pass PHP scripts to FastCGI server
+	#
+	#location ~ \.php$ {
+	#	include snippets/fastcgi-php.conf;
+	#
+	#	# With php-fpm (or other unix sockets):
+	#	fastcgi_pass unix:/run/php/php7.4-fpm.sock;
+	#	# With php-cgi (or other tcp sockets):
+	#	fastcgi_pass 127.0.0.1:9000;
+	#}
 
-	\# deny access to .htaccess files, if Apache's document root
-	\# concurs with nginx's one
-	\#
-	\#location \~ /\\.ht {
-	\#	deny all;
-	\#}
+	# deny access to .htaccess files, if Apache's document root
+	# concurs with nginx's one
+	#
+	#location ~ /\.ht {
+	#	deny all;
+	#}
 
-    listen \[::\]:443 ssl ipv6only=on; \# managed by Certbot
-    listen 443 ssl; \# managed by Certbot
-    ssl\_certificate /etc/letsencrypt/live/smashedemail.csci-e-11.org/fullchain.pem; \# managed by Certbot
-    ssl\_certificate\_key /etc/letsencrypt/live/smashedemail.csci-e-11.org/privkey.pem; \# managed by Certbot
-    include /etc/letsencrypt/options-ssl-nginx.conf; \# managed by Certbot
-    ssl\_dhparam /etc/letsencrypt/ssl-dhparams.pem; \# managed by Certbot
+    listen [::]:443 ssl ipv6only=on; # managed by Certbot
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/smashedemail.csci-e-11.org/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/smashedemail.csci-e-11.org/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
 
 }
 server {
-    if ($host \= smashedemail.csci-e-11.org) {
-        return 301 https://$host$request\_uri;
-    } \# managed by Certbot
+    if ($host = smashedemail.csci-e-11.org) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
 
 	listen 80 ;
-	listen \[::\]:80 ;
-    server\_name smashedemail.csci-e-11.org;
-    return 404; \# managed by Certbot
+	listen [::]:80 ;
+    server_name smashedemail.csci-e-11.org;
+    return 404; # managed by Certbot
 
 }
 server {
 
-	\# SSL configuration
-	\#
-	\# listen 443 ssl default\_server;
-	\# listen \[::\]:443 ssl default\_server;
-	\#
-	\# Note: You should disable gzip for SSL traffic.
-	\# See: https://bugs.debian.org/773332
-	\#
-	\# Read up on ssl\_ciphers to ensure a secure configuration.
-	\# See: https://bugs.debian.org/765782
-	\#
-	\# Self signed certs generated by the ssl-cert package
-	\# Don't use them in a production server\!
-	\#
-	\# include snippets/snakeoil.conf;
+	# SSL configuration
+	#
+	# listen 443 ssl default_server;
+	# listen [::]:443 ssl default_server;
+	#
+	# Note: You should disable gzip for SSL traffic.
+	# See: https://bugs.debian.org/773332
+	#
+	# Read up on ssl_ciphers to ensure a secure configuration.
+	# See: https://bugs.debian.org/765782
+	#
+	# Self signed certs generated by the ssl-cert package
+	# Don't use them in a production server!
+	#
+	# include snippets/snakeoil.conf;
 
 	root /var/www/html;
 
-	\# Add index.php to the list if you are using PHP
+	# Add index.php to the list if you are using PHP
 	index index.html index.htm index.nginx-debian.html;
-    server\_name smashedemail-lab3.csci-e-11.org; \# managed by Certbot
-\# lab3\_patch
+    server_name smashedemail-lab3.csci-e-11.org; # managed by Certbot
+# lab3_patch
 
         location / {
-            proxy\_pass http://127.0.0.1:8003;
-            proxy\_http\_version 1.1;
+            proxy_pass http://127.0.0.1:8003;
+            proxy_http_version 1.1;
 
-            proxy\_set\_header Upgrade $http\_upgrade;
-            proxy\_set\_header Connection "upgrade";
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection "upgrade";
 
-            proxy\_set\_header Host $host;
-            proxy\_set\_header X-Real-IP $remote\_addr;
-            proxy\_set\_header X-Forwarded-For $proxy\_add\_x\_forwarded\_for;
-            proxy\_set\_header X-Forwarded-Proto $scheme;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
 
-            proxy\_read\_timeout 86400;
-            proxy\_send\_timeout 86400;
+            proxy_read_timeout 86400;
+            proxy_send_timeout 86400;
         }
-	\# pass PHP scripts to FastCGI server
-	\#
-	\#location \~ \\.php$ {
-	\#	include snippets/fastcgi-php.conf;
-	\#
-	\#	\# With php-fpm (or other unix sockets):
-	\#	fastcgi\_pass unix:/run/php/php7.4-fpm.sock;
-	\#	\# With php-cgi (or other tcp sockets):
-	\#	fastcgi\_pass 127.0.0.1:9000;
-	\#}
+	# pass PHP scripts to FastCGI server
+	#
+	#location ~ \.php$ {
+	#	include snippets/fastcgi-php.conf;
+	#
+	#	# With php-fpm (or other unix sockets):
+	#	fastcgi_pass unix:/run/php/php7.4-fpm.sock;
+	#	# With php-cgi (or other tcp sockets):
+	#	fastcgi_pass 127.0.0.1:9000;
+	#}
 
-	\# deny access to .htaccess files, if Apache's document root
-	\# concurs with nginx's one
-	\#
-	\#location \~ /\\.ht {
-	\#	deny all;
-	\#}
+	# deny access to .htaccess files, if Apache's document root
+	# concurs with nginx's one
+	#
+	#location ~ /\.ht {
+	#	deny all;
+	#}
 
-    listen \[::\]:443 ssl; \# managed by Certbot
-    listen 443 ssl; \# managed by Certbot
-    ssl\_certificate /etc/letsencrypt/live/smashedemail.csci-e-11.org/fullchain.pem; \# managed by Certbot
-    ssl\_certificate\_key /etc/letsencrypt/live/smashedemail.csci-e-11.org/privkey.pem; \# managed by Certbot
-    include /etc/letsencrypt/options-ssl-nginx.conf; \# managed by Certbot
-    ssl\_dhparam /etc/letsencrypt/ssl-dhparams.pem; \# managed by Certbot
+    listen [::]:443 ssl; # managed by Certbot
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/smashedemail.csci-e-11.org/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/smashedemail.csci-e-11.org/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
 
 }
 server {
-    if ($host \= smashedemail-lab3.csci-e-11.org) {
-        return 301 https://$host$request\_uri;
-    } \# managed by Certbot
+    if ($host = smashedemail-lab3.csci-e-11.org) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
 
 	listen 80 ;
-	listen \[::\]:80 ;
-    server\_name smashedemail-lab3.csci-e-11.org;
-    return 404; \# managed by Certbot
+	listen [::]:80 ;
+    server_name smashedemail-lab3.csci-e-11.org;
+    return 404; # managed by Certbot
 }
+```
 
 [image1]: <images/3-logo.png>
 [image2]: <images/3-privacyerror.png>

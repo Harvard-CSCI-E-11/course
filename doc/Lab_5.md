@@ -81,37 +81,39 @@ In Lab 4 we added support for *smashedemail-lab4.csci-e-11.org* to nginx web ser
 
 Lab 5 builds upon Lab 4\. In particular, most of the files in the [lab5 folder of the git repo](https://github.com/Harvard-CSCI-E-11/spring25/tree/main/lab5/app) are copies of the same files in the lab4 folder. The only files that are different will be:
 
-	`lab5/Makefile` — contains new targets
+* `lab5/Makefile` — contains new targets
 
-	`lab5/README.m`d — describes what’s different
+* `lab5/README.md` — describes what’s different
 
-	`lab5/lab5.service` — A new Linux service to run gunicorn for the lab5 server on port 8005\.
+* `lab5/lab5.service` — A new Linux service to run gunicorn for the lab5 server on port 8005\.
 
-	`lab5/lab5-nginx-patch` — Now we `proxy_pass` to port `8005`
+* `lab5/lab5-nginx-patch` — Now we `proxy_pass` to port `8005`
 
-	`lab5/server/image_controller.`py — Uploading and downloading of images to S3
+* `lab5/server/image_controller.py` — Uploading and downloading of images to S3
 
-	`lab5/server/schema_lab5.sql` —The new `images` table in the SQLite3 database.
+* `lab5/server/schema_lab5.sql` —The new `images` table in the SQLite3 database.
 
 We’ve avoided modifying the other files. The file `main.py` already imports the file `image_controller.py` (the code catches the ImportError that results if the module is not present), and the database controller reads and executes all of the files sending `.sql` in the `app` directory. In fact, many of the entries in the `server/` directory are actually symbolic links to the versions of the same files in either the `lab_common` or the `lab4` directory:
 
-**`course/lab5/server:`**
-**`Length  Entry (-> target)`**
-**`------`**
-    **`0   __init__.py`**
-  **`192   __pycache__`**
-  **`448   .`**
-  **`512   ..`**
-   **`26   apikey.py -> ../../lab_common/apikey.py`**
-   **`22   db.py -> ../../lab_common/db.py`**
- **`8457   image_controller.py`**
-   **`25   main.py -> ../../lab4/server/main.py`**
-   **`39   message_controller.py -> ../../lab4/server/message_controller.py`**
-   **`33   schema_lab4.sql -> ../../lab4/server/schema_lab4.sql`**
-  **`671   schema_lab5.sql`**
-   **`23   static -> ../../lab_common/static`**
-   **`26   templates -> ../../lab_common/templates`**
-  **`319   todo.js`**
+```
+course/lab5/server:
+Length  Entry (-> target)
+------
+    0   __init__.py
+  192   __pycache__
+  448   .
+  512   ..
+   26   apikey.py -> ../../lab_common/apikey.py
+   22   db.py -> ../../lab_common/db.py
+ 8457   image_controller.py
+   25   main.py -> ../../lab4/server/main.py
+   39   message_controller.py -> ../../lab4/server/message_controller.py
+   33   schema_lab4.sql -> ../../lab4/server/schema_lab4.sql
+  671   schema_lab5.sql
+   23   static -> ../../lab_common/static
+   26   templates -> ../../lab_common/templates
+  319   todo.js
+```
 
 # **Getting Started — Read The Docs\!** {#getting-started-—-read-the-docs!}
 
@@ -183,7 +185,7 @@ In addition to uploading messages, we want to be able to upload images. However,
 
 You can test that you got this right by logging into your instance and typing:
 
-	`$ aws s3 ls`
+`$` **`aws s3 ls`**
 
 *If you see an error:* you have not yet added the policy to role, or the EC2 instance is using a different role. Please check the instructions above.
 
@@ -193,14 +195,16 @@ You can test that you got this right by logging into your instance and typing:
 
 **Note:** Lab5 has a different API key database than Lab4, so you will need to make new API keys. Please repeat those steps, but this time add support for the corresponding lab5 hostname and certificate. Specifically:
 
-1. Use `certbot -d` to extend your certificate to include hostnames for [*`smashedemail.csci-e-11.org`](http://smashedemail.csci-e-11.org)* as well as for [*`smashedemail-lab2.csci-e-11.org`](http://smashedemail-lab2.csci-e-11.org)* through [*`smashedemail-lab5.csci-e-11.org`](http://smashedemail-lab5.csci-e-11.org)*. Your command will look something like this:
+1. Use `certbot -d` to extend your certificate to include hostnames for [*`smashedemail.csci-e-11.org`*](http://smashedemail.csci-e-11.org) as well as for [*`smashedemail-lab2.csci-e-11.org`*](http://smashedemail-lab2.csci-e-11.org) through [*`smashedemail-lab5.csci-e-11.org`*](http://smashedemail-lab5.csci-e-11.org). Your command will look something like this:
 
-      `sudo certbot --nginx --expand  \`
-                `--cert-name smashedemail.csci-e-11.org \`
-                `-d smashedemail.csci-e-11.org \`
-                `-d smashedemail-lab3.csci-e-11.org \`
-                `-d smashedemail-lab4.csci-e-11.org \`
-                `-d smashedemail-lab5.csci-e-11.org`
+   ```
+   sudo certbot --nginx --expand  \
+             --cert-name smashedemail.csci-e-11.org \
+             -d smashedemail.csci-e-11.org \
+             -d smashedemail-lab3.csci-e-11.org \
+             -d smashedemail-lab4.csci-e-11.org \
+             -d smashedemail-lab5.csci-e-11.org
+   ```
 
 
    NOTE: Remember *smashedemail* must be your information.
@@ -211,53 +215,39 @@ You can test that you got this right by logging into your instance and typing:
 
    2. Look for this code:
 
-           `location / {`
-
-                   `# First attempt to serve request as file, then`
-
-                   `# as directory, then fall back to displaying a 404.`
-
-                   `try_files $uri $uri/ =404;`
-
-           `}`
+      ```
+      location / {
+              # First attempt to serve request as file, then
+              # as directory, then fall back to displaying a 404.
+              try_files $uri $uri/ =404;
+      }
+      ```
 
    And change it to:
 
-           `location / {`
+   ```
+   location / {
+       proxy_pass http://127.0.0.1:8005;
+       proxy_http_version 1.1;
 
-           `proxy_pass http://127.0.0.1:8005;`
+       proxy_set_header Upgrade $http_upgrade;
+       proxy_set_header Connection "upgrade";
 
-           `proxy_http_version 1.1;`
+       proxy_set_header Host $host;
+       proxy_set_header X-Real-IP $remote_addr;
+       proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+       proxy_set_header X-Forwarded-Proto $scheme;
 
-
-
-           `proxy_set_header Upgrade $http_upgrade;`
-
-           `proxy_set_header Connection "upgrade";`
-
-
-
-           `proxy_set_header Host $host;`
-
-           `proxy_set_header X-Real-IP $remote_addr;`
-
-           `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`
-
-           `proxy_set_header X-Forwarded-Proto $scheme;`
-
-
-
-           `proxy_read_timeout 86400;`
-
-           `proxy_send_timeout 86400;`
-
-           `}`
+       proxy_read_timeout 86400;
+       proxy_send_timeout 86400;
+   }
+   ```
 
    NOTE: Make sure that you set the port to be 8005\! (Each lab uses a different port number\!)
 
    Test the config file with:
 
-      `$ sudo nginx -t`
+   `$` **`sudo nginx -t`**
 
    ## **Restart the servers**
 
@@ -267,25 +257,25 @@ You can test that you got this right by logging into your instance and typing:
 
 3. Install the `lab5.service` file from the `/home/ubuntu/course/lab5` directory.
 
-   `$ sudo cp lab5.service /etc/systemd/system/`
+   `$` **`sudo cp lab5.service /etc/systemd/system/`**
 
    Restart both nginx and the gunicorn process with:
 
-   `$ sudo systemctl restart nginx lab5`
+   `$` **`sudo systemctl restart nginx lab5`**
 
 4. Create an API\_KEY and an API\_SECRET\_KEY and put them in a file called `/home/ubuntu/lab5-answers.yaml` so we can find it.
 
 **Be sure you are in the lab5 directory:**
 
-`$ cd ~/course/lab5`
+`$` **`cd ~/course/lab5`**
 
 Then execute these commands:
 
-`$ make init-db` — Initializes the database (erasing any API\_KEYs)
+`$` **`make init-db`** — Initializes the database (erasing any API\_KEYs)
 
-`$ make new-apikey` — Creates a new API\_KEY and API\_SECRET\_KEY. Save these\!
+`$` **`make new-apikey`** — Creates a new API\_KEY and API\_SECRET\_KEY. Save these\!
 
-`$ make dump-db` — Shows you what is in the database. Notice that the API\_SECRET\_KEY is not stored, only the hashed key and the hashing parameters.
+`$` **`make dump-db`** — Shows you what is in the database. Notice that the API\_SECRET\_KEY is not stored, only the hashed key and the hashing parameters.
 
 When you complete these tasks, you can type `e11 check lab5` to verify  that the webserver is set up properly. It will also tell you what needs to be completed to get an A on the lab.
 
@@ -297,40 +287,45 @@ This lab requires that you create an S3 Bucket and configure its CORS policy.
 
 Your S3\_BUCKET name for this app is defined in the file lab5/app/image\_validate.py and is based on your instance’s hostname and the lab number::
 
-`S3_BUCKET_PREFIX = socket.gethostname().replace(".", "-")`
-`S3_BUCKET_SUFFIX = "-images-bucket"`
-`S3_BUCKET = S3_BUCKET_PREFIX + db.get_lab_name() + S3_BUCKET_SUFFIX`
+```
+S3_BUCKET_PREFIX = socket.gethostname().replace(".", "-")
+S3_BUCKET_SUFFIX = "-images-bucket"
+S3_BUCKET = S3_BUCKET_PREFIX + db.get_lab_name() + S3_BUCKET_SUFFIX
+```
 
 You can change it if you wish. The CORS policy is specified in the file lab5/app/image\_controller.py; it is quite permissive:
 
-`# Define the Cross Origin Resource Sharing Policy for the S3 bucket.`
-`# This tells the browser that it is safe to retrieve the S3 objects it gets the redirect`
-`# from the application.`
-`# See:`
-`# https://en.wikipedia.org/wiki/Cross-origin_resource_sharing`
-`# https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS`
+```
+# Define the Cross Origin Resource Sharing Policy for the S3 bucket.
+# This tells the browser that it is safe to retrieve the S3 objects it gets the redirect
+# from the application.
+# See:
+# https://en.wikipedia.org/wiki/Cross-origin_resource_sharing
+# https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS
 
-`CORS_CONFIGURATION = {`
-    `"CORSRules": [`
-        `{`
-            `"AllowedOrigins": ["*"],  # Allow all origins with presigned POST and GETs`
-            `"AllowedMethods": ["GET", "POST", "PUT"],  # Methods to allow`
-            `"AllowedHeaders": ["*"],  # Allow all headers`
-            `"MaxAgeSeconds": 3000,  # Cache duration for preflight requests`
-        `}`
-    `]`
-`}`
+CORS_CONFIGURATION = {
+    "CORSRules": [
+        {
+            "AllowedOrigins": ["*"],  # Allow all origins with presigned POST and GETs
+            "AllowedMethods": ["GET", "POST", "PUT"],  # Methods to allow
+            "AllowedHeaders": ["*"],  # Allow all headers
+            "MaxAgeSeconds": 3000,  # Cache duration for preflight requests
+        }
+    ]
+}
+```
 
 Now **create the bucket and set the CORS policy** by logging in to your instance and typing:
 
-`$ cd $HOME/course/lab5`
-`$ make init-s3`
+`$` **`cd $HOME/course/lab5`**
+
+`$` **`make init-s3`**
 
 # **Create an API Key**  {#create-an-api-key}
 
 Use the new-apikey Makefile target to create a lab 5 API key:
 
-`$ make new-apikey`
+`$` **`make new-apikey`**
 
 # **Test your application** {#test-your-application}
 
@@ -349,19 +344,19 @@ Here are other things to try:
 1. Always start by looking at the log files\!
 2. Look at the last 100 lines of your webserver’s with the journalctl command:
 
-   `$ journalctl -r -u lab5.service -n 100`
+   `$` **`journalctl -r -u lab5.service -n 100`**
 
 3. Use the `git diff` command to compare what’s different between your version of the git repo and the one on GitHub:
 
-   `$ cd $HOME/course/lab5`
+   `$` **`cd $HOME/course/lab5`**
 
-   `$ git diff origin`
+   `$` **`git diff origin`**
 
 4. Were the pictures uploaded to S3? Take a look:
 
-   `$ aws s3 ls` 	— *this command should list all of your s3 buckets*
+   `$` **`aws s3 ls`** 	— *this command should list all of your s3 buckets*
 
-   `$ aws s3 ls s3://yourbucket/` — *this command should list the contents of yourbucket (which you should change to be your actual bucket name)*
+   `$` **`aws s3 ls s3://yourbucket/`** — *this command should list the contents of yourbucket (which you should change to be your actual bucket name)*
 
 5. Post a question in the class forum on Canvas.
 

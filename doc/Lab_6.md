@@ -67,65 +67,71 @@ For video learners, here are some videos from Amazon that we’ve looked at and 
 
 Lab 6 builds upon Lab 5\. In particular, most of the files in the [lab6 folder of the git repo](https://github.com/Harvard-CSCI-E-11/spring27/tree/main/lab6/server) are symbolic links to the same files in the [lab5 folder](https://github.com/Harvard-CSCI-E-11/spring27/tree/main/lab5/server), the [lab4 folder](https://github.com/Harvard-CSCI-E-11/spring27/tree/main/lab4/server), and the [lab\_common](https://github.com/Harvard-CSCI-E-11/spring27/tree/main/lab_common) folder. The only files that are different will be:
 
-	`lab6/Makefile` — contains new targets
+* `lab6/Makefile` — contains new targets
 
-	`lab6/README.m`d — describes what’s different
+* `lab6/README.md` — describes what’s different
 
-	`lab6/lab6.service` — A new Linux service to run gunicorn for the lab6 hostname
+* `lab6/lab6.service` — A new Linux service to run gunicorn for the lab6 hostname
 
-	`lab6/lab6-nginx-patch` — Now we `proxy_pass` to port `8006`
+* `lab6/lab6-nginx-patch` — Now we `proxy_pass` to port `8006`
 
 Before we get started modifying code. Ensure that you set up the Python environment.
 
-	`$ uv sync --locked`
+`$` **`uv sync --locked`**
 
 We will also make a small change to `lab6/server/image_validate.py` (which is actually a link to the file in lab5).
 
 Look for this code:
 
-        `##### LAB6 - CELEBRITY RECOGNITION WITH AMAZON REKOGNITION #####`
-        `try:`
-            `# pylint: disable=unused-variable`
-            `rekognition_client = boto3.client("rekognition",`
-                                              `region_name=s3_client.meta.region_name)`
-            `# INSERT LAB6 CODE HERE`
-        `except BotoCoreError as e:`
-            `celeb = []`
-            `app.logger.error("rekognition error: %s",e)`
-        `################################################################`
+```
+        ##### LAB6 - CELEBRITY RECOGNITION WITH AMAZON REKOGNITION #####
+        try:
+            # pylint: disable=unused-variable
+            rekognition_client = boto3.client("rekognition",
+                                              region_name=s3_client.meta.region_name)
+            # INSERT LAB6 CODE HERE
+        except BotoCoreError as e:
+            celeb = []
+            app.logger.error("rekognition error: %s",e)
+        ################################################################
+```
 
 Change it to this:
 
-        `##### LAB6 - CELEBRITY RECOGNITION WITH AMAZON REKOGNITION #####`
-        `try:`
-            `# pylint: disable=unused-variable`
-            `rekognition_client = boto3.client("rekognition",`
-                                              `region_name=s3_client.meta.region_name)`
-            **`response = rekognition_client.recognize_celebrities( Image={"Bytes": image} )`**
-            **`celeb = response.get("CelebrityFaces", [])`**
-            **`app.logger.info("celeb=%s",celeb)`**
-        `except BotoCoreError as e:`
-            `celeb = []`
-            `app.logger.error("rekognition error: %s",e)`
+```
+        ##### LAB6 - CELEBRITY RECOGNITION WITH AMAZON REKOGNITION #####
+        try:
+            # pylint: disable=unused-variable
+            rekognition_client = boto3.client("rekognition",
+                                              region_name=s3_client.meta.region_name)
+            response = rekognition_client.recognize_celebrities( Image={"Bytes": image} )
+            celeb = response.get("CelebrityFaces", [])
+            app.logger.info("celeb=%s",celeb)
+        except BotoCoreError as e:
+            celeb = []
+            app.logger.error("rekognition error: %s",e)
 
-        `################################################################`
+        ################################################################
+```
 
 This modifies `image_validate.py` to run Rekognition on the image, extract the Celebrity Faces, and store the results in the  `celeb` Python variable. Amazon Rekognition is fast, so we can do this the first time the image is displayed. If Rekognition was slow, we might want to queue the analysis when the image is uploaded.
 
 Later in the file you will see that we turn `celeb` into a JSON object, which we store in the database and return to the caller of the API. If the API is called again, the value will be retrieved directly from the database, which makes the system faster and avoids a second call to the REKOGNITION API:
 
-	`# Update the database`
-        `celeb_json         = json.dumps(celeb,default=str)`
-        `detected_text_json = json.dumps(detected_text,default=str)`
-        `c = conn.cursor()`
-        `c.execute("UPDATE images set celeb_json=?,detected_text_json=? where image_id=?",`
-                  `(celeb_json,detected_text_json,image_id))`
-        `conn.commit()`
+```
+        # Update the database
+        celeb_json         = json.dumps(celeb,default=str)
+        detected_text_json = json.dumps(detected_text,default=str)
+        c = conn.cursor()
+        c.execute("UPDATE images set celeb_json=?,detected_text_json=? where image_id=?",
+                  (celeb_json,detected_text_json,image_id))
+        conn.commit()
 
-	`# and update what is return to the caller (row)`
+        # and update what is return to the caller (row)
 
-        `row['celeb_json'] = celeb_json`
-        `row['detected_text_json'] = detected_text_json`
+        row['celeb_json'] = celeb_json
+        row['detected_text_json'] = detected_text_json
+```
 
 # **Application — Security Analysis** {#application-—-security-analysis}
 
@@ -144,11 +150,11 @@ We will address these issues by allowing images to be uploaded only by authentic
 
 This lab builds upon the AWS instance that we’ve been using.
 
-* Use `certbot -d` to extend your certificate to include hostnames for [*`smashedemail.csci-e-11.org`](http://smashedemail.csci-e-11.org)* as well as for:
-  * [*`smashedemail-lab2.csci-e-11.org`](http://smashedemail-lab2.csci-e-11.org)*
-  * [*`smashedemail-lab3.csci-e-11.org`](http://smashedemail-lab2.csci-e-11.org)*
-  * [*`smashedemail-lab4.csci-e-11.org`](http://smashedemail-lab2.csci-e-11.org)*
-  * [*`smashedemail-lab5.csci-e-11.org`](http://smashedemail-lab2.csci-e-11.org)*
+* Use `certbot -d` to extend your certificate to include hostnames for [*`smashedemail.csci-e-11.org`*](http://smashedemail.csci-e-11.org) as well as for:
+  * [*`smashedemail-lab2.csci-e-11.org`*](http://smashedemail-lab2.csci-e-11.org)
+  * [*`smashedemail-lab3.csci-e-11.org`*](http://smashedemail-lab2.csci-e-11.org)
+  * [*`smashedemail-lab4.csci-e-11.org`*](http://smashedemail-lab2.csci-e-11.org)
+  * [*`smashedemail-lab5.csci-e-11.org`*](http://smashedemail-lab2.csci-e-11.org)
   * *`smashedemail-lab6.csci-e-11.org`*
 1. Edit the `nginx` configuration file `/etc/nginx/sites-available/default` so that the site for `lab6` is proxied to port `8006`.
 
@@ -160,19 +166,19 @@ This lab builds upon the AWS instance that we’ve been using.
 
    Note: Don’t forget to restart both nginx and start your lab6 service.
 
-   `$ sudo systemctl daemon-reload`
+   `$` **`sudo systemctl daemon-reload`**
 
-   `$ sudo systemctl restart nginx`
+   `$` **`sudo systemctl restart nginx`**
 
-   `$ sudo systemctl start lab6`
+   `$` **`sudo systemctl start lab6`**
 
 
 
 3. Create an API\_KEY and an API\_SECRET\_KEY and put them in a file called `/home/ubuntu/lab6-answers.yaml` so we can find it. Be sure you are in the lab6 directory then run these commands:
 
-   `$ make init-db`
+   `$` **`make init-db`**
 
-   `$ make new-apikey | grep API | tee $HOME/lab6-answers.yaml`
+   `$` **`make new-apikey | grep API | tee $HOME/lab6-answers.yaml`**
 
 The `grep` command extracts the two lines containing the letters `API`, which is the API key and the secret key.
 
@@ -220,14 +226,15 @@ Your S3\_BUCKET name for this app is defined in the file `image_controller.py` a
 
 You can do both of these by logging in to your Instance and typing:
 
-`$ cd $HOME/course/lab6`
-`$ make init-s3`
+`$` **`cd $HOME/course/lab6`**
+
+`$` **`make init-s3`**
 
 # **Create an API Key**  {#create-an-api-key}
 
 Use the new-apikey Makefile target to create a lab 6 API key and store it in the answer file:
 
-`$ make new-apikey | grep API | tee $HOME/lab6-answers.yaml`
+`$` **`make new-apikey | grep API | tee $HOME/lab6-answers.yaml`**
 
 # **Test your application** {#test-your-application}
 
@@ -249,22 +256,23 @@ Here are other things to try:
 1. Always start by looking at the log files\!
 2. Look at the last 100 lines of your webserver’s with the journalctl command:
 
-   `$ journalctl -r -g lab6 -n 100`
+   `$` **`journalctl -r -g lab6 -n 100`**
 
    Remember, you can watch it in real time with:
 
-   `$ journalctl -f -g lab6`
+   `$` **`journalctl -f -g lab6`**
 
 3. Use the `git diff` command to compare what’s different between your version of the git repo and the one on GitHub:
 
-   `$ cd $HOME/course/lab6`
-   `$ git diff origin`
+   `$` **`cd $HOME/course/lab6`**
+
+   `$` **`git diff origin`**
 
 4. Were the pictures uploaded to S3? Take a look:
 
-   `$ aws s3 ls` — this command should list all of your s3 buckets
+   `$` **`aws s3 ls`** — this command should list all of your s3 buckets
 
-   `$ aws s3 ls s3://yourbucket/` — this command should list the contents of yourbucket (which you should change to be your actual bucket name)
+   `$` **`aws s3 ls s3://yourbucket/`** — this command should list the contents of yourbucket (which you should change to be your actual bucket name)
 
 5. Post a question in the class forum on Canvas.
 6. Ask the TA’s for help\!
