@@ -196,19 +196,19 @@ First, make sure the application works.
 
 In one window type:
 
-`$ cd ~/course/lab4`
+`$` **`cd ~/course/lab4`**
 
 Use uv to install the dependencies recorded in the lab’s lock file.
 
-`$ uv sync --locked`
+`$` **`uv sync --locked`**
 
 And now we run the application from the command line to make sure it is working before we automate the running of the application.
 
-`$ uv run --locked flask --app server.main:app run --debug --port 8004 --reload`
+`$` **`uv run --locked flask --app server.main:app run --debug --port 8004 --reload`**
 
 In a second window type:
 
-`$ curl http://localhost:8004/`
+`$` **`curl http://localhost:8004/`**
 
 When you have verified that this is working (that is, the Message Board html is echoed back to you), type ^C in the first window to stop the flask application
 
@@ -220,19 +220,17 @@ In lab3 you installed the lab3 gunicorn service. Here you install the lab4 gunic
 
 Review the file:
 
-```console
-$ cd ~/course/lab4
+`$` **`cd ~/course/lab4`**
 
-$ cat lab4.service
-```
+`$` **`cat lab4.service`**
 
 If it looks good, install it:
 
-`$ sudo cp lab4.service /etc/systemd/system/`
+`$` **`sudo cp lab4.service /etc/systemd/system/`**
 
 # **Add Another Virtual Host**
 
-In Lab 2 you set the hostname of your instance to be *`smashedemail`*`.csci-e-11.org`*,* where  *`smashedemail`* is related to your email address.
+In Lab 2 you set the hostname of your instance to be *`smashedemail`*`.csci-e-11.org`, where  *`smashedemail`* is related to your email address.
 
 When we created that DNS name for you in the `csci-e-11.org` domain, we actually created several other DNSs, all pointing to the same IP address:
 
@@ -250,9 +248,9 @@ When we created that DNS name for you in the `csci-e-11.org` domain, we actually
 
 *`smashedemail`*`-lab6.csci-e-11.org`
 
-[*`smashedemail-lab7.csci-e-11.org`](http://smashedemail-lab7.csci-e-11.org)*
+[*`smashedemail-lab7.csci-e-11.org`*](http://smashedemail-lab7.csci-e-11.org)
 
-[*`smashedemail-lab8.csci-e-11.org`](http://smashedemail-lab7.csci-e-11.org)*
+[*`smashedemail-lab8.csci-e-11.org`*](http://smashedemail-lab7.csci-e-11.org)
 
 Each of these DNS entries have the same IP address.
 
@@ -280,7 +278,7 @@ $ sudo certbot -d smashedemail.csci-e-11.org \
 
 Above we use `\` to allow the command to bridge multiple lines, but you can put everything on the same line if you wish:
 
-`$ sudo certbot -d smashedemail.csci-e-11.org -d smashedemail-lab3.csci-e-11.org -d smashedemail-lab4.csci-e-11.org`
+`$` **`sudo certbot -d smashedemail.csci-e-11.org -d smashedemail-lab3.csci-e-11.org -d smashedemail-lab4.csci-e-11.org`**
 
 **Remember to choose to expand the certificate when the certbot command asks!**
 
@@ -326,25 +324,25 @@ You may wish to review [Lab #3](Lab_3.md) for instructions on how to edit this f
 
 Test the config file with:
 
-`$ sudo nginx -t`
+`$` **`sudo nginx -t`**
 
 ## **Restart the servers**
 
 Restart the server with:
 
-`$ sudo systemctl restart nginx lab4`
+`$` **`sudo systemctl restart nginx lab4`**
 
 ## **Test**
 
 Test your lab4 server with:
 
-`$ curl https://smashedemail-lab4.csci-e-11.org/`
+`$` **`curl https://smashedemail-lab4.csci-e-11.org/`**
 
 You should see the filled-in template for the lab4 application web page.
 
 It should look different from what you get with:
 
-`$ curl https://smashedemail-lab3.csci-e-11.org/`
+`$` **`curl https://smashedemail-lab3.csci-e-11.org/`**
 
 Neither should generate an error
 
@@ -364,17 +362,17 @@ We have given you a makefile target to initialize the SQLite database and create
 
 **Be sure you are in the lab4 directory,** then execute these commands:
 
-`make init-db` — Initializes the database (erasing any API_KEYs)
+`$` **`make init-db`** — Initializes the database (erasing any API_KEYs)
 
-`make new-apikey` — Creates a new API_KEY and API_SECRET_KEY.  ***Save these!***
+`$` **`make new-apikey`** — Creates a new API_KEY and API_SECRET_KEY.  ***Save these!***
 
-`make dump-db` — Shows you what is in the database. Notice that the API_SECRET_KEY is not stored, only the hashed key and the hashing parameters.
+`$` **`make dump-db`** — Shows you what is in the database. Notice that the API_SECRET_KEY is not stored, only the hashed key and the hashing parameters.
 
 The system of using a hashed value and a secret key is called Hash-Based Message Authentication Communication, or HMAC. You’ll often see these keys labeled as HMAC_KEY. See [https://en.wikipedia.org/wiki/HMAC](https://en.wikipedia.org/wiki/HMAC)
 
 # **Try it out!**
 
-1. Go to the web page *smashedemail-*lab4.csci-e-11.org
+1. Go to the web page *smashedemail*\-lab4.csci-e-11.org
 
 2. Enter the API_KEY and the API_SECRET_KEY from above
 
@@ -384,7 +382,7 @@ The system of using a hashed value and a secret key is called Hash-Based Message
 
 5. From the command line window in ~/lab4:
 
-   `$ make dump-db`
+   `$` **`make dump-db`**
 
 Your screen should look something like this:
 
@@ -396,15 +394,15 @@ Is something not working? Here are some things to try:
 
 1. Make sure that the `lab4` Linux service that launches `gunicorn` is running:
 
-   `$ systemctl status lab4.service`
+   `$` **`systemctl status lab4.service`**
 
 2. You can look at the logs for the lab4 service with journalctl:
 
-   `$ journalctl -u lab4.service`
+   `$` **`journalctl -u lab4.service`**
 
 3. You can watch the logs as they happen by adding the `-f` (follow) option:
 
-   `$ journalctl -u lab4.service -f`
+   `$` **`journalctl -u lab4.service -f`**
 
 Here’s what it looks like on a good system:
 
@@ -427,21 +425,19 @@ Aug 17 23:52:18 sgarfinkelfas.csci-e-11.org gunicorn[29704]: [2025-08-17 23:52:1
 
 4. Look at other system logs as they appear:
 
-   `$ journalctl -f`
+   `$` **`journalctl -f`**
 
 5. Try running `gunicorn` service manually by running the code inside the lab4 service.
 
-   ```text
-   sudo systemctl stop lab4
+   `$` **`sudo systemctl stop lab4`**
 
-   cd ~/course/lab4
+   `$` **`cd ~/course/lab4`**
 
-   .venv/bin/gunicorn --reload -w 2 -b 127.0.0.1:8004 server.main:app
-   ```
+   `$` **`.venv/bin/gunicorn --reload -w 2 -b 127.0.0.1:8004 server.main:app`**
 
    Press Control-C to stop the manual server, then restart the lab4 service:
 
-   **`sudo systemctl restart lab4`**
+   `$` **`sudo systemctl restart lab4`**
 
 6. Use the `git diff` command to see which lines you’ve changed in the git repo.
 7. Post a question in the [class forum on Canvas.](https://canvas.harvard.edu/courses/150159/discussion_topics)
@@ -455,18 +451,20 @@ To get an A you need to:
 
    ```yaml
    API_KEY: "lab4:27cb6bef97f29b71"
-   API_SECRET_KEY: "04238c0e048c5d2ba4a1657b497d9a83"
+   API_SECRET_KEY: "XXXXXXXXXXXXXXX"
    ```
+
+   (replace `XXXXXXXXXXXXXXX` with an actual secret key.)
 
 2. Use this information to post a message to your message board with the text “Give me an A”
 
 When you think you have it all working, check with:
 
-`$ e11 check lab4`
+`$` **`e11 check lab4`**
 
 And request grading with:
 
-`$ e11 grade lab4`
+`$` **`e11 grade lab4`**
 
 You can run the `grade` command as many times as you want. We will record your highest grade in Canvas the week after the lab is due.
 

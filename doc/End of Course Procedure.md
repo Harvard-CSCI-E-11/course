@@ -76,9 +76,7 @@ up every DynamoDB table visible to the account.
 
 2. To review the archive without modifying it:
 
-```console
-$ make -s ddb-view DDB_DIR=$BACKUP_ROOT > $HOME/e11-backup-$(date -I).jsonl
-```
+   `$` **`make -s ddb-view DDB_DIR=$BACKUP_ROOT > $HOME/e11-backup-$(date -I).jsonl`**
 
 Before continuing:
 
