@@ -720,11 +720,11 @@ As you can see, there are a lot of configuration options!
 
 **NOTE 2 — Remember, this file must be edited as the superuser, so you will probably use one of the following commands to edit the file:**
 
-`$` **`sudo nano /etc/systemd/journald.conf`**
+   `$` **`sudo nano /etc/systemd/journald.conf`**
 
-`$` **`sudo vim /etc/systemd/journald.conf`**
+   `$` **`sudo vim /etc/systemd/journald.conf`**
 
-`$` **`sudo emacs /etc/systemd/journald.conf`**
+   `$` **`sudo emacs /etc/systemd/journald.conf`**
 
 2. Save the file and exit the editor. In `nano`, use **Ctrl-O**, Enter, then **Ctrl-X**. Restart the journal daemon and flush buffered logs to disk:
 

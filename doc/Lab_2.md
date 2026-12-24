@@ -4,27 +4,17 @@
 
 # **Lab #2 - Public & Confidential — A web server with password-based access control**
 
-[Introduction and Lab Objectives](#introduction-and-lab-objectives)
-
-[Building on Lab1](#building-on-lab1)
-
-[Getting Started — First Read The Docs!](#getting-started--first-read-the-docs)
-
-[Verify and Update your inbound rules.](#verify-and-update-your-inbound-rules)
-
-[Set your instance’s hostname.](#set-your-instances-hostname)
-
-[Install the nginx web server](#install-the-nginx-web-server)
-
-[Test nginx on port 80 (not secure)](#test-nginx-on-port-80-not-secure)
-
-[Upgrading nginx to use a TLS certificate from Let’s Encrypt](#upgrading-nginx-to-use-a-tls-certificate-from-lets-encrypt)
-
-[Create a simple website](#create-a-simple-website)
-
-[Verify that your web pages are visible](#verify-that-your-web-pages-are-visible)
-
-[Get an A: Fix your app](#get-an-a-fix-your-app)
+1. [Introduction and Lab Objectives](#introduction-and-lab-objectives)
+2. [Building on Lab1](#building-on-lab1)
+3. [Getting Started — First Read The Docs!](#getting-started--first-read-the-docs)
+4. [Verify and Update your inbound rules.](#verify-and-update-your-inbound-rules)
+5. [Set your instance’s hostname.](#set-your-instances-hostname)
+6. [Install the nginx web server](#install-the-nginx-web-server)
+7. [Test nginx on port 80 (not secure)](#test-nginx-on-port-80-not-secure)
+8. [Upgrading nginx to use a TLS certificate from Let’s Encrypt](#upgrading-nginx-to-use-a-tls-certificate-from-lets-encrypt)
+9. [Create a simple website](#create-a-simple-website)
+10. [Verify that your web pages are visible](#verify-that-your-web-pages-are-visible)
+11. [Get an A: Fix your app](#get-an-a-fix-your-app)
 
 [If you have problems, here are some commands you can type:](#if-you-have-problems-here-are-some-commands-you-can-type)
 
