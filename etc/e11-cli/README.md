@@ -60,6 +60,8 @@ The `grade` command also rejects missing course credentials.
 * `e11 grade [lab] --direct` - Grade directly from this system (requires SSH access to target)
 * `e11 grade [lab] --verbose` - Print all grading details
 
+VM grading results show the tested public IP address and student email in the terminal and grade email.
+
 ## The `e11 answer` subcommand
 * `e11 answer [lab]` - Answer additional questions for a particular lab prior to grading (e.g., API keys for lab4, lab5, lab6)
 

@@ -15,7 +15,7 @@ def basic_summary():
         "passes": ["test_one"],
         "fails": [],
         "tests": [{"status": "pass", "name": "test_one", "message": "Passed"}],
-        "ctx": {"public_ip": "1.2.3.4"},
+        "ctx": {"public_ip": "1.2.3.4", "email": "student@example.org"},
     }
 
 
@@ -62,7 +62,9 @@ class TestPrintSummary:
         captured = capsys.readouterr()
 
         assert "=== lab0 Results ===" in captured.out
-        assert "Testing public ip address: 1.2.3.4" in captured.out
+        target = "Testing public ip address: 1.2.3.4 (user: student@example.org)"
+        assert target in captured.out
+        assert target in create_email(basic_summary)[1]
         assert "Score: 5.0 / 5.0" in captured.out
         assert "-- PASSES --" in captured.out
         assert "test_one" in captured.out

@@ -190,7 +190,7 @@ def grade_student_vm(user_email, public_ip, lab:str, pkey_pem:str|None=None, key
     if smashed := smash_email(user_email):
         ctx.smashedemail = smashed
         ctx.labdns = f"{smashed}-{lab}.{COURSE_DOMAIN}"
-    if user_email and (ctx.email is None):
+    if user_email:
         ctx.email = user_email
     ctx.public_ip = public_ip
     ctx.pkey_pem = pkey_pem
@@ -204,6 +204,14 @@ def grade_student_vm(user_email, public_ip, lab:str, pkey_pem:str|None=None, key
     ctx.pkey_pem = "<censored>"
     return summary
 
+def grading_target(summary):
+    """Identify the VM and account actually tested, including direct grading."""
+    ctx = summary.get("ctx") or {}
+    if not isinstance(ctx, dict):
+        ctx = {"public_ip": ctx.public_ip, "email": getattr(ctx, "email", None)}
+    return f"Testing public ip address: {ctx.get('public_ip') or 'unknown'} (user: {ctx.get('email') or 'unknown'})"
+
+
 def print_summary(summary, verbose=False):
     if verbose:
         print(json.dumps(summary,default=str,indent=4))
@@ -214,9 +222,7 @@ def print_summary(summary, verbose=False):
 
     lab = summary.get("lab")
     print(f"=== {lab} Results ===")
-    ctx = summary['ctx']
-    public_ip = ctx.public_ip if hasattr(ctx, 'public_ip') else ctx.get('public_ip', 'unknown')
-    print(f"Testing public ip address: {public_ip}")
+    print(grading_target(summary))
     print(f"Score: {summary['score']} / 5.0")
     if summary.get("passes",None):
         print("\n-- PASSES --")
@@ -253,6 +259,8 @@ def create_email(summary, note=None, previous_best=None):
         body_lines += [note]
         body_lines += [""]
     body_lines += [subject]
+    if summary.get("ctx"):
+        body_lines.append(grading_target(summary))
     if summary.get("late"):
         body_lines += ["", f"Late submission: maximum {LATE_GRADE_MAX_PERCENT}/100 "
                        f"({LATE_GRADE_MAX_SCORE}/{POINTS_PER_LAB}). Deadline: {summary['deadline']}."]
