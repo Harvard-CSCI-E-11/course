@@ -14,7 +14,7 @@ from types import FunctionType
 
 import paramiko.ssh_exception
 
-from e11.e11_common import S3_BUCKET, LATE_GRADE_MAX_PERCENT, LATE_GRADE_MAX_SCORE
+from e11.e11_common import S3_BUCKET, LATE_GRADE_MAX_PERCENT, LATE_GRADE_MAX_SCORE, GradeHistory
 
 from .assertions import TestFail
 from .testrunner import TestRunner
@@ -247,7 +247,7 @@ def print_summary(summary, verbose=False):
 
 
 
-def create_email(summary, note=None, previous_best=None):
+def create_email(summary, note=None, history: GradeHistory | None = None):
     """Create email message for user. See also print_summary above"""
 
     if summary.get("error",None):
@@ -264,12 +264,12 @@ def create_email(summary, note=None, previous_best=None):
     if summary.get("late"):
         body_lines += ["", f"Late submission: maximum {LATE_GRADE_MAX_PERCENT}/100 "
                        f"({LATE_GRADE_MAX_SCORE}/{POINTS_PER_LAB}). Deadline: {summary['deadline']}."]
-    if previous_best is not None:
-        body_lines += [""]
-        body_lines += [
-            f"Your previous highest grade was {previous_best['score']} on {previous_best['date']}. "
-            "That score will be reported to Canvas."
-        ]
+    if history:
+        body_lines += ["", f"Highest grade on file: {history.score}/{POINTS_PER_LAB}",
+                       f"Recorded attempts for this lab (including this one): {history.attempts}"]
+        if history.score > float(summary["score"]):
+            body_lines.append(f"Your previous highest grade was {history.score} on {history.date}. "
+                              "That score will be reported to Canvas.")
     body_lines += [""]
     body_lines += ["Passes:"]
     body_lines += [f"  ✔ {p}" for p in summary["passes"]]

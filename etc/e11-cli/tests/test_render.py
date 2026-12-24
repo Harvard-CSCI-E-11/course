@@ -3,6 +3,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
+from e11.e11_common import GradeHistory
 from e11.e11core.grader import create_email, print_summary
 
 
@@ -256,7 +257,7 @@ class TestPrintSummary:
 
         _, body = create_email(
             summary,
-            previous_best={"score": 5.0, "date": "2026-02-01 10:00:00"},
+            history=GradeHistory(score=5.0, date="2026-02-01 10:00:00", attempts=3),
         )
 
         assert "Your previous highest grade was 5.0 on 2026-02-01 10:00:00." in body

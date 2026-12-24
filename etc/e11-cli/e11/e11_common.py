@@ -446,11 +446,12 @@ class GradePolicy(BaseModel):
     requested_at: str
 
 
-class PreviousGrade(DictLikeModel):
-    """A retained higher grade and its existing email-friendly UTC date."""
+class GradeHistory(BaseModel):
+    """Best awarded grade and total recorded attempts for one student and lab."""
 
     score: float
     date: str
+    attempts: int
 
 
 def grading_receipt_time(request_context: dict[str, Any]) -> datetime | None:
@@ -543,9 +544,10 @@ def select_highest_grade_records(items):
     return list(highest.values())
 
 
-def get_highest_grade_record(user, lab):
-    """Return the highest previous grade record for a user/lab, or None."""
+def grade_history(user, lab) -> GradeHistory | None:
+    """Include the grade just written, even when the new score is perfect."""
     kwargs = {
+        'ConsistentRead': True,
         'KeyConditionExpression': (
             Key(A.USER_ID).eq(user.user_id) &
             Key(A.SK).begins_with(f'{A.SK_GRADE_PREFIX}{lab}#')
@@ -555,15 +557,9 @@ def get_highest_grade_record(user, lab):
     items = queryscan_table(users_table.query, kwargs)
     if not items:
         return None
-    return max(items, key=grade_record_rank)
-
-
-def previous_grade_for_email(record: dict | None, score: float) -> PreviousGrade | None:
-    """Explain a higher retained result consistently for every grading sender."""
-    if record is None or float(record.get(A.SCORE, 0)) <= score:
-        return None
+    record = max(items, key=grade_record_rank)
     timestamp = str(record[A.SK]).split("#", 2)[2].replace("T", " ").split(".", 1)[0]
-    return PreviousGrade(score=float(record[A.SCORE]), date=timestamp)
+    return GradeHistory(score=float(record[A.SCORE]), date=timestamp, attempts=len(items))
 
 ################################################################
 ## image stuff

@@ -16,8 +16,8 @@ from botocore.exceptions import ClientError
 import boto3
 from itsdangerous import Serializer,BadSignature,BadData
 
-from e11.e11_common import (LAB_TIMEZONE, grading_receipt_time, get_user_from_email, get_highest_grade_record,
-                           previous_grade_for_email, add_user_log, add_leaderboard_log, add_grade, send_email2, EmailNotRegistered)
+from e11.e11_common import (LAB_TIMEZONE, grading_receipt_time, get_user_from_email, grade_history,
+                           add_user_log, add_leaderboard_log, add_grade, send_email2, EmailNotRegistered)
 from e11.e11core import grader
 from e11.version import VERSION_HEADERS, __version__, version_info
 
@@ -289,7 +289,6 @@ def api_post_register():
         tests[1]['status'] = 'fail'
         fails = ['User agent set to include the string "magic"']
 
-    previous_record = get_highest_grade_record(user, LAB)
     summary = {'lab':LAB,
                'passes':passes,
                'fails': fails,
@@ -300,7 +299,7 @@ def api_post_register():
                'error':False}
 
     add_grade(user, LAB, request.remote_addr, summary, requested_at=requested_at)
-    (subject, body) = grader.create_email(summary, previous_best=previous_grade_for_email(previous_record, summary['score']))
+    (subject, body) = grader.create_email(summary, history=grade_history(user, LAB))
     send_email2(user_id=user.user_id, to_addrs=user.emails(),
                email_subject = subject,
                email_body=body)

@@ -62,6 +62,9 @@ The `grade` command also rejects missing course credentials.
 * `e11 grade [lab] --verbose` - Print all grading details
 
 VM grading results show the tested public IP address and student email in the terminal and grade email.
+Grade emails include the highest awarded score and total recorded attempts for that student
+and lab, including the current attempt across any changes of VM or IP address.
+
 The dashboard shows the highest grade per lab by default. Select **Most recent per lab**
 to see the latest attempt even if it scored lower, or **All grades** to see every attempt.
 
