@@ -128,33 +128,41 @@ def test_public( tr:TestRunner ):
         raise TestFail(f"could not read {url}")
     return f"Successfully read {url}."
 
+def confidential_url(tr: TestRunner) -> str:
+    return f"https://{domain(tr)}/confidential/confidential.html"
+
+class _Lab2AuthHandler(urllib.request.HTTPBasicAuthHandler):
+    """A public page can return 200 before urllib ever sends credentials."""
+    sent_credentials = False
+
+    def http_request(self, req):
+        self.sent_credentials = req.has_header("Authorization")
+        return req
+
+    https_request = http_request
+
 @timeout(DEFAULT_TEST_TIMEOUT)
 def test_confidential_no_password( tr:TestRunner ):
-    """
-    See if the hostname program works
-    """
-    d = domain(tr)
-    url = f"https://{d}/confidential.html"
+    """Require an authentication challenge on the assigned page."""
+    url = confidential_url(tr)
     r = tr.http_get(url, tls_info=False)
     if r.status == 200:
-        raise TestFail(f"No password protection on {url}")
-    if 400 <= r.status <= 499:
-        return f"Received HTTP error 404 attempting to read {url} without a password"
-    raise TestFail(f"Error attempting to access {url} status={r.status}")
+        raise TestFail(f"No password protection on {url}: received HTTP 200 without a password")
+    if r.status != 401:
+        raise TestFail(f"Expected HTTP 401 for {url} without a password, got {r.status}")
+    return f"Received HTTP 401 for {url} without a password"
 
 @timeout(DEFAULT_TEST_TIMEOUT)
 def test_confidential_password( tr:TestRunner ):
-    """
-    See if the hostname program works
-    """
+    """Check that the assigned credentials allow access to the same page."""
+    url = confidential_url(tr)
     password_mgr = urllib.request.HTTPPasswordMgrWithDefaultRealm()
-    d = domain(tr)
-    top_level_url = f"https://{d}/confidential/"
-    password_mgr.add_password(None, top_level_url, STUDENT_USER, STUDENT_AUTH)
-    handler = urllib.request.HTTPBasicAuthHandler(password_mgr)
+    password_mgr.add_password(None, url, STUDENT_USER, STUDENT_AUTH)
+    handler = _Lab2AuthHandler(password_mgr)
 
-    url = top_level_url + "confidential.html"
-    r = tr.http_get(url, handler=handler)
+    r = tr.http_get(url, handler=handler, tls_info=False)
     if r.status != 200:
         raise TestFail(f"Could not access {url} with username '{STUDENT_USER}' password '{STUDENT_AUTH}'")
+    if not handler.sent_credentials:
+        raise TestFail(f"{url} returned HTTP 200 without requesting credentials")
     return f"Correctly accessed {url} with {STUDENT_USER}/{STUDENT_AUTH}"
