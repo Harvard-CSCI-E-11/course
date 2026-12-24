@@ -80,7 +80,7 @@ Lab 3 builds upon Lab 2, but you will find new files in the [lab3 folder of the 
 
 * `lab3/Makefile` — a Makefile with new targets
 
-* `lab3/README.md` — describes some of what’s different
+* `lab3/README.md` — describes some of what’s different
 
 * `lab3/lab3.service-simple_flask_application` — A Linux service for your first flask application that serves the application on port 8003.
 
@@ -96,7 +96,7 @@ Lab 3 builds upon Lab 2, but you will find new files in the [lab3 folder of the 
 
 This assignment assumes some familiarity with HTTP, TLS, SQL and Python. We are providing you with these resources that you might want to read first:
 
-Python uv and Flask:
+Python `uv` and Flask:
 
 * [Introduction | Documentation | uv - Python dependency management and packaging made easy](https://docs.astral.sh/uv/)
 * [Flask](https://flask.palletsprojects.com/en/stable/)
@@ -561,13 +561,13 @@ Notice that this time, the header has this line: Server: gunicorn.
 
 On Linux systems like Ubuntu 26.04, services can be started or stopped, and they can separately be enabled or disabled.
 
-systemctl start *servicename* — This tells Ubuntu 26.04 to start running the service.
+systemctl start *servicename* — This tells Ubuntu 26.04 to start running the service.
 
-systemctl stop *servicename* — This tells Ubuntu 26.04 to stop running the service.
+systemctl stop *servicename* — This tells Ubuntu 26.04 to stop running the service.
 
-systemctl enable *servicename* — This tells Ubuntu 26.04 to run the service automatically when the instance boots up.
+systemctl enable *servicename* — This tells Ubuntu 26.04 to run the service automatically when the instance boots up.
 
-systemctl disable *servicename* — This tells Ubuntu 26.04 not to run the service automatically when the instance boots up.
+systemctl disable *servicename* — This tells Ubuntu 26.04 not to run the service automatically when the instance boots up.
 
 In this course, we ask that you start the lab service while you are working on the lab and then stop the lab service when you have completed the lab. It's important to stop the service because every running service takes memory, and we are having you use very small virtual machines. If you left all of the services for all of the labs running, your instance would run out of memory!
 
@@ -664,7 +664,7 @@ server {
 }
 ```
 
-**(Don’t enable PHP — Users have reported that this breaks the grader!)**
+**(Don’t enable PHP — Users have reported that this breaks the grader!)**
 
 Here is the new code to substitute for the `location /` block above:
 

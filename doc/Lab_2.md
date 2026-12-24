@@ -2,7 +2,7 @@
 
 # **CSCI E-11: Artificial Intelligence, the Internet-of-Things, and Cybersecurity** **Harvard Extension School** **Spring 2027**
 
-# **Lab #2 - Public & Confidential — A web server with password-based access control**
+# **Lab #2 - Public & Confidential — A web server with password-based access control**
 
 [Introduction and Lab Objectives](#introduction-and-lab-objectives)
 
@@ -40,8 +40,8 @@ Welcome to the second lab! We will continue to use Amazon Web Services for our l
 
 Objectives for this lab:
 
-* Install the Nginx webserver on your AWS instance and verify that it works.
-* Obtain a Let’s Encrypt server certificate for your web server using the DNS name that you obtained in the first lab.
+* Install the [`nginx`](https://nginx.org/) webserver on your AWS instance and verify that it works.
+* Obtain a [Let’s Encrypt](https://letsencrypt.org/) server certificate for your web server using the DNS name that you obtained in the first lab.
 * Deploy a simple website with two pages — one that is available to everybody, one that contains sensitive data and is password-protected.
 
 What we will test when you ask the lab to be graded with the **`e11`** command:
@@ -136,7 +136,7 @@ Type this command on your server to install the nginx web server:
 
 `$` **`sudo apt -y install nginx`**
 
-The nginx is a lightweight, “modern” web server that was publicly released in 2004. It is open source. It is now maintained by F5. You can learn more about nginx at [Nginx - Wikipedia](https://en.wikipedia.org/wiki/Nginx). Another widely used webserver is the Apache web server.
+The nginx is a lightweight, “modern” web server that was publicly released in 2004 and is still being actively maintained by F5. It is open source. You can learn more about nginx at [Nginx - Wikipedia](https://en.wikipedia.org/wiki/Nginx). Another widely used webserver is the Apache web server.
 
 # **Test nginx on port 80 (not secure)**
 
@@ -323,7 +323,7 @@ You will now create two web files:
 /var/www/html/confidential/confidential.html
 ```
 
-By default, the `/var/www/html` directory is owned by `root` — that is, the superuser. We can see these directories but we cannot add files to them without using the `sudo` command. Below, we will use the `sudo` command to change the ownership of this directory to the `ubuntu` user — that is, the same user that we are logged in as:
+By default, the `/var/www/html` directory is owned by `root` — that is, the superuser. We can see these directories but we cannot add files to them without using the `sudo` command. Below, we will use the `sudo` command to change the ownership of this directory to the `ubuntu` user — that is, the same user that we are logged in as:
 
 `$` **`sudo chown -R ubuntu /var/www/html/`**
 
@@ -470,9 +470,9 @@ location ~ \.php$ {
 }
 ```
 
-Ask yourself — what security concerns would you have if PHP were running?
+Ask yourself — what security concerns would you have if PHP were running?
 
-**(If you do enable PHP, be sure to turn it off — reportedly it breaks the grader!)**
+**(If you did enable PHP, be sure to turn it off — reportedly it breaks the grader!)**
 
 [image1]: <images/2-logo.png>
 [image2]: <images/2-securitygroup.png>
