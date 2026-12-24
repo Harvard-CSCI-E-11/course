@@ -42,6 +42,11 @@ table.pure-table.grades-table tr.same-lab td {
 table.pure-table.grades-table tr.new-lab:not(:first-child) td {
     padding-top: 1px;
 }
+.grade-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em 1.5em;
+}
 tr.grade-row-hidden {
     display: none;
 }

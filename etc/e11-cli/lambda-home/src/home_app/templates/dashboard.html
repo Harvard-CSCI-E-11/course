@@ -31,7 +31,11 @@
 
 <h3>Grades</h3>
 <p><i>Note: Canvas grades are updated once a week. Only the highest grade for each lab is recorded in Canvas.</i></p>
-<p><label><input type="checkbox" id="show-all-grades"> Show all grades</label></p>
+<p class="grade-filter" role="radiogroup" aria-label="Grades to show">
+  <label><input type="radio" name="grades" value="highest" checked> Highest per lab</label>
+  <label><input type="radio" name="grades" value="recent"> Most recent per lab</label>
+  <label><input type="radio" name="grades" value="all"> All grades</label>
+</p>
 <table class="pure-table grades-table">
   <thead>
     <tr>
@@ -46,7 +50,7 @@
   </thead>
   <tbody>
   {% for grade in grades %}
-  <tr class="grade-row {% if loop.previtem and loop.previtem.lab == grade.lab %}same-lab{% else %}new-lab{% endif %}" data-lab="{{ grade.lab }}" data-score="{{ grade.score }}" data-datetime="{{ grade.datetime }}">
+  <tr class="grade-row {% if loop.previtem and loop.previtem.lab == grade.lab %}same-lab{% else %}new-lab{% endif %}" data-lab="{{ grade.lab }}" data-score="{{ grade.score }}" data-key="{{ grade.sk }}">
     <td class="date">{{ grade.datetime }}</td>
     <td class="lab">{{ grade.lab }}</td>
     <td class="public_ip">{{ grade.public_ip }}</td>
@@ -265,33 +269,26 @@ document.addEventListener("DOMContentLoaded", () => {
      });
    });
 
-   // Show all grades checkbox: when unchecked, show only highest grade per lab
-   const showAllCheckbox = document.getElementById("show-all-grades");
+   const filters = document.querySelector(".grade-filter");
    const gradeRows = document.querySelectorAll(".grade-row");
    function filterGrades() {
-     const showAll = showAllCheckbox.checked;
-     if (showAll) {
-       gradeRows.forEach(r => r.classList.remove("grade-row-hidden"));
-       return;
-     }
-     const byLab = {};
+     const mode = filters.querySelector(":checked").value;
+     const byLab = new Map();
      gradeRows.forEach(r => {
-       const lab = r.dataset.lab;
-       const score = parseFloat(r.dataset.score) || 0;
-       const dt = r.dataset.datetime || "";
-       if (!byLab[lab] || score > byLab[lab].score || (score === byLab[lab].score && dt > byLab[lab].dt)) {
-         byLab[lab] = { row: r, score, dt };
+       const {lab, key} = r.dataset;
+       const score = mode === "highest" ? Number(r.dataset.score) || 0 : 0;
+       const best = byLab.get(lab);
+       // The sort key keeps UTC precision even when displayed local times repeat.
+       if (!best || score > best.score || (score === best.score && key > best.key)) {
+         byLab.set(lab, {row: r, score, key});
        }
      });
-     const toShow = new Set(Object.values(byLab).map(o => o.row));
      gradeRows.forEach(r => {
-       r.classList.toggle("grade-row-hidden", !toShow.has(r));
+       r.classList.toggle("grade-row-hidden", mode !== "all" && byLab.get(r.dataset.lab).row !== r);
      });
    }
-   if (showAllCheckbox) {
-     showAllCheckbox.addEventListener("change", filterGrades);
-     filterGrades();
-   }
+   filters.addEventListener("change", filterGrades);
+   filterGrades();
 
    document.querySelectorAll(".check-btn").forEach(btn => {
      btn.addEventListener("click", async (event) => {
