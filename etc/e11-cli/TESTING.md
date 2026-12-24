@@ -6,7 +6,7 @@ This document describes the testing strategy, tools, and processes for the E11 C
 
 The E11 project consists of two main components that are tested independently:
 
-1. **E11 CLI** (`e11/`) - The command-line interface installed on student VMs via `pipx`
+1. **E11 CLI** (`e11/`) - The command-line interface installed on student VMs via `uv tool install`
 2. **Lambda-Home** (`lambda-home/`) - The AWS Lambda function that powers the student dashboard at https://csci-e-11.org/
 
 Both components share the `e11` Python module, but they are tested independently as separate test suites.

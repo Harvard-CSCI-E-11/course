@@ -342,7 +342,9 @@ make stop_local_dynamodb      # Stop DynamoDB Local
 
 # How it Works
 
-This program can be found in the [spring27 repository](https://github.com/Harvard-CSCI-E-11/spring27/tree/main/etc/e11-cli). Students check out that repository as `$HOME/course`; the [install-e11](https://github.com/Harvard-CSCI-E-11/spring27/blob/main/etc/install-e11) installation script then installs `e11` as a uv tool in `$HOME/.local/bin`.
+The workstation installer and `e11 update` run `make -C etc/e11-cli install` from the course checkout.
+The target uses Python 3.11+ (`tomllib`) to read `project.requires-python` from `pyproject.toml` and passes that range to `uv tool install --force`.
+The resulting commands are installed in `$HOME/.local/bin`.
 
 ## Running from this repo
 
