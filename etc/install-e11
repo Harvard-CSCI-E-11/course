@@ -99,7 +99,6 @@ sudo sed -i "s|http://.*.ubuntu.com/ubuntu/|$MIRROR|g" /etc/apt/sources.list.d/u
 # Install CSCI E-11 system packages and uv.
 echo Install apt items
 sudo apt -y update
-sudo apt -y install pipx
 sudo apt -y install curl python-is-python3 make npm
 sudo snap install emacs --classic
 

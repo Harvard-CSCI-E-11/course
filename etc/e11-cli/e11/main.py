@@ -60,7 +60,7 @@ ANSWERS = {"lab1":['e11-attacker'],
 UPDATE_CMDS=f"""cd {COURSE_ROOT}
 git stash
 git pull
-(cd etc/e11-cli; pipx install . --force)
+(cd etc/e11-cli && uv tool install --force --python 3.14 .)
 git stash apply
 """
 
