@@ -185,7 +185,7 @@ In addition to uploading messages, we want to be able to upload images. However,
 
 You can test that you got this right by logging into your instance and typing:
 
-`$ aws s3 ls`
+`$` **`aws s3 ls`**
 
 *If you see an error:* you have not yet added the policy to role, or the EC2 instance is using a different role. Please check the instructions above.
 
@@ -195,7 +195,7 @@ You can test that you got this right by logging into your instance and typing:
 
 **Note:** Lab5 has a different API key database than Lab4, so you will need to make new API keys. Please repeat those steps, but this time add support for the corresponding lab5 hostname and certificate. Specifically:
 
-1. Use `certbot -d` to extend your certificate to include hostnames for [*`smashedemail.csci-e-11.org`](http://smashedemail.csci-e-11.org)* as well as for [*`smashedemail-lab2.csci-e-11.org`](http://smashedemail-lab2.csci-e-11.org)* through [*`smashedemail-lab5.csci-e-11.org`](http://smashedemail-lab5.csci-e-11.org)*. Your command will look something like this:
+1. Use `certbot -d` to extend your certificate to include hostnames for [*`smashedemail.csci-e-11.org`*](http://smashedemail.csci-e-11.org) as well as for [*`smashedemail-lab2.csci-e-11.org`*](http://smashedemail-lab2.csci-e-11.org) through [*`smashedemail-lab5.csci-e-11.org`*](http://smashedemail-lab5.csci-e-11.org). Your command will look something like this:
 
    ```bash
    sudo certbot --nginx --expand  \
@@ -245,30 +245,30 @@ You can test that you got this right by logging into your instance and typing:
 
    Test the config file with:
 
-   `$ sudo nginx -t`
+   `$` **`sudo nginx -t`**
 
 
 3. Install the `lab5.service` file from the `/home/ubuntu/course/lab5` directory.
 
-   `$ sudo cp lab5.service /etc/systemd/system/`
+   `$` **`sudo cp lab5.service /etc/systemd/system/`**
 
    Restart both nginx and the gunicorn process with:
 
-   `$ sudo systemctl restart nginx lab5`
+   `$` **`sudo systemctl restart nginx lab5`**
 
 4. Create an API_KEY and an API_SECRET_KEY and put them in a file called `/home/ubuntu/lab5-answers.yaml` so we can find it.
 
 **Be sure you are in the lab5 directory:**
 
-`$ cd ~/course/lab5`
+`$` **`cd ~/course/lab5`**
 
 Then execute these commands:
 
-`$ make init-db` — Initializes the database (erasing any API_KEYs)
+`$` **`make init-db`** — Initializes the database (erasing any API_KEYs)
 
-`$ make new-apikey` — Creates a new API_KEY and API_SECRET_KEY. Save these!
+`$` **`make new-apikey`** — Creates a new API_KEY and API_SECRET_KEY. Save these!
 
-`$ make dump-db` — Shows you what is in the database. Notice that the API_SECRET_KEY is not stored, only the hashed key and the hashing parameters.
+`$` **`make dump-db`** — Shows you what is in the database. Notice that the API_SECRET_KEY is not stored, only the hashed key and the hashing parameters.
 
 When you complete these tasks, you can type `e11 check lab5` to verify  that the webserver is set up properly. It will also tell you what needs to be completed to get an A on the lab.
 
@@ -310,16 +310,15 @@ CORS_CONFIGURATION = {
 
 Now **create the bucket and set the CORS policy** by logging in to your instance and typing:
 
-```console
-$ cd $HOME/course/lab5
-$ make init-s3
-```
+`$` **`cd $HOME/course/lab5`**
+
+`$` **`make init-s3`**
 
 # **Create an API Key**
 
 Use the new-apikey Makefile target to create a lab 5 API key:
 
-`$ make new-apikey`
+`$` **`make new-apikey`**
 
 # **Test your application**
 
@@ -338,21 +337,19 @@ Here are other things to try:
 1. Always start by looking at the log files!
 2. Look at the last 100 lines of your webserver’s with the journalctl command:
 
-   `$ journalctl -r -u lab5.service -n 100`
+   `$` **`journalctl -r -u lab5.service -n 100`**
 
 3. Use the `git diff` command to compare what’s different between your version of the git repo and the one on GitHub:
 
-   ```console
-   $ cd $HOME/course/lab5
+   `$` **`cd $HOME/course/lab5`**
 
-   $ git diff origin
-   ```
+   `$` **`git diff origin`**
 
 4. Were the pictures uploaded to S3? Take a look:
 
-   `$ aws s3 ls` 	— *this command should list all of your s3 buckets*
+   `$` **`aws s3 ls`** 	— *this command should list all of your s3 buckets*
 
-   `$ aws s3 ls s3://yourbucket/` — *this command should list the contents of yourbucket (which you should change to be your actual bucket name)*
+   `$` **`aws s3 ls s3://yourbucket/`** — *this command should list the contents of yourbucket (which you should change to be your actual bucket name)*
 
 5. Post a question in the class forum on Canvas.
 

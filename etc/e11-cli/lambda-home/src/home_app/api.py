@@ -279,8 +279,8 @@ def api_register(event, payload):
         HostedZoneId=HOSTED_ZONE_ID, ChangeBatch=change_batch
     )
     LOGGER.info("Route53 response: %s", route53_response)
-    for h in hostnames:
-        add_user_log(event, user.user_id, f"DNS updated for {h}.{COURSE_DOMAIN}")
+    for fqdn in hostnames:
+        add_user_log(event, user.user_id, f"DNS updated for {fqdn}")
 
     # Send email notification using SES if there is a new record or a changed record
     if new_records > 0 or changed_records > 0 or verbose:

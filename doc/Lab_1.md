@@ -273,9 +273,9 @@ Notice that the instance thinks that its IP address is 172.31.7.100. That’s th
 
 Once you log in, refresh the list of available software packages by typing this command. `apt update` does not install upgrades:
 
-`$ sudo apt update`
+`$` **`sudo apt update`**
 
-Do not type the `$` in the example above; type the text that follows it and press Enter. The `$` represents the bash prompt. In our screenshot above, the prompt is actually `ubuntu@ip-172-31-7-100:~$`. In our examples, we abbreviate it to `$`.
+Do not type the `$` in the example above; type the command shown in **`bold monospace`** and press Enter. The `$` represents the bash prompt. In our screenshot above, the prompt is actually `ubuntu@ip-172-31-7-100:~$`. In our examples, we abbreviate it to `$`.
 
 # **Getting to know your instance**
 
@@ -285,13 +285,13 @@ Welcome to the Linux command line! You will be spending a lot of time here for t
 
 You are logged into your instance as the `ubuntu` user. You can list all of the processes that your user is currently running with this command:
 
-`$ ps ux`
+`$` **`ps ux`**
 
 The `u` option means generate a user-oriented output, and the `x` option means list all running processes belonging to the current user, even those that were not started by an interactive prompt.
 
 If you add an `a` option you will list all of the processes currently running. Give it a try:
 
-`$ ps aux`
+`$` **`ps aux`**
 
 (Our system has 115 running processes!)
 
@@ -299,11 +299,11 @@ If you add an `a` option you will list all of the processes currently running. G
 
 The `lsof` command lists open files. As the `ubuntu` user, you may see “Permission denied” for processes owned by other users; that is expected. Give it a try:
 
-`$ lsof`
+`$` **`lsof`**
 
 That's a lot of files. Let's restrict it to just the files running under the `ubuntu` user (most of the files are being used by operating system processes owned by the `root` superuser account).
 
-`$ lsof -u ubuntu`
+`$` **`lsof -u ubuntu`**
 
 You'll see that many of the files opened have `.so` in their filename, indicating that they are shared object code library files.
 
@@ -311,13 +311,11 @@ You'll see that many of the files opened have `.so` in their filename, indicatin
 
 The `netstat` command shows all of the open network connections. However, to run it, you will first need to install it. Before you do that, you need to update the apt database:
 
-```console
-$ sudo apt update
+`$` **`sudo apt update`**
 
-$ sudo apt install net-tools
+`$` **`sudo apt install net-tools`**
 
-$ netstat -t
-```
+`$` **`netstat -t`**
 
 ## **-h, --help, and man**
 
@@ -325,15 +323,13 @@ Many commands will display help if you run them with a single argument of `-h` o
 
 The `man` command prints the manual pages for nearly all commands:
 
-```console
-$ man ps
+`$` **`man ps`**
 
-$ man lsof
+`$` **`man lsof`**
 
-$ man netstat
+`$` **`man netstat`**
 
-$ man man
-```
+`$` **`man man`**
 
 Press **q** to leave a manual page and return to the shell.
 
@@ -359,7 +355,7 @@ System software typically needs to be installed by the system administrator acco
 
 We will eventually want to use the tool `make`, which lets us build programs automatically. We won’t use it in this lab but will want it later, so let’s install that too:
 
-`$ sudo apt install make`
+`$` **`sudo apt install make`**
 
 The `sudo` command means that the command `apt install make` is run as the super user.
 
@@ -373,14 +369,13 @@ In order to complete the labs, you will need to “clone” this repo into the
 `course` directory in the home directory of the **ubuntu** user on your
 instance. The checkout will therefore be located at `$HOME/course`.
 
-Ubuntu 26.04 comes with the git client pre-installed, so the only thing you need to do is to type this command:
+Ubuntu 26.04 comes with the git client pre-installed, so the only thing you need to do is to type these commands:
 
-```console
-$ cd ~
-$ git clone https://github.com/Harvard-CSCI-E-11/course.git
-```
+`$` **`cd ~`**
 
-(Note: the above goes all on a single line, and the “.git” at the end of the clone command is optional.)
+`$` **`git clone https://github.com/Harvard-CSCI-E-11/course.git`**
+
+(Note: each command above goes on its own line, and the “.git” at the end of the clone command is optional.)
 
 Here’s what happened when we typed the `clone` command; you will likely see something slightly different:
 
@@ -394,7 +389,7 @@ There’s a lot of other software that needs to be installed for CSCI E-11. Rath
 
 **The installer may take 5–10 minutes. Wait for “Installer ran to completion” before continuing.**
 
-`$ ~/course/etc/install-e11`
+`$` **`~/course/etc/install-e11`**
 
 **NOTE:** The `~` (tilde character) is interpreted by the shell to mean your home directory, `/home/ubuntu`. The environment variable `$HOME` means the same thing.
 
@@ -404,7 +399,7 @@ There’s a lot of other software that needs to be installed for CSCI E-11. Rath
 
 Once the installer finishes, run the following command:
 
-`$ source ~/.bashrc`
+`$` **`source ~/.bashrc`**
 
 This installer will:
 
@@ -431,17 +426,17 @@ Swap:             0B          0B          0B
 
 The “System restart required” indicates that some of the installed software requires that you reboot your instance. You can do this by typing:
 
-`$ sudo shutdown -r now`
+`$` **`sudo shutdown -r now`**
 
 Don’t do this now! But you want to do it at some point.
 
 The next two lines indicate the version of the `e11` command running on your instance and the matching version running on [`csci-e-11.org`](http://csci-e-11.org). If these two numbers do not match, you can use the e11 update command to update your version:
 
-`$ e11 update`
+`$` **`e11 update`**
 
 The next line indicates that the grader software cannot log into your instance to grade it. You need to give access, which you do with this command:
 
-`$ e11 access on`
+`$` **`e11 access on`**
 
 The final lines indicate that there is 76 MiB of free memory on this instance, but 622 MiB of available memory. This is possible because 642MiB of the 909MiB available to the operating system is being used by purgable buffers. Labs 3, 4, 5, 6 and 7 all consume memory if you leave their servers running, and in some cases, this will cause problems. You can avoid these problems by shutting down each lab service after you have received a grade. We will give you instructions on how to do this.
 
@@ -449,7 +444,7 @@ The line with “Swap” indicates how much virtual memory is available. By defa
 
 Finally, you can get more information about the `e11` command by typing:
 
-`$ man e11`
+`$` **`man e11`**
 
 # **Get Information about your AWS instance**
 
@@ -464,7 +459,7 @@ You can get the public IP address and your InstanceID from the account console. 
 
 You can get your IP address with the command:
 
- `$ curl -s https://checkip.amazonaws.com`
+ `$` **`curl -s https://checkip.amazonaws.com`**
 
 Here is an example:
 
@@ -472,7 +467,7 @@ Here is an example:
 
 Once the instance has role credentials, the following command displays its AWS account identity. With EC2 instance-role credentials, the instance ID appears at the end of `UserId` and `Arn`:
 
-`$ aws sts get-caller-identity`
+`$` **`aws sts get-caller-identity`**
 
 **NOTE:** `aws` is an Amazon-provided command line tool for controlling and interacting with various AWS services. You can run it on your VM (if it is appropriately authorized), on your web shell, and even on your home computer. If you run it on your home computer you must be authenticated using the AWS identity management system.
 
@@ -540,7 +535,7 @@ We will create a role that supplies temporary credentials to the instance and pe
 
 14. Verify that your instance can now run that command:
 
-    `$ aws sts get-caller-identity`
+    `$` **`aws sts get-caller-identity`**
 
     ![][image36]
 
@@ -725,21 +720,19 @@ As you can see, there are a lot of configuration options!
 
 **NOTE 2 — Remember, this file must be edited as the superuser, so you will probably use one of the following commands to edit the file:**
 
-```console
-$ sudo nano /etc/systemd/journald.conf
+   `$` **`sudo nano /etc/systemd/journald.conf`**
 
-$ sudo vim /etc/systemd/journald.conf
+   `$` **`sudo vim /etc/systemd/journald.conf`**
 
-$ sudo emacs /etc/systemd/journald.conf
-```
+   `$` **`sudo emacs /etc/systemd/journald.conf`**
 
 2. Save the file and exit the editor. In `nano`, use **Ctrl-O**, Enter, then **Ctrl-X**. Restart the journal daemon and flush buffered logs to disk:
 
-   ```console
-   $ sudo systemctl restart systemd-journald
-   $ sudo journalctl --flush
-   $ systemctl is-active systemd-journald
-   ```
+   `$` **`sudo systemctl restart systemd-journald`**
+
+   `$` **`sudo journalctl --flush`**
+
+   `$` **`systemctl is-active systemd-journald`**
 
    The final command should print `active`. If systemd warns that a unit file changed on disk after installing software, run `sudo systemctl daemon-reload` and repeat the restart.
 
@@ -751,25 +744,25 @@ Your instance is equipped with a server with the Secure Shell program. When you 
 
 The Linux command `last` shows recorded successful logins. On Ubuntu 26.04, first install the package that supplies it:
 
-`$ sudo apt install wtmpdb`
+`$` **`sudo apt install wtmpdb`**
 
-`$ last`
+`$` **`last`**
 
 However, `last` does not show failed login attempts. To see SSH logs, use `journalctl` with **`-u ssh`** to select the SSH service:
 
-`$ journalctl -u ssh`
+`$` **`journalctl -u ssh`**
 
 Press **q** if the output opens in a pager. The **`-g`** option searches the message text; `-g sshd` alone does not select every SSH log entry.
 
 If you want to see the invalid user attempts, you can use this command:
 
-`$ journalctl -g 'Invalid user'`
+`$` **`journalctl -g 'Invalid user'`**
 
 After your computer has been running for a while, you will notice that a lot of people have tried to break into it. But if you don’t see anything at first, that just means you haven’t waited long enough…
 
 The times are in UTC; you can change them to local time by changing the TZ variable. For example:
 
-`$ export TZ="America/New_York"`
+`$` **`export TZ="America/New_York"`**
 
 ![][image43]
 
@@ -779,7 +772,7 @@ Want to learn everything that `journalctl` can do? Type **`man journalctl`**.
 
 This command displays messages containing “Invalid user” from the last two weeks:
 
-`$ journalctl  --since "14 days ago" -g 'Invalid user'`
+`$` **`journalctl  --since "14 days ago" -g 'Invalid user'`**
 
 Note the single quotes versus double quotes. They are different, but in this example, you can use either, as long as you use them in matching pairs! They must be **straight quotes**, as in `"14 days ago"` or `'Invalid user'`, rather than curly quotes such as `“14 days ago”` or `‘Invalid user’`, or backticks such as `` `Invalid user` ``.
 
@@ -789,19 +782,17 @@ Also, notice that **`--since`** has two hyphens in a row, while **`-g`** has a s
 
 Want to learn about systemd time? Type:
 
-`$ man systemd.time`
+`$` **`man systemd.time`**
 
 This command writes the attacks to a file called `attacks.log` (enter it all on one line):
 
-`$ journalctl  --since "14 days ago" -g 'Invalid user' > attacks.log`
+`$` **`journalctl  --since "14 days ago" -g 'Invalid user' > attacks.log`**
 
 Let’s look at how big the file is:
 
-```console
-$ ls -l attacks.log
+`$` **`ls -l attacks.log`**
 
-$ wc -l attacks.log
-```
+`$` **`wc -l attacks.log`**
 
 Let’s look at the first 5 lines:
 
@@ -859,11 +850,11 @@ To get an A, you will need to find the user and remove it with the **`deluser`**
 
 The `e11` command can find basic problems with this lab with this command:
 
-`$ e11 check lab1`
+`$` **`e11 check lab1`**
 
 If the command doesn’t work, you can also try:
 
-`$ e11 doctor`
+`$` **`e11 doctor`**
 
 # **Getting Graded**
 
@@ -897,6 +888,8 @@ Score: 3.75 / 5.0
 
 -- PASSES --
   ✔ test_hacker_user_deleted
+  ✔ test_no_ssh_on_port_80
+  ✔ test_ssh80_service_inactive_and_disabled
 
 -- FAILURES --
 
@@ -910,11 +903,11 @@ Older examples also include these retired checks: ~~`test_no_ssh_on_port_80`~~ a
 
 If you see that, you need to turn access on for the grader:
 
-`$ e11 access on`
+`$` **`e11 access on`**
 
 Remember, you can request that the lab be graded at any time using this command:
 
-`$ e11 grade lab1`
+`$` **`e11 grade lab1`**
 
 Note: If you have not passed all of the tests, we will continue to grade your lab once a day in the 5 days leading up to the assignment being due. After the assignment is due, you can continue to run the `check` command, but you can no longer be graded.
 
@@ -934,15 +927,11 @@ If you are interested in learning more about your EC2 instance, here are some th
 
 The instance metadata service is protected with an authentication token. To use it, you first need to get a token:
 
-```bash
-TOKEN=$(curl -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 21600")
-```
+`$` **`TOKEN=$(curl -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 21600")`**
 
 Once you have the token, you can start to explore:
 
-```bash
-curl -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/
-```
+`$` **`curl -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/`**
 
 
 ## **Learn about SSH Access**
@@ -969,7 +958,7 @@ If you are using a Windows computer, we recommend installing [Windows Subsystem 
 
 Install both the ssh client and server:
 
-**`sudo apt install openssh-server`**
+`$` **`sudo apt install openssh-server`**
 
 This will allow you to remotely access other machines from your Windows computer. If you want to access your Windows computer remotely via SSH, you will need to do some additional work. [This article we found](https://jmmv.dev/2022/02/wsl-ssh-access.html) contains the necessary instructions. s
 

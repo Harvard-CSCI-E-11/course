@@ -80,7 +80,7 @@ Lab 3 builds upon Lab 2, but you will find new files in the [lab3 folder of the 
 
 * `lab3/Makefile` — a Makefile with new targets
 
-* `lab3/README.md` — describes some of what’s different
+* `lab3/README.md` — describes some of what’s different
 
 * `lab3/lab3.service-simple_flask_application` — A Linux service for your first flask application that serves the application on port 8003.
 
@@ -96,7 +96,7 @@ Lab 3 builds upon Lab 2, but you will find new files in the [lab3 folder of the 
 
 This assignment assumes some familiarity with HTTP, TLS, SQL and Python. We are providing you with these resources that you might want to read first:
 
-Python uv and Flask:
+Python `uv` and Flask:
 
 * [Introduction | Documentation | uv - Python dependency management and packaging made easy](https://docs.astral.sh/uv/)
 * [Flask](https://flask.palletsprojects.com/en/stable/)
@@ -116,7 +116,7 @@ Try out SQL injection attacks here: [SQL Injection (W3Cshools)](https://www.w3sc
 
 # **Add Another Name to Your TLS certificate**
 
-In Lab 2 you set the hostname of your instance to be *smashedemail*.csci-e-11.org*,* where  *smashedemail* is somehow related to your email address.
+In Lab 2 you set the hostname of your instance to be *smashedemail*.csci-e-11.org, where  *smashedemail* is somehow related to your email address.
 
 However, when we created that DNS name for you in the csci-e-11.org domain, for you, we actually created several other DNSs, all pointing to the same IP address:
 
@@ -150,7 +150,7 @@ You should see a certificate error:
 
 ![][image2]
 
-That’s because the original certificate was just fo*r [https://smashedemail.csci-e-11.org](https://smashedemail.csci-e-11.org)* and not for [*https://smashedemail-lab3.csci-e-11.org*](https://smashedemail-lab3.csci-e-11.org). If you override the warning (via the *Advanced* button) you’ll see your original default page for the first domain:
+That’s because the original certificate was just for [*https://smashedemail.csci-e-11.org*](https://smashedemail.csci-e-11.org) and not for [*https://smashedemail-lab3.csci-e-11.org*](https://smashedemail-lab3.csci-e-11.org). If you override the warning (via the *Advanced* button) you’ll see your original default page for the first domain:
 
 ![][image3]
 
@@ -164,7 +164,7 @@ The openssl command allows you to perform many cryptographic operations from the
 
 Below, we use the command to examine the server certificate. Try this example with your server certificate host and server certificate by changing **sgarfinkelfas** to your **smashedmail**.
 
-`$ openssl s_client -host sgarfinkelfas.csci-e-11.org -port 443 </dev/null | openssl x509 -noout -text`
+`$` **`openssl s_client -host sgarfinkelfas.csci-e-11.org -port 443 </dev/null | openssl x509 -noout -text`**
 
 You will see output similar to the following. Your certificate will have slightly different values, of course!
 
@@ -255,11 +255,11 @@ Certificate:
 
 Now look at the options that the certbot command gives you:
 
-`$ certbot -h`
+`$` **`certbot -h`**
 
 You will see that you want to use the certbot -d command to specify both the old and the new domain names:
 
-`$ sudo certbot -d smashedemail.csci-e-11.org -d smashedemail-lab3.csci-e-11.org`
+`$` **`sudo certbot -d smashedemail.csci-e-11.org -d smashedemail-lab3.csci-e-11.org`**
 
 You should see output that looks like this:
 
@@ -309,7 +309,7 @@ Notice:
 
 Now look at the default file:
 
-`$ more /etc/nginx/sites-enabled/default`
+`$` **`more /etc/nginx/sites-enabled/default`**
 
 You will see that there are five blocks that begin with this line:
 
@@ -327,11 +327,9 @@ Each of these blocks is a server control block:
 
 Restart the nginx webserver and test your certificate:
 
-```console
-$ sudo systemctl daemon-reload
+`$` **`sudo systemctl daemon-reload`**
 
-$ sudo systemctl restart nginx.service
-```
+`$` **`sudo systemctl restart nginx.service`**
 
 Now use **openssl** to look at the certificate again and you will see that there are two names:
 
@@ -351,11 +349,11 @@ We use [uv](https://docs.astral.sh/uv/) to install each lab’s locked Python de
 
 The uv projects for this class are all set up, but you do need to activate the environments. To get started with lab 3, type these commands. (At the end of the second and third lines are comments, introduced by the comment character #. These are present for your benefit; you do not need to type them.)
 
-```console
-$ cd ~/course/lab3
-$ uv sync --locked		   # install the dependencies
-$ source .venv/bin/activate # activate the virtual environment, setting PATH and prompt
-```
+`$` **`cd ~/course/lab3`**
+
+`$` **`uv sync --locked`** `# install the dependencies`
+
+`$` **`source .venv/bin/activate`** `# activate the virtual environment, setting PATH and prompt`
 
 # **Running a simple Flask application from the command line**
 
@@ -389,7 +387,7 @@ That’s pretty simple! The @app.route('/') statement routes a single web page (
 
 We can run this application from the Linux command line using this command:
 
-`$ flask --app simple_flask_application:app run --reload --port=8003`
+`$` **`flask --app simple_flask_application:app run --reload --port=8003`**
 
 Now, in another window (which you can open by doing another *Connect* from AWS), you can test the application with the curl command, which fetches a URL and displays the results:
 
@@ -517,15 +515,15 @@ Once installed, this service will:
 
 Install and run the service with these commands:
 
-```console
-$ sudo cp ~/course/lab3/lab3.service-simple_flask_application /etc/systemd/system/lab3.service
-$ sudo systemctl daemon-reload
-$ sudo systemctl start lab3.service    # start now
-```
+`$` **`sudo cp ~/course/lab3/lab3.service-simple_flask_application /etc/systemd/system/lab3.service`**
+
+`$` **`sudo systemctl daemon-reload`**
+
+`$` **`sudo systemctl start lab3.service`** `# start now`
 
 You can verify that the service is running with:
 
-`$ sudo systemctl status lab3.service`
+`$` **`sudo systemctl status lab3.service`**
 
 If you see something like this, you have an error:
 
@@ -533,7 +531,7 @@ If you see something like this, you have an error:
 
 You can inspect the error log with journalctl:
 
-`$ sudo journalctl -u lab3.service -e`
+`$` **`sudo journalctl -u lab3.service -e`**
 
 However, hopefully you don’t have any errors, and you see something like this:
 
@@ -563,13 +561,13 @@ Notice that this time, the header has this line: Server: gunicorn.
 
 On Linux systems like Ubuntu 26.04, services can be started or stopped, and they can separately be enabled or disabled.
 
-systemctl start *servicename* — This tells Ubuntu 26.04 to start running the service.
+systemctl start *servicename* — This tells Ubuntu 26.04 to start running the service.
 
-systemctl stop *servicename* — This tells Ubuntu 26.04 to stop running the service.
+systemctl stop *servicename* — This tells Ubuntu 26.04 to stop running the service.
 
-systemctl enable *servicename* — This tells Ubuntu 26.04 to run the service automatically when the instance boots up.
+systemctl enable *servicename* — This tells Ubuntu 26.04 to run the service automatically when the instance boots up.
 
-systemctl disable *servicename* — This tells Ubuntu 26.04 not to run the service automatically when the instance boots up.
+systemctl disable *servicename* — This tells Ubuntu 26.04 not to run the service automatically when the instance boots up.
 
 In this course, we ask that you start the lab service while you are working on the lab and then stop the lab service when you have completed the lab. It's important to stop the service because every running service takes memory, and we are having you use very small virtual machines. If you left all of the services for all of the labs running, your instance would run out of memory!
 
@@ -595,17 +593,17 @@ Let’s do this now!
 
 Edit the file /etc/nginx/sites-available/default on your system with your editor of choice:
 
-`$ sudo nano /etc/nginx/sites-available/default`
+`$` **`sudo nano /etc/nginx/sites-available/default`**
 
 -or-
 
-`$ sudo vi /etc/nginx/sites-available/default`
+`$` **`sudo vi /etc/nginx/sites-available/default`**
 
 -or-
 
-`$ sudo emacs /etc/nginx/sites-available/default`
+`$` **`sudo emacs /etc/nginx/sites-available/default`**
 
-Look for the server section that has your lab3 certificate. It should look like these lines; the `location /` block is what we will replace. To ensure you’re editing the correct section, make sure to match the last few lines below, up to and including the closing brace! Then go back and replace that `location /` block.
+Look for the server section that has your lab3 certificate. To ensure you’re editing the correct section, match the last few lines below, up to and including the closing brace. Within that server section, you will replace the `location /` block.
 
 ```nginx
 server {
@@ -666,7 +664,7 @@ server {
 }
 ```
 
-**(Don’t enable PHP — Users have reported that this breaks the grader!)**
+**(Don’t enable PHP — Users have reported that this breaks the grader!)**
 
 Here is the new code to substitute for the `location /` block above:
 
@@ -699,7 +697,7 @@ $
 
 And tell the nginx service to reload:
 
-`$ sudo systemctl reload nginx`
+`$` **`sudo systemctl reload nginx`**
 
 Finally, connect to your lab3 virtual host to verify that the simple flask application is running:
 
@@ -715,19 +713,17 @@ The server is vulnerable to an SQL injection attack because it does not use prep
 
 Make sure you are in the correct directory by executing:
 
-`$ cd ~/course/lab3`
+`$` **`cd ~/course/lab3`**
 
 Then, activate the uv environment:
 
-`source .venv/bin/activate`
+`$` **`source .venv/bin/activate`**
 
 ## **Creating the student database**
 
 We’ve given you a program called [student_data.py](https://github.com/Harvard-CSCI-E-11/spring27/blob/main/lab3/student_data.py) that creates a database of fake student data using the [Faker](https://pypi.org/project/Faker/) python package and returns a connection to the open database. You can run this program using to see the fake data:
 
-```console
-(lab3-py3.14) ubuntu@smashedmeail:~/course/lab3$ python student_data.py
-```
+`(lab3-py3.14) ubuntu@smashedmeail:~/course/lab3$` **`python student_data.py`**
 
 The data is stored in a local SQLite3 database called students.db:
 
@@ -737,7 +733,7 @@ ubuntu@smashedemail:~/course/lab3$ ls -l students.db
 ubuntu@smashedemail:~/course/lab3$
 ```
 
-Test to make sure you created some records; our results are shown below in blue:
+Test to make sure you created some records. Our results are shown below:
 
 ```console
 $ sudo apt install sqlite3
@@ -763,21 +759,19 @@ The vulnerable app is stored in the file /home/ubuntu/course/lab3/student_server
 
 First, we need to change the lab3.service file so that gunicorn will run the file student_server.py instead of simple_flask_application.py:
 
-```console
-$ sudo cp ~/course/lab3/lab3.service-student_server /etc/systemd/system/lab3.service
+`$` **`sudo cp ~/course/lab3/lab3.service-student_server /etc/systemd/system/lab3.service`**
 
-$ sudo systemctl daemon-reload
+`$` **`sudo systemctl daemon-reload`**
 
-$ sudo systemctl restart lab3
-```
+`$` **`sudo systemctl restart lab3`**
 
 Verify that the application running on port 8003 has been updated:
 
-`$ curl http://localhost:8003/`
+`$` **`curl http://localhost:8003/`**
 
 If you have problems, you can use this command to view the last 100 log lines in reverse event order:
 
-`$ sudo journalctl -r -u lab3.service -n 100`
+`$` **`sudo journalctl -r -u lab3.service -n 100`**
 
 (NOTE: If you have previous experience with Linux, you may be expecting that the logs will be stored in text files in the /var/log directory. Modern Linux systems store their logs in structured binary index files in the /var/log/journal directory.)
 
@@ -827,7 +821,7 @@ Is something not working? Here are some things to try:
 
 1. Look at the last 100 lines of your webserver’s with the journalctl command:
 
-   `$ sudo journalctl -r -u lab3.service -n 100`
+   `$` **`sudo journalctl -r -u lab3.service -n 100`**
 
 2. Post a question in the class forum on Canvas.
 3. Ask the TA’s for help!
@@ -869,23 +863,23 @@ Modify your program student_server.py to use a prepared statement.
 
 You can check your server with this command:
 
-`$ e11 check lab3`
+`$` **`e11 check lab3`**
 
 You can request that your lab be graded with:
 
-`$ e11 grade lab3`
+`$` **`e11 grade lab3`**
 
 You can run the grade command as many times as you want. The highest grade is the one that we will export to Canvas. We will record your highest grade in Canvas the week after the lab is due.
 
 When you are finished, we recommend that you stop the lab3 service to conserve your instance’s RAM:
 
-`$ sudo systemctl stop lab3.service`
+`$` **`sudo systemctl stop lab3.service`**
 
 # **Going Further**
 
 The Linux systemctl command is really powerful. Check out its documentation with:
 
-`$ man systemctl`
+`$` **`man systemctl`**
 
 There’s a lot more you can do with the nginx config file and gunicorn. Here are some pages from the documentation you might want to review:
 

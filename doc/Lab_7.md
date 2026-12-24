@@ -163,7 +163,7 @@ Some students noted that they needed to set a **Privacy & Security** setting on 
 
 Once you have done that, go to the command line on your Mac and type:
 
-`% ls -l /dev/c*`
+`%` **`ls -l /dev/c*`**
 
 On Simson’s Macintosh, this is before the MEMENTO was plugged in:
 
@@ -356,16 +356,15 @@ You will install circup with the **`pipx`** command. But first you need to insta
 
 If you are on Windows, you can install pipx with scoop:
 
-```console
-$ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-$ Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
-```
+`$` **`Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`**
+
+`$` **`Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression`**
 
 Install pipx using Scoop:
 
-`$ scoop install pipx`
+`$` **`scoop install pipx`**
 
-`$ pipx ensurepath`
+`$` **`pipx ensurepath`**
 
 
 ## **MacOS: Install pipx with brew**
@@ -376,13 +375,13 @@ First, install Homebrew using the instructions here: [https://brew.sh/](https://
 
 Next, use brew to install pipx:
 
-`$ brew install pipx`
+`$` **`brew install pipx`**
 
 ## **MacOS: Installing circup with pipx**
 
 Once you have the `pipx` command installed, you can use it to install `circup`:
 
-`$  pipx install circup`
+`$` **`pipx install circup`**
 
 Remember — you need to run this command *on your desktop computer* (and not on the computer in AWS).
 
@@ -402,7 +401,7 @@ You should install Python 3.14, as that is the version used in this course. You 
 
 Once you have installed Python, you will need to install [pipx](https://pipx.pypa.io/stable/installation/). After you have installed pipx, you can use it to install `circup`:
 
-`$ pipx install circup`
+`$` **`pipx install circup`**
 
 ## **Using circup**
 
@@ -412,14 +411,14 @@ The **`ampy`** command that lets you navigate through the device’s file system
 
 Once you have circup installed at your command line, you can use these commandsZ:
 
-* `circup --help` — Print commands available.
-* `circup list` — Lists available modules.
-* `circup install` — Installs a module.
-* `circup uninstall` — Uninstalls a module.
+* `$` **`circup --help`** — Print commands available.
+* `$` **`circup list`** — Lists available modules.
+* `$` **`circup install`** — Installs a module.
+* `$` **`circup uninstall`** — Uninstalls a module.
 
 So if you bought the neopixel ring for the memento and want to play with it, you could install the neopixel library:
 
-**`circup install neopixel`**
+`$` **`circup install neopixel`**
 
 If you don’t have `pipx`, you can install poetry on your desktop ([installation guide here](https://python-poetry.org/docs/)):
 
@@ -541,15 +540,15 @@ We find it easiest to manage these devices using a combination of the command-li
 
 We recommend that you install:
 
-`$ circup install adafruit_ntp` 		— adafruit NTP client
+`$` **`circup install adafruit_ntp`** 		— adafruit NTP client
 
-`$ circup install adafruit_requests` 		— Support for internet
+`$` **`circup install adafruit_requests`** 		— Support for internet
 
-`$ circup install adafruit_display_text` 	— Drawing text
+`$` **`circup install adafruit_display_text`** 	— Drawing text
 
-`$ circup install adafruit_sdcard`		— managing the SD card. If you want it for lab8!
+`$` **`circup install adafruit_sdcard`**		— managing the SD card. If you want it for lab8!
 
-`$ circup install adafruit_pycamera`		— Full support for the camera
+`$` **`circup install adafruit_pycamera`**		— Full support for the camera
 
 Remember:
 
