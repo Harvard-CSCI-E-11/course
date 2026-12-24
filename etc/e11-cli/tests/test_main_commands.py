@@ -24,7 +24,7 @@ from requests import Response
 from e11 import main
 from e11.support import get_config
 from e11.e11core.constants import API_ENDPOINT, API_PATH, COURSE_KEY_LEN, COURSE_DOMAIN
-from e11.e11_common import create_new_user
+from e11.e11_common import CSCIE_BOT_KEYFILE, create_new_user
 
 import logging
 logging.getLogger("urllib3").setLevel(logging.WARNING)
@@ -587,6 +587,29 @@ class TestDoShutdown:
 
 class TestDoGrade:
     """Tests for do_grade command with HTTP interception"""
+
+    @pytest.fixture(autouse=True)
+    def grader_access(self, tmp_path, monkeypatch):
+        monkeypatch.setenv("HOME", str(tmp_path))
+        key = tmp_path / "course" / "etc" / CSCIE_BOT_KEYFILE
+        key.parent.mkdir(parents=True)
+        key.write_bytes((Path(__file__).resolve().parents[2] / CSCIE_BOT_KEYFILE).read_bytes())
+        authorized = tmp_path / ".ssh" / "authorized_keys"
+        authorized.parent.mkdir()
+        authorized.write_bytes(key.read_bytes())
+        return authorized
+
+    @pytest.mark.parametrize("missing", [False, True])
+    def test_grade_refuses_without_access(self, tmp_path, monkeypatch, grader_access, missing, capsys):
+        config = tmp_path / "e11-config.ini"
+        config.write_text(create_test_config_file_content(email="test@example.org", course_key="ABCDEF"))
+        monkeypatch.setenv("E11_CONFIG", str(config))
+        if missing:
+            grader_access.unlink()
+        else:
+            grader_access.write_text("")
+        assert main.do_grade(main.get_parser().parse_args(["grade", "lab1"])) == -1
+        assert ("Cannot verify grader access" if missing else "e11 access on") in capsys.readouterr().err
 
     def test_do_grade_success(self, tmp_path, monkeypatch, fake_aws, dynamodb_local, clean_dynamodb):
         """Test successful grading request"""

@@ -320,12 +320,19 @@ def do_shutdown(args):
 
 
 def grading_configured(cp):
-    """Report missing credentials before offering or requesting remote grading."""
+    """Require credentials and local grader access before remote grading."""
     if not cp[STUDENT].get(COURSE_KEY, "").strip():
         print("ERROR: No course key is set. Run 'e11 config' and 'e11 register' before requesting grading.", file=sys.stderr)
         return False
     if not cp[STUDENT].get(STUDENT_EMAIL, "").strip():
         print("ERROR: No email is set. Run 'e11 config' and 'e11 register' before requesting grading.", file=sys.stderr)
+        return False
+    try:
+        if not bot_access_check():
+            print("Grader access is off. Run 'e11 access on' before grading.", file=sys.stderr)
+            return False
+    except (OSError, UnicodeError, AssertionError) as exc:
+        print(f"Cannot verify grader access ({exc}). Grading not requested.", file=sys.stderr)
         return False
     return True
 

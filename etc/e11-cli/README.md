@@ -56,7 +56,8 @@ request. Configure your course key and email with `e11 config`, then register.
 The `grade` command also rejects missing course credentials.
 
 ## The `e11 grade` subcommand
-* `e11 grade [lab]` - Request lab grading (typically run from course server)
+* `e11 grade [lab]` - Request grading from the student VM. Run `e11 access on` first.
+  Both this command and the grading offer after `e11 check` require local grader access.
 * `e11 grade [lab] --direct` - Grade directly from this system (requires SSH access to target)
 * `e11 grade [lab] --verbose` - Print all grading details
 
