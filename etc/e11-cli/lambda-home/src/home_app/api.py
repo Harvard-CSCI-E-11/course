@@ -298,7 +298,9 @@ def api_register(event, payload):
             user_id=user.user_id,
             to_addrs=[email],
             email_subject=subject,
+            dashboard_button=True,
             email_body=EMAIL_BODY.format(
+                dashboard=DASHBOARD,
                 hostname=hostnames[0],
                 public_ip=public_ip,
                 course_key=user.course_key,

@@ -181,6 +181,20 @@ def test_staff_registration_welcome_contains_direct_login(mail_services):
     assert len(email_rows(user)) == 1
 
 
+def test_dashboard_button_preserves_plain_text_and_escapes_html(mail_services):
+    mail_services.accept(2)
+    user = common.create_new_user(f"button-{uuid.uuid4().hex}@example.org")
+    common.send_email2(
+        user.emails(), "Registration", "Hi <student>", user_id=user.user_id,
+        dashboard_button=True,
+    )
+    mime = BytesParser(policy=policy.default).parsebytes(mail_services.submitted[-1])
+    assert mime.get_body(("plain",)).get_content().strip() == "Hi <student>"
+    html = mime.get_body(("html",)).get_content()
+    assert "Hi &lt;student&gt;" in html
+    assert f'href="{common.DASHBOARD}"' in html
+
+
 def test_alternate_recipient_shares_one_student_archive(mail_services):
     mail_services.accept(2)
     user = common.create_new_user(f"primary-{uuid.uuid4().hex}@example.org")

@@ -117,6 +117,8 @@ EMAIL_BODY = """
     Hostname: {hostname}
     Public IP Address: {public_ip}
 
+    Sign in to your course dashboard: {dashboard}
+
     Best regards,
     CSCIE-11 Team
 """
@@ -614,7 +616,8 @@ def add_leaderboard_log(user_id, client_ip, name, user_agent, **extra):
 
 ################################################################
 ## SES
-def send_email2(to_addrs: list[str], email_subject: str, email_body: str, *, user_id: str):
+def send_email2(to_addrs: list[str], email_subject: str, email_body: str, *, user_id: str,
+                dashboard_button: bool = False):
     """The only outbound mail path: archive and index before submitting to SES."""
     user = get_user_from_user_id(user_id)
     recipients = list(dict.fromkeys(to_addrs))
@@ -622,7 +625,8 @@ def send_email2(to_addrs: list[str], email_subject: str, email_body: str, *, use
         raise ValueError("Email recipients must belong to the indexed student")
     return archive_and_send(table=users_table, s3=s3_client, ses=ses_client,
                             user_id=user_id, sender=SES_VERIFIED_EMAIL,
-                            recipients=recipients, subject=email_subject, body=email_body)
+                            recipients=recipients, subject=email_subject, body=email_body,
+                            dashboard_url=DASHBOARD if dashboard_button else None)
 
 
 def send_welcome_email(user: User):
