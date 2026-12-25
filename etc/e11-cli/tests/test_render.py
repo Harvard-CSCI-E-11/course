@@ -56,6 +56,34 @@ def empty_summary():
 class TestPrintSummary:
     """Test cases for print_summary function."""
 
+    def test_lab3_student_feedback(self, capsys, summary_with_failures):
+        summary = summary_with_failures
+        summary["lab"] = "lab3"
+        passed, failed = summary["tests"]
+        passed.update(name="test_database_loaded",
+                      message="Successfully found 100 students in the database. First student is {'name': 'Example'}")
+        failed.update(name="test_database_sql_injection_fixed",
+                      message="SQL injection returned 100 records; it should have returned 0.")
+        print_summary(summary)
+        out = capsys.readouterr().out
+        assert "100 students in the database." in out and "Example" not in out
+        assert "vulnerable to SQL injection" in out and "100 records" in out
+        assert "no records" in out and "Learn about Prepared Statements" in out
+        assert out.endswith("1 of 2 tests passed.\nScore: 2.5 / 5.0\n")
+
+        failed["message"] = "Timeout: connection failed"
+        print_summary(summary)
+        out = capsys.readouterr().out
+        assert "Timeout: connection failed" in out and "vulnerable" not in out
+
+    def test_interrupted_run_has_no_misleading_total(self, capsys, summary_with_failures):
+        summary_with_failures["tests"].append(
+            {"name": "terminate", "status": "fail", "message": "tests cannot continue"}
+        )
+        print_summary(summary_with_failures)
+        out = capsys.readouterr().out
+        assert "Testing stopped early" in out and "tests passed" not in out
+
     def test_basic_output_with_passes(self, capsys, basic_summary):
         """Test basic summary output with passing tests."""
         print_summary(basic_summary, verbose=False)

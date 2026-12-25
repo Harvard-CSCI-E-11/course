@@ -2,7 +2,7 @@
 {% block content %}
 <h2> Dashboard </h2>
 {% if next_lab and next_deadline %}
-<p>Lab {{ next_lab }} due: <span id="deadline-display">{{ next_deadline }}</span>
+<p><a href="https://csci-e-11.org/{{ next_lab }}">Lab {{ next_lab }}</a> due: <span id="deadline-display">{{ next_deadline }}</span>
        (<span id="days">0</span> days, <span id="hours">0</span> hours, <span id="minutes">0</span> minutes,
        <span id="seconds">0</span> seconds) <i>({{ timezone_display }})</i>
 </p>
@@ -80,6 +80,9 @@
 </table>
 
 <h3>User Log</h3>
+<p><label for="log-search">Search user log</label>
+  <input type="search" id="log-search" placeholder="Date, IP address, or message">
+</p>
 <table class="pure-table user-log-table">
   <thead>
     <tr><th class="date">date</th><th class="client_ip">client_ip</th><th class="message">message</th></tr>
@@ -89,7 +92,7 @@
     <tr>
       <td class="date">{{ log.datetime }}</td>
       <td class="client_ip">{{ log.client_ip }}</td>
-      <td class="message">{{ log.message }}{% if log.get('claims') %} <button type="button" class="show-claims-btn" data-claims="{{ (log.get('claims') | tojson) | forceescape }}">Show claims</button>{% endif %}</td>
+      <td class="message"><span>{{ log.message }}</span>{% if log.get('claims') %} <button type="button" class="show-claims-btn" data-claims="{{ (log.get('claims') | tojson) | forceescape }}">Show claims</button>{% endif %}</td>
     </tr>
     {% endfor %}
   </tbody>
@@ -179,6 +182,18 @@ document.addEventListener("DOMContentLoaded", () => {
      setTimeout(updateCountdown, 1000);
    })();
    {% endif %}
+
+   const logSearch = document.getElementById("log-search");
+   const logRows = document.querySelectorAll(".user-log-table tbody tr");
+   function filterLog() {
+     const query = logSearch.value.trim().toLowerCase();
+     logRows.forEach(row => {
+       const fields = row.querySelectorAll(".date, .client_ip, .message span");
+       row.hidden = !Array.from(fields).some(field => field.textContent.toLowerCase().includes(query));
+     });
+   }
+   logSearch.addEventListener("input", filterLog);
+   filterLog();
 
    document.querySelectorAll(".show-claims-btn").forEach(btn => {
      btn.addEventListener("click", () => {
