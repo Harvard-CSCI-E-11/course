@@ -159,6 +159,19 @@ def test_reflected_and_stored_html_are_escaped(fake_aws, dynamodb_local):
         output.write_text(response[BODY])
 
 
+def test_session_last_use_is_eastern_and_missing_history_is_unknown():
+    rows = [{SID: "recent", AUTHENTICATED: 1767225600}, {SID: "legacy"}]
+    for row in rows:
+        row.update(session_created=1700000000, session_expire=1800000000)
+    body = home.env.get_template("dashboard.html").render(
+        user={"email": "student@example.org", "course_key": "sample"},
+        ses=rows[0], sessions=rows, next_deadline=None,
+    )
+    assert "<th>Last used</th>" in body
+    assert "<td>2025-12-31 19:00:00 EST</td>" in body
+    assert body.count("<td>Unknown</td>") == 1
+
+
 def test_script_json_and_claim_attributes_cannot_break_out():
     body = home.env.get_template("dashboard.html").render(
         user={"email": PAYLOAD, "course_key": PAYLOAD},

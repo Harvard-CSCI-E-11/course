@@ -68,6 +68,10 @@ and lab, including the current attempt across any changes of VM or IP address.
 The dashboard shows the highest grade per lab by default. Select **Most recent per lab**
 to see the latest attempt even if it scored lower, or **All grades** to see every attempt.
 
+**Last used** shows when the website last authenticated that browser session, in Eastern
+time. Older sessions without a recorded timestamp show **Unknown**. CLI grading and
+background VM registration do not update browser session activity.
+
 ## The `e11 answer` subcommand
 * `e11 answer [lab]` - Answer additional questions for a particular lab prior to grading (e.g., API keys for lab4, lab5, lab6)
 

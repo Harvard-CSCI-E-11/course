@@ -125,7 +125,7 @@
   <h4>Active Sessions Table</h4>
   <table class="pure-table">
   <thead>
-    <tr><th>Session #</th><th>sid</th><th>Created</th><th>Client IP</th><th>Expires</th><th>Delete</th></tr>
+    <tr><th>Session #</th><th>sid</th><th>Created</th><th>Last used</th><th>Client IP</th><th>Expires</th><th>Delete</th></tr>
   </thead>
   <tbody>
     {% for session in sessions %}
@@ -133,6 +133,7 @@
       <th>{{ loop.index }}</th>
       <th>{{ session.sid }}</th>
       <td>{{ session.session_created | eastern }}</td>
+      <td>{{ session.get('session_last_authenticated') | eastern or 'Unknown' }}</td>
       <td>{{ session.client_ip }}</td>
       <td>{{ session.session_expire |eastern }}</td>
       <td><span class="delete-session"  data-sid="{{ session.sid }}">×</span></td>
