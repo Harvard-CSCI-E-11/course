@@ -15,6 +15,10 @@ Resources:
     UpdateReplacePolicy: Retain
     Properties:
       TableName: e11-users
+      DeletionProtectionEnabled: true
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+        RecoveryPeriodInDays: 35
       BillingMode: PAY_PER_REQUEST
       AttributeDefinitions:
         - AttributeName: user_id

@@ -147,11 +147,17 @@ Resources:
 
   # Define the DynamoDB table used to hold the Leaderboard
   # We index on the name. Each entry is a JSON object whose structure is determiend at runtime.
-  # The table is automatically created with 'sam deploy' and destroyed with 'sam delete'
+  # Retain course data when removing the stack or replacing the table.
   LeaderboardTable:
     Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
     Properties:
       TableName: !Ref LeaderboardTableName
+      DeletionProtectionEnabled: true
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+        RecoveryPeriodInDays: 35
       BillingMode: PAY_PER_REQUEST
       AttributeDefinitions:
         - AttributeName: name

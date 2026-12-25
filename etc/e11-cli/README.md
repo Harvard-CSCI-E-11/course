@@ -517,6 +517,15 @@ for visual inspection after validation.
 
 ### Empty course tables for rollover
 
+The `users-db` SAM stack defines `e11-users` separately from application deployments.
+The `leaderboard` stack defines `Leaderboard` alongside the leaderboard Lambda.
+Both templates request 35-day point-in-time recovery, deletion protection and retention
+on stack deletion or replacement. Verify the physical table IDs and owning stacks
+before deployment. Stop if the change set would create or replace an existing table.
+Check both live recovery windows after deployment. These settings do not prevent
+item deletion during course reset. Keep the verified end-of-term archive and restore
+drill described in the [course procedure](../../doc/End%20of%20Course%20Procedure.md).
+
 From `lambda-users-db/`, `make ddb-empty-plan` inventories the four course tables.
 `DDB_EMPTY=1 make ddb-empty` deletes every record, preserving the tables and their indexes.
 Both run `lambda-users-db/empty_course_tables.py` through `uv run --project ..
