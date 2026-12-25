@@ -1,6 +1,6 @@
 # e11/Makefile
 #
-# The e11 module runs on Python 3.14 on student machines and AWS Lambda.
+# The CLI interpreter constraint comes from pyproject.toml.
 # COURSE_ROOT optionally overrides the local student checkout (default ~/course).
 # LOG_LEVEL selects application logging; boto3/botocore DEBUG stays suppressed.
 # STAGE_NAME and DEPLOYMENT_TIMESTAMP label the public runtime version report.
@@ -137,8 +137,10 @@ distclean:
 	make clean
 	/bin/rm -rf .venv
 
+.PHONY: install
 install:
-	uv tool install --force --python 3.14 .
+	@requires_python=$$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["requires-python"])') && \
+	uv tool install --force --python "$$requires_python" .
 
 
 tags:

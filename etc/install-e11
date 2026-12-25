@@ -112,7 +112,7 @@ if [ ! -r $SCRIPT_DIR/e11-cli ]; then
     echo Error: $SCRIPT_DIR/e11-cli not found.
     exit 1
 fi
-(cd "$SCRIPT_DIR/e11-cli"; uv tool install --force --python 3.14 .; make man)
+make -C "$SCRIPT_DIR/e11-cli" install man
 
 install_bashrc
 

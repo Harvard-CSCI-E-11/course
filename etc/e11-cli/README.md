@@ -356,6 +356,12 @@ make stop_local_dynamodb      # Stop DynamoDB Local
 
 Clone the [course repository](../../) into `$HOME/course`. The [installer](../install-e11) installs `e11` as a uv tool in `$HOME/.local/bin`.
 
+The workstation installer and `e11 update` run `make -C etc/e11-cli install` from the course checkout.
+
+The target uses Python 3.11+ (`tomllib`) to read `project.requires-python` from `pyproject.toml` and passes that range to `uv tool install --force`.
+
+The resulting commands are installed in `$HOME/.local/bin`.
+
 ## Running from this repo
 
 ```bash

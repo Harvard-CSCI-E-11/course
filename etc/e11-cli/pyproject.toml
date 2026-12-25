@@ -18,7 +18,7 @@ dependencies = [
     "jinja2",
     "paramiko",
     "pydantic",
-    "pyjwt",
+    "pyjwt>=2.15.1",
     "pyyaml",
     "requests",
     "tabulate",
@@ -62,9 +62,6 @@ build-backend = "uv_build"
 module-name = "e11"
 module-root = ""
 
-[tool.pylint.main]
-py-version = "3.14"
-
 [tool.pylint.messages_control]
 disable = [
     "missing-module-docstring",
@@ -82,7 +79,6 @@ max-branches = 20
 max-public-methods = 20
 
 [tool.pyright]
-pythonVersion = "3.14"
 venvPath = "./"
 venv = ".venv"
 include = ["."]
