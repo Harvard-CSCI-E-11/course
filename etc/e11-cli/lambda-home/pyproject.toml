@@ -19,7 +19,7 @@ dependencies = [
     "jinja2",
     "paramiko",
     "pydantic",
-    "pyjwt",
+    "pyjwt>=2.15.1",
     "pyyaml",
     "requests",
     "tabulate",

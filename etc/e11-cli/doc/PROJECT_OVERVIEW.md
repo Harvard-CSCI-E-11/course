@@ -262,12 +262,12 @@ See `TESTING.md` for comprehensive testing documentation. Key points:
 
 ### E11 CLI
 
-Installed on student VMs via `pipx` using the installation script:
+The workstation installer and `e11 update` both run this target from the course checkout:
 ```bash
-pipx install /path/to/e11-cli
+make -C etc/e11-cli install
 ```
 
-The wheel file is built and distributed from the GitHub repository.
+The target installs the local checkout as a uv tool using the Python requirement in `pyproject.toml`.
 
 ### Lambda-Home
 

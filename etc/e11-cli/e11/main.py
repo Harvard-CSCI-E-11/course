@@ -1,4 +1,4 @@
-#!/usr/bin/env python3.14
+#!/usr/bin/env python3
 """
 Provide the student-facing CSCI E-11 command line interface.
 Parse commands for course setup, access control, checks, and grading.
@@ -60,7 +60,7 @@ ANSWERS = {"lab1":['e11-attacker'],
 UPDATE_CMDS=f"""cd {COURSE_ROOT}
 git stash
 git pull
-(cd etc/e11-cli; pipx install . --force)
+make -C etc/e11-cli install
 git stash apply
 """
 

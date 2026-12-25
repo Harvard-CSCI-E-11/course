@@ -28,7 +28,7 @@ The CSCI E-11 courseware consists of:
 
 * The https://github.com/Harvard-CSCI-E-11/e11-student github repo which stores all software and configuration information.
 
-* The `e11` Python module which is installed as the `e11` command on the student's instance using the `pipx` command.
+* The `e11` Python module which is installed as the `e11` command on the student's instance using `uv tool install`.
 
 * The https://csci-e-11.org/ website, which is hosted in AWS Lambda under an AWS account that has been created specifically for this course.
 

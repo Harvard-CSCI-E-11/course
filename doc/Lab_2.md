@@ -381,16 +381,16 @@ Here’s how you will do it:
 
 4. Test the configuration file with **`sudo nginx -t`**.
 5. Restart the nginx server with **`sudo systemctl restart nginx`**.
-6. The web server needs to be able to access the/home/web-passwords file. The nginx web server runs under the user `www-data`, so execute these commands:
+6. The web server needs to be able to access the/home/web-passwords file. The nginx web server runs under the user `www-data`, so you may need to execute these commands:
 
    `$` **`sudo chgrp www-data /home/web-passwords`**
 
    `$` **`sudo chmod 755 /home/web-passwords`**
 
 
-You will find instructions for how to set up the password-protected directory here:
+    You will find additional information for setting up the password-protected directory here:
 
-* [Restricting Access with HTTP Basic Authentication | NGINX Documentation](https://docs.nginx.com/nginx/admin-guide/security-controls/configuring-http-basic-authentication/)
+    * [Restricting Access with HTTP Basic Authentication | NGINX Documentation](https://docs.nginx.com/nginx/admin-guide/security-controls/configuring-http-basic-authentication/)
 
 Once you have completed your task, go back to the two URLs and verify that the first page is visible without a password, but that the second page requires a password:
 
