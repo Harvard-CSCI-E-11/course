@@ -82,7 +82,7 @@ def test_database_loaded( tr:TestRunner):
     students = json.loads(r.stdout)
     s0 = students[0]
     tr.ctx['s0'] = s0  # Dynamic field, use dict access
-    return f"Successfully found {len(students)} students in the database. First student is {s0}"
+    return f"Found {len(students)} students in the database."
 
 
 @timeout(DEFAULT_TEST_TIMEOUT)

@@ -4,37 +4,22 @@
 
 # **Lab #4: Message Board — An API server with password hashing**
 
-[Introduction and Lab Objectives](#introduction-and-lab-objectives)
-
-[Building on Lab 3](#building-on-lab-3)
-
-[Getting Started — Read The Docs!](#getting-started--read-the-docs)
-
-[Application — Functional Specifications](#application--functional-specifications)
-
-[Understanding the Security Issues](#understanding-the-security-issues)
-
-[Install and test the lab4 application on port 8004](#install-and-test-the-lab4-application-on-port-8004)
-
-[Test the application from the command line](#test-the-application-from-the-command-line)
-
-[Install the lab4.service gunicorn server on port 8004](#install-the-lab4service-gunicorn-server-on-port-8004)
-
-[Add Another Virtual Host](#add-another-virtual-host)
-
-[Expand the certificate](#expand-the-certificate)
-
-[Edit the configuration file](#edit-the-configuration-file)
-
-[Restart the servers](#restart-the-servers)
-
-[Test](#test)
-
-[Review the SQLite schema](#review-the-sqlite-schema)
-
-[Initialize the database and create an API key](#initialize-the-database-and-create-an-api-key)
-
-[Try it out!](#try-it-out)
+1. [Introduction and Lab Objectives](#introduction-and-lab-objectives)
+2. [Building on Lab 3](#building-on-lab-3)
+3. [Getting Started — Read The Docs!](#getting-started--read-the-docs)
+4. [Application — Functional Specifications](#application--functional-specifications)
+5. [Understanding the Security Issues](#understanding-the-security-issues)
+6. [Install and test the lab4 application on port 8004](#install-and-test-the-lab4-application-on-port-8004)
+7. [Test the application from the command line](#test-the-application-from-the-command-line)
+8. [Install the lab4.service gunicorn server on port 8004](#install-the-lab4service-gunicorn-server-on-port-8004)
+9. [Add Another Virtual Host](#add-another-virtual-host)
+10. [Expand the certificate](#expand-the-certificate)
+11. [Edit the configuration file](#edit-the-configuration-file)
+12. [Restart the servers](#restart-the-servers)
+13. [Test](#test)
+14. [Review the SQLite schema](#review-the-sqlite-schema)
+15. [Initialize the database and create an API key](#initialize-the-database-and-create-an-api-key)
+16. [Try it out!](#try-it-out)
 
 [Debugging](#debugging)
 

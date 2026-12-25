@@ -4,35 +4,21 @@
 
 # **Lab #5: Turn your message board into a photoboard!**
 
-[Introduction and Lab Objectives](#introduction-and-lab-objectives)
-
-[Building on Lab 4](#building-on-lab-4)
-
-[Getting Started — Read The Docs!](#getting-started--read-the-docs)
-
-[Amazon S3](#amazon-s3)
-
-[Application — Security Analysis](#application--security-analysis)
-
-[Application — New Functional Specifications](#application--new-functional-specifications)
-
-[Getting Started 1 - Give your instance permission to access S3](#getting-started-1---give-your-instance-permission-to-access-s3)
-
-[Getting Started 2 - Add the “lab5” Virtual Host and gunicorn proxy](#getting-started-2---add-the-lab5-virtual-host-and-gunicorn-proxy)
-
-[Create and test your own S3 Bucket](#create-and-test-your-own-s3-bucket)
-
-[Create an API Key](#create-an-api-key)
-
-[Test your application](#test-your-application)
-
-[Debugging](#debugging)
-
-[GET AN A](#get-an-a)
-
-[For uploads that are too large:](#for-uploads-that-are-too-large)
-
-[For uploads that are not JPEG:](#for-uploads-that-are-not-jpeg)
+1. [Introduction and Lab Objectives](#introduction-and-lab-objectives)
+2. [Building on Lab 4](#building-on-lab-4)
+3. [Getting Started — Read The Docs!](#getting-started--read-the-docs)
+4. [Amazon S3](#amazon-s3)
+5. [Application — Security Analysis](#application--security-analysis)
+6. [Application — New Functional Specifications](#application--new-functional-specifications)
+7. [Getting Started 1 - Give your instance permission to access S3](#getting-started-1---give-your-instance-permission-to-access-s3)
+8. [Getting Started 2 - Add the “lab5” Virtual Host and gunicorn proxy](#getting-started-2---add-the-lab5-virtual-host-and-gunicorn-proxy)
+9. [Create and test your own S3 Bucket](#create-and-test-your-own-s3-bucket)
+10. [Create an API Key](#create-an-api-key)
+11. [Test your application](#test-your-application)
+12. [Debugging](#debugging)
+13. [GET AN A](#get-an-a)
+14. [For uploads that are too large:](#for-uploads-that-are-too-large)
+15. [For uploads that are not JPEG:](#for-uploads-that-are-not-jpeg)
 
 [What You Will be Graded On](#what-you-will-be-graded-on)
 

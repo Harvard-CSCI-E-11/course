@@ -45,6 +45,11 @@ The command implements these subcommands:
 * `e11 access check-dashboard` - Check SSH access status from the dashboard for authenticated users
 
 ## The `e11 check` subcommand
+
+Both `e11 check` and `e11 grade` list passing and failing tests, then show the score.
+The local check is a preview. Only remote grading records a score.
+If testing stops early, the summary omits the test count.
+For Lab 3, a failed SQL injection check explains what the search returned and which sections to review.
 * `e11 check [lab1|lab2|lab3|lab4|lab5|lab6|lab7|lab8]` - Runs the lab checker for each lab. Not every aspect of the lab is checked, but many are.
 * `e11 check -nograde lab1` - Runs local checks without prompting for or requesting remote grading. Grading credentials are not required, and failed checks still return a failure status.
 
