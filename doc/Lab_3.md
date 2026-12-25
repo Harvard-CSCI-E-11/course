@@ -76,7 +76,7 @@ This assignment builds on the instance created in Lab 1 and 2. If you stopped it
 
 In Lab 2 we created a TLS certificate for *smashedemail.csci-e-11.org* and added support for that certificate to the nginx web server.
 
-Lab 3 builds upon Lab 2, but you will find new files in the [lab3 folder of the git repo](https://github.com/Harvard-CSCI-E-11/spring27/tree/main/lab3/):
+Lab 3 builds upon Lab 2, but you will find new files in the [lab3 folder of the git repo](../lab3/):
 
 * `lab3/Makefile` — a Makefile with new targets
 
@@ -434,11 +434,11 @@ So now we have an HTTP application running. It doesn’t do much, but it is a re
 
 Now we need to set up the gunicorn server:
 
-* The server will listed on port 8003 (as specified above)
+* The server will listen on port 8003 (as specified above)
 * The server will be started by the Linux services system.
 * The server’s configuration will be specified in the file /etc/systemd/system/lab3.service
-* The server will run out of the folder /home/ec2-user/app
-* The server will use a Python virtual environment specified in the folder /home/ec2-user/venv
+* The server will run out of the folder `/home/ubuntu/course/lab3`
+* The server will use a Python virtual environment specified in the folder `/home/ubuntu/course/lab3/.venv`
 
 Before you go on, type ^C  (control-C) in the window where Flask is running so that the program exits:
 
@@ -447,7 +447,7 @@ $ flask --debug --app simple_flask_application:app run --reload --port=8003
  * Serving Flask app 'simple_flask_application:app'
  * Debug mode: on
 WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
- * Running on http://127.0.0.1:8004
+ * Running on http://127.0.0.1:8003
 Press CTRL+C to quit
  * Restarting with stat
  * Debugger is active!
@@ -721,7 +721,7 @@ Then, activate the uv environment:
 
 ## **Creating the student database**
 
-We’ve given you a program called [student_data.py](https://github.com/Harvard-CSCI-E-11/spring27/blob/main/lab3/student_data.py) that creates a database of fake student data using the [Faker](https://pypi.org/project/Faker/) python package and returns a connection to the open database. You can run this program using to see the fake data:
+We’ve given you a program called [student_data.py](../lab3/student_data.py) that creates a database of fake student data using the [Faker](https://pypi.org/project/Faker/) python package and returns a connection to the open database. You can run this program using to see the fake data:
 
 `(lab3-py3.14) ubuntu@smashedmeail:~/course/lab3$` **`python student_data.py`**
 

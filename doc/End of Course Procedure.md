@@ -20,7 +20,7 @@ matched by the keep-list is selected for deletion. `make dns-plan` displays and
 saves the plan; `make dns-delete` checks the account, zone, and live records,
 then deletes the saved record sets.
 
-The umbrella tracking checklist is [Spring 2027 preparation and rollover checklist](https://github.com/Harvard-CSCI-E-11/spring27/issues/64).
+The umbrella tracking checklist is [Spring 2027 preparation and rollover checklist](https://github.com/Harvard-CSCI-E-11/course/issues/64).
 
 This procedure is intentionally conservative: the backup and review gates must be complete before any deletion.
 

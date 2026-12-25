@@ -65,7 +65,7 @@ For video learners, here are some videos from Amazon that we’ve looked at and 
 
 # **Building Upon Lab 5**
 
-Lab 6 builds upon Lab 5. In particular, most of the files in the [lab6 folder of the git repo](https://github.com/Harvard-CSCI-E-11/spring27/tree/main/lab6/server) are symbolic links to the same files in the [lab5 folder](https://github.com/Harvard-CSCI-E-11/spring27/tree/main/lab5/server), the [lab4 folder](https://github.com/Harvard-CSCI-E-11/spring27/tree/main/lab4/server), and the [lab_common](https://github.com/Harvard-CSCI-E-11/spring27/tree/main/lab_common) folder. The only files that are different will be:
+Lab 6 builds upon Lab 5. In particular, most of the files in the [lab6 folder of the git repo](../lab6/server) are symbolic links to the same files in the [lab5 folder](../lab5/server), the [lab4 folder](../lab4/server), and the [lab_common](../lab_common) folder. The only files that are different will be:
 
 * `lab6/Makefile` — contains new targets
 
@@ -247,7 +247,7 @@ Your application should be up and running now.
 
 # **Debugging**
 
-Is something not working? Start by look over the “Debugging” section of [CSCI E-11 Spring 2025 Lab #4](https://docs.google.com/document/d/16dELJKbumS27bscnJT3eQbs-q4kAQXPun4l9-U1WDJc/edit?tab=t.0#heading=h.x3ksbgec8yoq)
+For troubleshooting, start with [Debugging in Lab 4](Lab_4.md#debugging).
 
 Here are other things to try:
 

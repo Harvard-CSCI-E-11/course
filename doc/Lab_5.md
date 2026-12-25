@@ -79,7 +79,7 @@ If you shut down your AWS instance (or if it failed — that happens sometimes)
 
 In Lab 4 we added support for *smashedemail-lab4.csci-e-11.org* to nginx web server and added another Let’s Encrypt TLS certificate.
 
-Lab 5 builds upon Lab 4. In particular, most of the files in the [lab5 folder of the git repo](https://github.com/Harvard-CSCI-E-11/spring25/tree/main/lab5/app) are copies of the same files in the lab4 folder. The only files that are different will be:
+Lab 5 builds upon Lab 4. In particular, most of the files in the [lab5 folder of the git repo](../lab5/server) are based on files from the previous lab. The only files that are different will be:
 
 * `lab5/Makefile` — contains new targets
 
@@ -330,7 +330,7 @@ Your application should be up and running now.
 
 # **Debugging**
 
-Is something not working? Start by look over the “Debugging” section of [CSCI E-11 Spring 2025 Lab #4](https://docs.google.com/document/d/16dELJKbumS27bscnJT3eQbs-q4kAQXPun4l9-U1WDJc/edit?tab=t.0#heading=h.x3ksbgec8yoq)
+For troubleshooting, start with [Debugging in Lab 4](Lab_4.md#debugging).
 
 Here are other things to try:
 

@@ -4,7 +4,7 @@ This document explains how to set up a separate GPG key for commits made by Curs
 
 ## Current Configuration
 
-- Current signing key: `AAC8DAA47F66CC43`
+- Inspect the configured signing key with `git config --get user.signingkey`.
 - Commit signing: Enabled globally
 - GPG program: `/opt/homebrew/bin/gpg`
 
@@ -72,7 +72,7 @@ Create a conditional config that applies only in this directory:
 
 ```bash
 # In .git/config or ~/.gitconfig
-[includeIf "gitdir:~/gits/spring27/etc/e11-cli/"]
+[includeIf "gitdir:~/gits/e11-course/etc/e11-cli/"]
     path = ~/.gitconfig-ai
 ```
 
@@ -91,8 +91,8 @@ If you prefer to create a key later, you can set up Git to use environment varia
 
 ```bash
 # Add to ~/.zshrc or ~/.bashrc
-export GIT_COMMITTER_SIGNINGKEY="${GIT_COMMITTER_SIGNINGKEY:-AAC8DAA47F66CC43}"
-export GIT_AUTHOR_SIGNINGKEY="${GIT_AUTHOR_SIGNINGKEY:-AAC8DAA47F66CC43}"
+export GIT_COMMITTER_SIGNINGKEY="${GIT_COMMITTER_SIGNINGKEY:-<YOUR_KEY_ID>}"
+export GIT_AUTHOR_SIGNINGKEY="${GIT_AUTHOR_SIGNINGKEY:-<YOUR_KEY_ID>}"
 ```
 
 2. When you want Cursor to use a different key, set:
@@ -146,7 +146,7 @@ gpg --full-generate-key
 gpg --list-secret-keys --keyid-format=long
 
 # 3. Configure this repository to use it
-cd /Users/simsong/gits/spring27/etc/e11-cli
+cd /Users/simsong/gits/e11-course/etc/e11-cli
 git config user.signingkey "<NEW_KEY_ID>"
 ```
 
