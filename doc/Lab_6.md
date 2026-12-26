@@ -54,7 +54,7 @@ For video learners, here are some videos from Amazon that we’ve looked at and 
 
 # **Building Upon Lab 5**
 
-Lab 6 builds upon Lab 5. In particular, most of the files in the [lab6 folder of the git repo](https://github.com/Harvard-CSCI-E-11/spring27/tree/main/lab6/server) are symbolic links to the same files in the [lab5 folder](https://github.com/Harvard-CSCI-E-11/spring27/tree/main/lab5/server), the [lab4 folder](https://github.com/Harvard-CSCI-E-11/spring27/tree/main/lab4/server), and the [lab_common](https://github.com/Harvard-CSCI-E-11/spring27/tree/main/lab_common) folder. The only files that are different will be:
+Lab 6 builds upon Lab 5. In particular, most of the files in the [lab6 folder of the git repo](../lab6/server) are symbolic links to the same files in the [lab5 folder](../lab5/server), the [lab4 folder](../lab4/server), and the [lab_common](../lab_common) folder. The only files that are different will be:
 
 * `lab6/Makefile` — contains new targets
 

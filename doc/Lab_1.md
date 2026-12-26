@@ -970,8 +970,6 @@ Interested in building your own version of our server?  Here’s how we did it:
 * The emails are sent via Amazon’s [Simple Email Service](https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/ses-examples.html).  If you create your own SES account, you can send an email to pre-registered email addresses. However, to minimize spam, you cannot email arbitrary email addresses (like us emailing to you) without getting approval from an AWS admin. The first time we asked for approval, we were denied! We had to appeal.
 * Our “server” is actually a Python function that runs on [Amazon Lambda](https://aws.amazon.com/lambda/) using the Amazon [Serverless Application Model (SAM)](https://aws.amazon.com/serverless/sam/).  (Note: we do *not* use the popular “Serverless” framework from serverless.org.)
 
-You can find our entire source code for the S3 watching system that receives events and sends emails [here](https://github.com/Harvard-CSCI-E-11/spring25/tree/main/staff/s3watch). You can try standing up your own program to watch your S3 bucket. If you want to send an email, you’ll need to register your email address with SES.
-
 [image1]: <images/1-logo.png>
 [image2]: <images/1-create.png>
 [image3]: <images/1-signup.png>

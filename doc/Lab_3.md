@@ -56,7 +56,7 @@ This assignment builds on the instance created in Lab 1 and 2. If you stopped it
 
 In Lab 2 we created a TLS certificate for *smashedemail.csci-e-11.org* and added support for that certificate to the nginx web server.
 
-Lab 3 builds upon Lab 2, but you will find new files in the [lab3 folder of the git repo](https://github.com/Harvard-CSCI-E-11/spring27/tree/main/lab3/):
+Lab 3 builds upon Lab 2, but you will find new files in the [lab3 folder of the git repo](../lab3/):
 
 * `lab3/Makefile` — a Makefile with new targets
 
@@ -696,7 +696,7 @@ Then, activate the uv environment:
 
 ## **Creating the student database**
 
-We’ve given you a program called [student_data.py](https://github.com/Harvard-CSCI-E-11/spring27/blob/main/lab3/student_data.py) that creates a database of fake student data using the [Faker](https://pypi.org/project/Faker/) python package and returns a connection to the open database. You can run this program using to see the fake data:
+We’ve given you a program called [student_data.py](../lab3/student_data.py) that creates a database of fake student data using the [Faker](https://pypi.org/project/Faker/) python package and returns a connection to the open database. You can run this program using to see the fake data:
 
 `(lab3-py3.14) ubuntu@smashedmeail:~/course/lab3$` **`python student_data.py`**
 
