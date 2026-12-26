@@ -49,9 +49,10 @@ class Deployment(BaseModel):
         parameters[TIMESTAMP] = timestamp or datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
         return cls(config=config.resolve(), template=template.resolve(), parameters=parameters)
 
-    def command(self) -> list[str]:
+    def command(self, profile: str | None = None) -> list[str]:
         """Quote values for SAM's parameter parser, without invoking a shell."""
         return ["sam", "deploy", "--config-file", str(self.config), "--template-file", str(self.template),
+                *(["--profile", profile] if profile is not None else []),
                 "--no-confirm-changeset", "--parameter-overrides",
                 *(f"{key}={json.dumps(value)}" for key, value in self.parameters.items())]
 
@@ -60,8 +61,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--template", type=Path, required=True)
+    parser.add_argument("--profile", help="Override the SAM configuration's deployment profile")
     args = parser.parse_args()
-    subprocess.run(Deployment.load(args.config, args.template).command(), check=True)
+    subprocess.run(Deployment.load(args.config, args.template).command(args.profile), check=True)
 
 
 if __name__ == "__main__":
