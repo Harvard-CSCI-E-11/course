@@ -209,7 +209,7 @@ def test_api_keys_exist( tr: TestRunner):
         except Exception:  # noqa: BLE001 pylint: disable=broad-exception-caught
             continue
     if lab_answers is None:
-        raise TestFail(f"Could not find {lab}-answers.yaml. Please create this file and grade again")
+        raise TestFail(f"Could not find ~/{lab}-answers.yaml. Please create this file and grade again")
     try:
         data = yaml.safe_load(lab_answers)
     except yaml.scanner.ScannerError as e:

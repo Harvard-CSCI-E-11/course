@@ -6,15 +6,29 @@ STUDENTS - You do not need to modify this file.
 
 """
 
-from flask import request, abort
+import sqlite3
+from contextlib import suppress
+
+from flask import request, abort, current_app
 from . import apikey
 from . import db
 
 
 def get_messages():
     """Return an array of dicts for all the messages"""
-    conn = db.get_db_conn()
-    return conn.execute("SELECT * FROM messages ORDER BY created DESC")
+    conn = None
+    try:
+        conn = db.get_db_conn()
+        return conn.execute("SELECT * FROM messages ORDER BY created DESC")
+    except sqlite3.OperationalError as error:
+        database = f"Configured database: {current_app.config['DATABASE']}"
+        if conn is not None:
+            # Ask the failing connection without masking the original error.
+            with suppress(sqlite3.Error):
+                filename = conn.execute("PRAGMA database_list").fetchone()[2]
+                database = f"Database file: {filename or ':memory:'}"
+        current_app.logger.error("SQLite error: %s\n%s", error, database)
+        raise
 
 
 def post_message(api_key_id, message):
