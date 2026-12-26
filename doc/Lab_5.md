@@ -65,7 +65,7 @@ If you shut down your AWS instance (or if it failed — that happens sometimes)
 
 In Lab 4 we added support for *smashedemail-lab4.csci-e-11.org* to nginx web server and added another Let’s Encrypt TLS certificate.
 
-Lab 5 builds upon Lab 4. In particular, most of the files in the [lab5 folder of the git repo](../lab5/server) are based on files from the previous lab. The only files that are different will be:
+Lab 5 builds upon Lab 4. In particular, most of the files in the [lab5 folder of the git repo](../lab5/server) are copies of the same files in the lab4 folder. The only files that are different will be:
 
 * `lab5/Makefile` — contains new targets
 

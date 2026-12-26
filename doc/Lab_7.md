@@ -625,17 +625,11 @@ We’ve given you a few programs that you can run on your ESP-32:
 
 Our leaderboard client uses the `adafruit_connection_manager`.  To use our leaderboard client(below), you will need to install the connection manager first.
 
-Instructions for downloading the connection manager are here:
+Please review:
 
 * [Introduction — Adafruit CircuitPython ConnectionManager Library 1.0 documentation](https://docs.circuitpython.org/projects/connectionmanager/en/latest/)
-
-You can learn more about it here:
-
 * [Adafruit Connection Manager](https://adafruit-playground.com/u/justmobilize/pages/adafruit-connection-manager)
-
-The leaderboard client is here:
-
-[lab7_linux/linux_client.py](../lab7_linux/linux_client.py)
+* [The leaderboard client](../lab7_linux/linux_client.py)
 
 If you do not install the connections manager, you will see an error message like this:
 

@@ -335,9 +335,7 @@ You can also try it from your web browser by going to the page **`https://smashe
 
 # **Review the SQLite schema**
 
-Please review the SQLite schema for lab 4:
-
-[schema_lab4.sql](../lab4/server/schema_lab4.sql)
+Please review the [SQLite schema for lab 4](../lab4/server/schema_lab4.sql)
 
 This is a simple schema that has two tables - one for the API keys and one for the messages that are posted.
 
