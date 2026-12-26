@@ -62,9 +62,11 @@ with open({str(capture)!r}, "w") as output:
     json.dump(sys.argv[1:], output)
 ''')
     executable.chmod(0o755)
-    subprocess.run([sys.executable, sam_deploy.__file__, "--config", str(config), "--template", str(tmp_path / "template.yaml")],
+    subprocess.run([sys.executable, sam_deploy.__file__, "--profile", "e11-deploy",
+                    "--config", str(config), "--template", str(tmp_path / "template.yaml")],
                    env={**os.environ, "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"]}, check=True)
     arguments = json.loads(capture.read_text())
+    assert arguments[arguments.index("--profile") + 1] == "e11-deploy"
     assert 'Note="$(false); still one value"' in arguments
     assert 'CertificateArn=""' in arguments
 

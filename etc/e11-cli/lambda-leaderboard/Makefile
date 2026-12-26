@@ -2,10 +2,10 @@
 # SAM reads the exported manifest at the CodeUri root, src/requirements.txt.
 # Container builds produce Linux arm64 dependencies rather than workstation wheels.
 # Deployments preserve TOML overrides and add a UTC release timestamp.
-# AWS_PROFILE/AWS_REGION select the account credentials and region for log retention.
+# DEPLOY_PROFILE selects SAM and retention credentials. AWS_REGION selects the retention region.
+DEPLOY_PROFILE ?= fas
 # LOG_LEVEL selects application logging; boto3/botocore DEBUG stays suppressed.
 # STAGE_NAME and DEPLOYMENT_TIMESTAMP label the deployed version report.
-AWS_PROFILE ?= fas
 AWS_REGION ?= us-east-1
 
 .PHONY: install validate lint check test clean requirements build
@@ -35,8 +35,8 @@ build: requirements vend-e11
 prod-vbd: template.yaml samconfig-prod.toml
 	$(MAKE) -C .. email-check
 	$(MAKE) build
-	uv run --locked python ../e11/e11admin/sam_deploy.py --config samconfig-prod.toml --template .aws-sam/build/template.yaml
-	$(MAKE) -C .. lambda-log-retention LOG_STACK=leaderboard AWS_PROFILE=$(AWS_PROFILE) AWS_REGION=$(AWS_REGION)
+	uv run --locked python ../e11/e11admin/sam_deploy.py --profile "$(DEPLOY_PROFILE)" --config samconfig-prod.toml --template .aws-sam/build/template.yaml
+	$(MAKE) -C .. lambda-log-retention LOG_STACK=leaderboard AWS_PROFILE="$(DEPLOY_PROFILE)" AWS_REGION=$(AWS_REGION)
 	curl --silent  https://leaderboard.csci-e-11.org/ | head -3
 
 prod-tail:

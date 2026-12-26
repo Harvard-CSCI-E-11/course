@@ -14,6 +14,8 @@ PROFILE         ?= fas
 DJLINT_FLAGS    ?= --profile=jinja --lint --quiet --ignore J004,J018
 TEMPLATE_DIR    := src/home_app/templates
 S3_BUCKET       ?= csci-e-11
+# DEPLOY_PROFILE keeps SAM and retention independent of ambient AWS_PROFILE.
+DEPLOY_PROFILE ?= fas
 AWS_PROFILE     ?= fas
 ROOT_DOMAIN     ?= csci-e-11.org
 # SAM_CONFIG chooses the build's TOML settings; deploy targets select it explicitly.
@@ -101,15 +103,15 @@ build: requirements vend-e11
 prod-vbd: template.yaml samconfig-prod.toml
 	$(MAKE) -C .. email-check
 	$(MAKE) build SAM_CONFIG=samconfig-prod.toml
-	uv run --locked python ../e11/e11admin/sam_deploy.py --config samconfig-prod.toml --template .aws-sam/build/template.yaml
-	$(MAKE) -C .. lambda-log-retention LOG_STACK=$(STACK_PROD) AWS_PROFILE=$(AWS_PROFILE) AWS_REGION=$(AWS_REGION)
+	uv run --locked python ../e11/e11admin/sam_deploy.py --profile "$(DEPLOY_PROFILE)" --config samconfig-prod.toml --template .aws-sam/build/template.yaml
+	$(MAKE) -C .. lambda-log-retention LOG_STACK=$(STACK_PROD) AWS_PROFILE="$(DEPLOY_PROFILE)" AWS_REGION=$(AWS_REGION)
 	curl --silent  https://$(ROOT_DOMAIN)/ | head -3
 
 stage-vbd: template.yaml samconfig-stage.toml
 	$(MAKE) -C .. email-check
 	$(MAKE) build SAM_CONFIG=samconfig-stage.toml
-	uv run --locked python ../e11/e11admin/sam_deploy.py --config samconfig-stage.toml --template .aws-sam/build/template.yaml
-	$(MAKE) -C .. lambda-log-retention LOG_STACK=$(STACK_STAGE) AWS_PROFILE=$(AWS_PROFILE) AWS_REGION=$(AWS_REGION)
+	uv run --locked python ../e11/e11admin/sam_deploy.py --profile "$(DEPLOY_PROFILE)" --config samconfig-stage.toml --template .aws-sam/build/template.yaml
+	$(MAKE) -C .. lambda-log-retention LOG_STACK=$(STACK_STAGE) AWS_PROFILE="$(DEPLOY_PROFILE)" AWS_REGION=$(AWS_REGION)
 	curl --silent  https://stage.$(ROOT_DOMAIN)/ | head -3
 
 # Show function names

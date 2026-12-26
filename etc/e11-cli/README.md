@@ -98,6 +98,9 @@ Example: `e11 --force doctor` (not `e11 doctor --force`)
 
 ## Staff Commands
 
+See [AWS permissions](doc/AWS_PERMISSIONS.md) for shared SSO sign-in, the
+`DEPLOY_PROFILE` deployment override, and DNS logging access.
+
 ### Staff Commands in `e11` (requires `E11_STAFF` environment variable)
 When the `E11_STAFF` environment variable is set, additional staff-only commands are available.
 
