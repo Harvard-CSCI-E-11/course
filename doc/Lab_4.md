@@ -430,14 +430,14 @@ Aug 17 23:52:18 sgarfinkelfas.csci-e-11.org gunicorn[29704]: [2025-08-17 23:52:1
 
 To get an A you need to:
 
-1. Create an API_KEY and an `API_SECRET_KEY` and store them in a file called `/home/ubuntu/lab4-answers.yaml.` It should look like this:
+1. Create an `API_KEY` and an `API_SECRET_KEY` and store them in a file called `/home/ubuntu/lab4-answers.yaml.` It should look like this:
 
    ```yaml
-   API_KEY: "lab4:27cb6bef97f29b71"
-   API_SECRET_KEY: "XXXXXXXXXXXXXXX"
+   API_KEY: "lab4:XXXXXXXX"
+   API_SECRET_KEY: "YYYYYYYYYYYYYY"
    ```
 
-   (replace `XXXXXXXXXXXXXXX` with an actual secret key.)
+   (replace `lab4:XXXXXXXX` with your lab4 API_KEY and `YYYYYYYYYYYYYY` with the secret key that you made above. If you lost it, make another)
 
 2. Use this information to post a message to your message board with the text “Give me an A”
 
