@@ -264,7 +264,7 @@ Of course, the additional checks required for lab5 will fail until you complete!
 
 This lab requires that you create an S3 Bucket and configure its CORS policy.
 
-Your S3_BUCKET name for this app is defined in the file lab5/app/image_validate.py and is based on your instance’s hostname and the lab number::
+Your S3_BUCKET name for this app is defined in the file lab5/server/image_validate.py and is based on your instance’s hostname and the lab number::
 
 ```python
 S3_BUCKET_PREFIX = socket.gethostname().replace(".", "-")
@@ -272,7 +272,7 @@ S3_BUCKET_SUFFIX = "-images-bucket"
 S3_BUCKET = S3_BUCKET_PREFIX + db.get_lab_name() + S3_BUCKET_SUFFIX
 ```
 
-You can change it if you wish. The CORS policy is specified in the file lab5/app/image_controller.py; it is quite permissive:
+You can change it if you wish. The CORS policy is specified in the file lab5/server/image_controller.py; it is quite permissive:
 
 ```python
 # Define the Cross Origin Resource Sharing Policy for the S3 bucket.
