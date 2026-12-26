@@ -9,11 +9,12 @@ Source checkouts without a stamped artifact report unknown build provenance.
 
 import os
 import platform
+from importlib.metadata import version
 from pathlib import Path
 
 from pydantic import BaseModel, Field
 
-__version__ = "1.1.0a1"
+__version__ = version("e11")
 BUILD_INFO_FILE = Path(__file__).with_name("_build_info.json")
 UNKNOWN = "unknown"
 STAGE_ENV = "STAGE_NAME"

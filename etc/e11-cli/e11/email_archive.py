@@ -11,6 +11,7 @@ from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
 from email.policy import SMTP
 from email.utils import format_datetime, make_msgid
+from html import escape
 from typing import Any, Literal
 
 from botocore.exceptions import BotoCoreError, ClientError
@@ -66,7 +67,8 @@ def _status(table: Any, record: EmailRecord, status: str, message_id: str = ""):
 
 
 def archive_and_send(*, table: Any, s3: Any, ses: Any, user_id: str,
-                     sender: str, recipients: list[str], subject: str, body: str):
+                     sender: str, recipients: list[str], subject: str, body: str,
+                     dashboard_url: str | None = None):
     """Archive one MIME message and submit those exact bytes to SES once."""
     message = EmailMessage(policy=SMTP)
     message["From"] = sender
@@ -75,6 +77,13 @@ def archive_and_send(*, table: Any, s3: Any, ses: Any, user_id: str,
     message["Date"] = format_datetime(datetime.now(timezone.utc))
     message["Message-ID"] = make_msgid()
     message.set_content(body)
+    if dashboard_url:
+        message.add_alternative(
+            f'<div style="white-space:pre-wrap">{escape(body)}</div>'
+            f'<a href="{escape(dashboard_url)}" style="display:inline-block;padding:12px 18px;'
+            'background:#a51c30;color:white;border-radius:4px">Sign in to dashboard</a>',
+            subtype="html",
+        )
     raw = message.as_bytes()
 
     instant = datetime.now(timezone.utc)

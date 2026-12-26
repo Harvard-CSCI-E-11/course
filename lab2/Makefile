@@ -7,8 +7,8 @@
 # This Makefile exists to check the HTML for correctness.
 # We expect that you will move the files as specified below:
 #
-# cp $HOME/spring26/lab2/public.html /var/www/html/
-# cp $HOME/spring26/lab2/confidential.html /var/www/html/confidential/
+# cp $HOME/course/lab2/public.html /var/www/html/
+# cp $HOME/course/lab2/confidential/confidential.html /var/www/html/confidential/
 
 
 export LAB=lab2

@@ -316,7 +316,7 @@ Your application should be up and running now.
 
 # **Debugging**
 
-Is something not working? Start by look over the “Debugging” section of [CSCI E-11 Spring 2025 Lab #4](https://docs.google.com/document/d/16dELJKbumS27bscnJT3eQbs-q4kAQXPun4l9-U1WDJc/edit?tab=t.0#heading=h.x3ksbgec8yoq)
+For troubleshooting, start with [Debugging in Lab 4](Lab_4.md#debugging).
 
 Here are other things to try:
 

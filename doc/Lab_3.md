@@ -410,11 +410,11 @@ So now we have an HTTP application running. It doesn’t do much, but it is a re
 
 Now we need to set up the gunicorn server:
 
-* The server will listed on port 8003 (as specified above)
+* The server will listen on port 8003 (as specified above)
 * The server will be started by the Linux services system.
 * The server’s configuration will be specified in the file /etc/systemd/system/lab3.service
-* The server will run out of the folder /home/ec2-user/app
-* The server will use a Python virtual environment specified in the folder /home/ec2-user/venv
+* The server will run out of the folder `/home/ubuntu/course/lab3`
+* The server will use a Python virtual environment specified in the folder `/home/ubuntu/course/lab3/.venv`
 
 Before you go on, type ^C  (control-C) in the window where Flask is running so that the program exits:
 

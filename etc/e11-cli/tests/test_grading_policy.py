@@ -58,7 +58,10 @@ def test_stored_grade_email_and_existing_best_agree(dynamodb_local):
     assert row[common.A.SCORE] == "4.45" and row[common.A.RAW_SCORE] == "5.0"
     assert json.loads(row["raw"])[common.A.SCORE] == late[common.A.SCORE] == 4.45
     assert common.get_grade(user, "lab0") == 5
-    subject, body = grader.create_email(late)
+    common.add_grade(user, "lab1", "127.0.0.1", summary(), requested_at=deadline)
+    subject, body = grader.create_email(late, history=common.grade_history(user, "lab0"))
+    assert "Highest grade on file: 5.0/5.0" in body
+    assert "Recorded attempts for this lab (including this one): 2" in body
     assert "4.45/5.0" in subject and "89/100" in body and "2027-02-01T12:00:00-05:00" in body
 
 
@@ -76,5 +79,6 @@ def test_leaderboard_late_email_explains_retained_higher_grade(dynamodb_local, m
     assert response.status_code == 200
     assert "4.45/5.0" in sent[0]["email_subject"]
     assert "previous highest grade was 5.0" in sent[0]["email_body"]
+    assert "Recorded attempts for this lab (including this one): 2" in sent[0]["email_body"]
     assert "will be reported to Canvas" in sent[0]["email_body"]
     assert common.get_grade(user, "lab7") == 5

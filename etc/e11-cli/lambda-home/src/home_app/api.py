@@ -32,10 +32,9 @@ from e11.e11_common import (
     add_image,
     add_user_log,
     delete_image,
-    get_highest_grade_record,
     get_user_from_email,
+    grade_history,
     grading_receipt_time,
-    previous_grade_for_email,
     route53_client,
     s3_client,
     secretsmanager_client,
@@ -298,7 +297,9 @@ def api_register(event, payload):
             user_id=user.user_id,
             to_addrs=[email],
             email_subject=subject,
+            dashboard_button=True,
             email_body=EMAIL_BODY.format(
+                dashboard=DASHBOARD,
                 hostname=hostnames[0],
                 public_ip=public_ip,
                 course_key=user.course_key,
@@ -413,13 +414,7 @@ def api_grader(event, context, payload):
     add_user_log(None, user.user_id, f"Grading lab {lab} ends")
     add_grade(user, lab, user.public_ip, summary, note=note, requested_at=requested_at)
 
-    previous_best_record = None
-    if float(summary.get("score", 0)) < 5.0:
-        previous_best_record = get_highest_grade_record(user, lab)
-
-    # Send email
-    previous_best = previous_grade_for_email(previous_best_record, float(summary[A.SCORE]))
-    (subject, body) = grader.create_email(summary, note, previous_best=previous_best)
+    (subject, body) = grader.create_email(summary, note, history=grade_history(user, lab))
     send_email2(user_id=user.user_id, to_addrs=user.emails(), email_subject=subject, email_body=body)
     return resp_json(HTTP_OK, {"summary": summary})
 

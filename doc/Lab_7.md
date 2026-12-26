@@ -621,7 +621,7 @@ It turns out that you can put arbitrary messages on the dashboard. Figure out ho
 
 We’ve given you a few programs that you can run on your ESP-32:
 
-[https://github.com/Harvard-CSCI-E-11/spring27/tree/main/lab7_memento/demos](https://github.com/Harvard-CSCI-E-11/spring27/tree/main/lab7_memento/demos)
+[lab7_memento/demos](../lab7_memento/demos)
 
 Our leaderboard client uses the `adafruit_connection_manager`.  To use our leaderboard client(below), you will need to install the connection manager first.
 

@@ -2,16 +2,17 @@
 unsmash.py -
 
 INPUTS - files on the command line
-         $HOME/spring26/csci-e-11-config.toml
+         $HOME/course/csci-e-11-config.toml (COURSE_ROOT overrides the checkout)
 
 ACTION - searches for smashedemail and replaces with email smashed using the CSCI-E-11 email smashing algorithm
 """
 
 import shutil
 import os
+import sys
 import tomllib
+from pathlib import Path
 
-REPO_NAME = 'spring26'
 CONF_FILENAME = 'csci-e-11-config.toml'
 DESCRIPTION="Replace 'smashedemail' with the user's actual smashed email."
 
@@ -39,7 +40,7 @@ if __name__=="__main__":
     parser.add_argument("filenames", nargs="+", help="Files to transform")
     args = parser.parse_args()
 
-    conf_file = os.path.join( os.getenv("HOME"), "spring26", CONF_FILENAME)
+    conf_file = Path(os.environ.get("COURSE_ROOT") or Path.home() / "course") / CONF_FILENAME
     try:
         with open(conf_file,'rb') as f:
             data = tomllib.load(f)

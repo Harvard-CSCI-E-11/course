@@ -53,7 +53,7 @@ If you did terminate your instance, you will need to create a new instance, rein
 
 In Lab 3 we added support for the *smashedemail-lab3.csci-e-11.org* virtual host to the nginx web server and provisioned Let’s Encrypt TLS certificate for the hostname.
 
-Lab 4 builds upon Lab 3. In particular, many of the files in the [lab4 folder of the git repo](../lab4) are copies of the same files in the lab4 folder. The only files that are different will be:
+Lab 4 builds upon Lab 3. In particular, many of the files in the [lab4 folder of the git repo](../lab4) are based on files from the previous lab. The only files that are different will be:
 
 * `lab4/Makefile` — contains new targets
 
