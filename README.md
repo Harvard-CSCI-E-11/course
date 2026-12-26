@@ -1,8 +1,8 @@
 # CSCI E-11 git repo
-[![CI](https://github.com/Harvard-CSCI-E-11/spring27/actions/workflows/ci-e11.yml/badge.svg)](https://github.com/Harvard-CSCI-E-11/spring27/actions/workflows/ci-e11.yml)
-[![codecov](https://codecov.io/github/Harvard-CSCI-E-11/spring27/graph/badge.svg?token=GI7Z8W3YC5)](https://codecov.io/github/Harvard-CSCI-E-11/spring27)
+[![CI](https://github.com/Harvard-CSCI-E-11/course/actions/workflows/ci-e11.yml/badge.svg)](https://github.com/Harvard-CSCI-E-11/course/actions/workflows/ci-e11.yml)
+[Coverage reports on Codecov](https://app.codecov.io/github/Harvard-CSCI-E-11/course)
 
-This is the CSCI E-11 git repo for Spring 2027. It contains sample code, templates, and the text of the labs themselves.
+This is the permanent CSCI E-11 course repository. It contains the Spring 2027 [lab instructions](doc/), sample code and templates. Use the same `~/course` checkout throughout the semester.
 
 ## Repository layout
 
@@ -10,7 +10,7 @@ The repository combines student-facing lab material with the staff software that
 supports the course:
 
 ```text
-e11-course/
+course/
 ├── doc/                    Lab 0–8 writeups, images, maintenance notes
 ├── lab1/ … lab6/            Student assignments and starter applications
 ├── lab_common/             Shared web application code; labs use symlinks
@@ -62,12 +62,12 @@ directory; do not assume that a virtual environment from another lab applies.
 
 You will find the lab writeups on our [Google Drive](https://drive.google.com/drive/folders/1BexB_lGIw93CP4c6JPEMELY2m6h_qdvr).
 
-Currently these labs require that you have a [Harvard Key](https://key.harvard.edu/) account. By January 2026, you will also be able to use them with a Google Account.
+Sign in to the course dashboard with your [HarvardKey](https://key.harvard.edu/) account.
 
 To use this repo, log into your AWS instance and type these commands at the `$` prompt (you do not type the prompt below):
 ```
 $ sudo apt install git
-$ git clone https://github.com/Harvard-CSCI-E-11/spring27.git "$HOME/course"
+$ git clone https://github.com/Harvard-CSCI-E-11/course.git "$HOME/course"
 $ "$HOME/course/etc/install-e11"
 ```
 
@@ -83,19 +83,27 @@ See [Student internal documentation](student_internal_documentation.md) for
 how the course checkout, the installed `e11` command, and `e11 update` fit
 together.
 
-The student labs are identified:
+For `unsmash.py`, copy [the configuration template](csci-e-11-config-template.toml)
+to `$HOME/course/csci-e-11-config.toml` and set `email` under `[general]`.
+Set `COURSE_ROOT` to use another checkout. The utility saves each input with an
+`-original` suffix on first use and regenerates the file from that copy on reruns.
+Run `make unsmash-test` to check configuration lookup and substitution.
+
+## Spring 2027 labs
+
+All deadlines are at noon Eastern time.
 
 |Lab |Due |Description | E-11 Topics  |
 |----|----|---------|------------|
-| [lab0](lab0/) |Feb  2 | [Order your microcontroller for lab7 and lab 8](https://csci-e-11.org/lab0) | Preparation |
-| [lab1](lab1/) |Feb  9 | [Create an AWS EC2 instance and monitor for attacks](https://csci-e-11.org/lab1) |  Basic command line, SSH,  and Log analysis |
-| [lab2](lab2/) |Feb 16 | [A web server with password-based access control](https://csci-e-11.org/lab2) |  TLS certificates and username/password access  |
-| [lab3](lab3/) |Feb 23 | [A simple database-driven web app written in python](https://csci-e-11.org/lab3) |  gunicorn, flask, and SQL injection attacks|
-| [lab4](lab4/) |Mar  9 | [An API server with password hashing](https://csci-e-11.org/lab4) |  password hashing|
-| [lab5](lab5/) |Mar 30 | [Add images to your message board](https://csci-e-11.org/lab5) | AWS signed HTTP POSTs and URLs.|
-| [lab6](lab6/) |Apr 13 | [AI image analysis with AWS Rekognition](https://csci-e-11.org/lab6) | Face detection and face matching  |
-| [lab7_memento](lab7_memento/) <br> [lab7_linux](lab7_linux) | Apr 27 | [Calling APIs from a microcontroler](https://csci-e-11.org/lab7) <br> (Client code that runs on Linux) |  Introduction to IoT CircuitPython.|
-| [lab8_memento](lab8_memento/) <br> [lab8_linux](lab8_linux) <br> [lab8](lab8/)| May 11| [Uploading images from the edge](https://csci-e-11.org/lab8) <br> (Client code that runs on Linux) <br> (Empty directory for lab8 server) |  AI, Internet of Things, and Cybersecurity|
+| [lab0](doc/Lab_0.md) |Feb 1 | [Order your microcontroller for lab7 and lab 8](https://csci-e-11.org/lab0) | Preparation |
+| [lab1](lab1/) |Feb 8 | [Create an AWS EC2 instance and monitor for attacks](https://csci-e-11.org/lab1) |  Basic command line, SSH,  and Log analysis |
+| [lab2](lab2/) |Feb 15 | [A web server with password-based access control](https://csci-e-11.org/lab2) |  TLS certificates and username/password access  |
+| [lab3](lab3/) |Feb 22 | [A simple database-driven web app written in python](https://csci-e-11.org/lab3) |  gunicorn, flask, and SQL injection attacks|
+| [lab4](lab4/) |Mar 8 | [An API server with password hashing](https://csci-e-11.org/lab4) |  password hashing|
+| [lab5](lab5/) |Mar 29 | [Add images to your message board](https://csci-e-11.org/lab5) | AWS signed HTTP POSTs and URLs.|
+| [lab6](lab6/) |Apr 12 | [AI image analysis with AWS Rekognition](https://csci-e-11.org/lab6) | Face detection and face matching  |
+| [lab7_memento](lab7_memento/) <br> [lab7_linux](lab7_linux) | Apr 26 | [Calling APIs from a microcontroller](https://csci-e-11.org/lab7) <br> (Client code that runs on Linux) |  Introduction to IoT CircuitPython.|
+| [lab8_memento](lab8_memento/) <br> [lab8_linux](lab8_linux) <br> [lab8](lab8/)| May 10| [Uploading images from the edge](https://csci-e-11.org/lab8) <br> (Client code that runs on Linux) <br> (Empty directory for lab8 server) |  AI, Internet of Things, and Cybersecurity|
 
 This table describes each lab and the services used:
 

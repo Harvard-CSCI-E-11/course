@@ -110,6 +110,8 @@ def test_api_grader_accepts_requests_and_caps_late_results(source, seconds, scor
     assert awarded["score"] == score and awarded["late"] == (seconds > 0)
     assert common.get_grade(user, "lab0") == score
     assert f"score {float(score)}/5.0" in sent[0]["email_subject"]
+    assert f"Highest grade on file: {float(score)}/5.0" in sent[0]["email_body"]
+    assert "Recorded attempts for this lab (including this one): 1" in sent[0]["email_body"]
     assert ("89/100" in sent[0]["email_body"]) == (seconds > 0)
 
 

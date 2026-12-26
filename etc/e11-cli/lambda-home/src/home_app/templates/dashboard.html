@@ -31,7 +31,11 @@
 
 <h3>Grades</h3>
 <p><i>Note: Canvas grades are updated once a week. Only the highest grade for each lab is recorded in Canvas.</i></p>
-<p><label><input type="checkbox" id="show-all-grades"> Show all grades</label></p>
+<p class="grade-filter" role="radiogroup" aria-label="Grades to show">
+  <label><input type="radio" name="grades" value="highest" checked> Highest per lab</label>
+  <label><input type="radio" name="grades" value="recent"> Most recent per lab</label>
+  <label><input type="radio" name="grades" value="all"> All grades</label>
+</p>
 <table class="pure-table grades-table">
   <thead>
     <tr>
@@ -46,7 +50,7 @@
   </thead>
   <tbody>
   {% for grade in grades %}
-  <tr class="grade-row {% if loop.previtem and loop.previtem.lab == grade.lab %}same-lab{% else %}new-lab{% endif %}" data-lab="{{ grade.lab }}" data-score="{{ grade.score }}" data-datetime="{{ grade.datetime }}">
+  <tr class="grade-row {% if loop.previtem and loop.previtem.lab == grade.lab %}same-lab{% else %}new-lab{% endif %}" data-lab="{{ grade.lab }}" data-score="{{ grade.score }}" data-key="{{ grade.sk }}">
     <td class="date">{{ grade.datetime }}</td>
     <td class="lab">{{ grade.lab }}</td>
     <td class="public_ip">{{ grade.public_ip }}</td>
@@ -85,12 +89,16 @@
 </p>
 <table class="pure-table user-log-table">
   <thead>
-    <tr><th class="date">date</th><th class="client_ip">client_ip</th><th class="message">message</th></tr>
+    <tr>
+      <th class="date" aria-sort="descending"><button type="button">date</button></th>
+      <th class="client_ip"><button type="button">client_ip</button></th>
+      <th class="message"><button type="button">message</button></th>
+    </tr>
   </thead>
   <tbody>
-    {% for log in logs %}
+    {% for log in logs | sort(attribute="sk", reverse=true) %}
     <tr>
-      <td class="date">{{ log.datetime }}</td>
+      <td class="date" data-key="{{ log.sk }}">{{ log.datetime }}</td>
       <td class="client_ip">{{ log.client_ip }}</td>
       <td class="message"><span>{{ log.message }}</span>{% if log.get('claims') %} <button type="button" class="show-claims-btn" data-claims="{{ (log.get('claims') | tojson) | forceescape }}">Show claims</button>{% endif %}</td>
     </tr>
@@ -124,7 +132,7 @@
   <h4>Active Sessions Table</h4>
   <table class="pure-table">
   <thead>
-    <tr><th>Session #</th><th>sid</th><th>Created</th><th>Client IP</th><th>Expires</th><th>Delete</th></tr>
+    <tr><th>Session #</th><th>sid</th><th>Created</th><th>Last used</th><th>Client IP</th><th>Expires</th><th>Delete</th></tr>
   </thead>
   <tbody>
     {% for session in sessions %}
@@ -132,6 +140,7 @@
       <th>{{ loop.index }}</th>
       <th>{{ session.sid }}</th>
       <td>{{ session.session_created | eastern }}</td>
+      <td>{{ session.get('session_last_authenticated') | eastern or 'Unknown' }}</td>
       <td>{{ session.client_ip }}</td>
       <td>{{ session.session_expire |eastern }}</td>
       <td><span class="delete-session"  data-sid="{{ session.sid }}">×</span></td>
@@ -183,8 +192,28 @@ document.addEventListener("DOMContentLoaded", () => {
    })();
    {% endif %}
 
+   const logTable = document.querySelector(".user-log-table");
+   const logBody = logTable.tBodies[0];
+   const ipOrder = new Intl.Collator("en", {numeric: true});
+   logTable.querySelectorAll("th").forEach(header => {
+     header.addEventListener("click", () => {
+       const ascending = header.getAttribute("aria-sort") !== "ascending";
+       logTable.querySelector("[aria-sort]").removeAttribute("aria-sort");
+       header.setAttribute("aria-sort", ascending ? "ascending" : "descending");
+
+       // Compare UTC keys across daylight saving changes and omit the claims button.
+       const rows = Array.from(logBody.rows, row => {
+         const cell = row.cells[header.cellIndex];
+         return {row, key: cell.dataset.key ?? (cell.firstElementChild ?? cell).textContent};
+       });
+       const compare = header.matches(".client_ip") ? ipOrder.compare : (a, b) => a.localeCompare(b);
+       rows.sort((a, b) => (ascending ? 1 : -1) * compare(a.key, b.key));
+       rows.forEach(({row}) => logBody.appendChild(row));
+     });
+   });
+
    const logSearch = document.getElementById("log-search");
-   const logRows = document.querySelectorAll(".user-log-table tbody tr");
+   const logRows = Array.from(logBody.rows);
    function filterLog() {
      const query = logSearch.value.trim().toLowerCase();
      logRows.forEach(row => {
@@ -280,33 +309,26 @@ document.addEventListener("DOMContentLoaded", () => {
      });
    });
 
-   // Show all grades checkbox: when unchecked, show only highest grade per lab
-   const showAllCheckbox = document.getElementById("show-all-grades");
+   const filters = document.querySelector(".grade-filter");
    const gradeRows = document.querySelectorAll(".grade-row");
    function filterGrades() {
-     const showAll = showAllCheckbox.checked;
-     if (showAll) {
-       gradeRows.forEach(r => r.classList.remove("grade-row-hidden"));
-       return;
-     }
-     const byLab = {};
+     const mode = filters.querySelector(":checked").value;
+     const byLab = new Map();
      gradeRows.forEach(r => {
-       const lab = r.dataset.lab;
-       const score = parseFloat(r.dataset.score) || 0;
-       const dt = r.dataset.datetime || "";
-       if (!byLab[lab] || score > byLab[lab].score || (score === byLab[lab].score && dt > byLab[lab].dt)) {
-         byLab[lab] = { row: r, score, dt };
+       const {lab, key} = r.dataset;
+       const score = mode === "highest" ? Number(r.dataset.score) || 0 : 0;
+       const best = byLab.get(lab);
+       // The sort key keeps UTC precision even when displayed local times repeat.
+       if (!best || score > best.score || (score === best.score && key > best.key)) {
+         byLab.set(lab, {row: r, score, key});
        }
      });
-     const toShow = new Set(Object.values(byLab).map(o => o.row));
      gradeRows.forEach(r => {
-       r.classList.toggle("grade-row-hidden", !toShow.has(r));
+       r.classList.toggle("grade-row-hidden", mode !== "all" && byLab.get(r.dataset.lab).row !== r);
      });
    }
-   if (showAllCheckbox) {
-     showAllCheckbox.addEventListener("change", filterGrades);
-     filterGrades();
-   }
+   filters.addEventListener("change", filterGrades);
+   filterGrades();
 
    document.querySelectorAll(".check-btn").forEach(btn => {
      btn.addEventListener("click", async (event) => {

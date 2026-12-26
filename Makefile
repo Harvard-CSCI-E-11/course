@@ -12,6 +12,11 @@ GENERATED_REQUIREMENTS := \
 	etc/e11-cli/lambda-leaderboard/src/requirements.txt \
 	etc/e11-cli/lambda-leaderboard/src/leaderboard_app/requirements.txt
 
+# unsmash reads HOME/course unless COURSE_ROOT specifies another checkout.
+.PHONY: unsmash-test
+unsmash-test:
+	uv run --locked --project etc/e11-cli python -m pytest -q tests/test_unsmash.py
+
 lint-all:
 	@fail=0; \
 	for dir in $(LINTDIRS); do \

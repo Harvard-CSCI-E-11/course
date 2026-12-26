@@ -89,7 +89,9 @@ def test_registration_api_flow(monkeypatch, fake_aws, dynamodb_local):
     monkeypatch.setattr(api_module, "route53_client", trackable_route53)
 
     # Mock send_email2 function to track calls
-    def trackable_send_email(to_addrs, email_subject, email_body, *, user_id):
+    def trackable_send_email(to_addrs, email_subject, email_body, *, user_id, dashboard_button=False):
+        if "DNS records" in email_subject:
+            assert dashboard_button
         from e11.e11_common import SES_VERIFIED_EMAIL
 
         mock_aws.ses_emails.append(
@@ -175,6 +177,8 @@ def test_registration_api_flow(monkeypatch, fake_aws, dynamodb_local):
             hostname=expected_hostnames[0]
         )
         assert_ses_email_sent(mock_aws, test_email, expected_subject)
+        body = mock_aws.ses_emails[-1]["Message"]["Body"]["Text"]["Data"]
+        assert f"Sign in to your course dashboard: {e11_common.DASHBOARD}" in body
 
     finally:
         # Clean up temporary config file
@@ -278,7 +282,9 @@ def test_registration_api_returning_user_flow(monkeypatch, fake_aws, dynamodb_lo
             }
 
     # Mock send_email2 function to track calls
-    def trackable_send_email(to_addrs, email_subject, email_body, *, user_id):
+    def trackable_send_email(to_addrs, email_subject, email_body, *, user_id, dashboard_button=False):
+        if "DNS records" in email_subject:
+            assert dashboard_button
         from e11.e11_common import SES_VERIFIED_EMAIL
 
         mock_aws.ses_emails.append(
@@ -368,6 +374,8 @@ def test_registration_api_returning_user_flow(monkeypatch, fake_aws, dynamodb_lo
             hostname=expected_hostnames[0]
         )
         assert_ses_email_sent(mock_aws, test_email, expected_subject)
+        body = mock_aws.ses_emails[-1]["Message"]["Body"]["Text"]["Data"]
+        assert f"Sign in to your course dashboard: {e11_common.DASHBOARD}" in body
 
     finally:
         # Clean up temporary config file

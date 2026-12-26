@@ -13,6 +13,7 @@ import pytest
 from test_utils import create_lambda_event
 
 from e11.e11_common import LAB_REDIRECTS
+from e11.version import __version__
 from home_app import home
 
 
@@ -61,7 +62,7 @@ def test_version_endpoint(environment, monkeypatch):
     assert response["statusCode"] == 200
     assert response["headers"]["Content-Type"] == "text/plain; charset=utf-8"
     assert response["headers"]["Cache-Control"] == "no-store"
-    assert response["body"].startswith("version: 1.1.0a1\n")
+    assert response["body"].startswith(f"version: {__version__}\n")
     assert f"environment: {environment}\n" in response["body"]
     for label in ("git checkout:", "git commit:", "python:", "architecture:", "built:", "deployed:"):
         assert label in response["body"]

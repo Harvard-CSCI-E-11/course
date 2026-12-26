@@ -61,9 +61,21 @@ request. Configure your course key and email with `e11 config`, then register.
 The `grade` command also rejects missing course credentials.
 
 ## The `e11 grade` subcommand
-* `e11 grade [lab]` - Request lab grading (typically run from course server)
+* `e11 grade [lab]` - Request grading from the student VM. Run `e11 access on` first.
+  Both this command and the grading offer after `e11 check` require local grader access.
 * `e11 grade [lab] --direct` - Grade directly from this system (requires SSH access to target)
 * `e11 grade [lab] --verbose` - Print all grading details
+
+VM grading results show the tested public IP address and student email in the terminal and grade email.
+Grade emails include the highest awarded score and total recorded attempts for that student
+and lab, including the current attempt across any changes of VM or IP address.
+
+The dashboard shows the highest grade per lab by default. Select **Most recent per lab**
+to see the latest attempt even if it scored lower, or **All grades** to see every attempt.
+
+**Last used** shows when the website last authenticated that browser session, in Eastern
+time. Older sessions without a recorded timestamp show **Unknown**. CLI grading and
+background VM registration do not update browser session activity.
 
 ## The `e11 answer` subcommand
 * `e11 answer [lab]` - Answer additional questions for a particular lab prior to grading (e.g., API keys for lab4, lab5, lab6)
@@ -347,8 +359,12 @@ make stop_local_dynamodb      # Stop DynamoDB Local
 
 # How it Works
 
+Clone the [course repository](../../) into `$HOME/course`. The [installer](../install-e11) installs `e11` as a uv tool in `$HOME/.local/bin`.
+
 The workstation installer and `e11 update` run `make -C etc/e11-cli install` from the course checkout.
+
 The target uses Python 3.11+ (`tomllib`) to read `project.requires-python` from `pyproject.toml` and passes that range to `uv tool install --force`.
+
 The resulting commands are installed in `$HOME/.local/bin`.
 
 ## Running from this repo
@@ -372,6 +388,11 @@ The shared package keeps `boto3` and `botocore` at INFO even when application or
 root logging is DEBUG, preserving SDK informational messages, warnings and errors.
 
 ## Version and build diagnostics
+
+The release number lives in `etc/e11-cli/pyproject.toml`. Run `make bump-version`
+in this directory before each commit to advance the beta and refresh all three
+uv lockfiles. Include the lockfiles in the commit. Both Lambda applications
+report the version of their installed E11 wheel.
 
 `/ver` and `/version` return the same plain-text, non-cacheable report on each
 dashboard host. The report includes the release, Git checkout/ref and full commit,
@@ -511,6 +532,15 @@ for visual inspection after validation.
 | `AWS_DEFAULT_REGION` | Boto3 region; email-check uses us-east-1 |
 
 ### Empty course tables for rollover
+
+The `users-db` SAM stack defines `e11-users` separately from application deployments.
+The `leaderboard` stack defines `Leaderboard` alongside the leaderboard Lambda.
+Both templates request 35-day point-in-time recovery, deletion protection and retention
+on stack deletion or replacement. Verify the physical table IDs and owning stacks
+before deployment. Stop if the change set would create or replace an existing table.
+Check both live recovery windows after deployment. These settings do not prevent
+item deletion during course reset. Keep the verified end-of-term archive and restore
+drill described in the [course procedure](../../doc/End%20of%20Course%20Procedure.md).
 
 From `lambda-users-db/`, `make ddb-empty-plan` inventories the four course tables.
 `DDB_EMPTY=1 make ddb-empty` deletes every record, preserving the tables and their indexes.

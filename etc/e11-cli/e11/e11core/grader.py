@@ -15,7 +15,7 @@ from types import FunctionType
 
 import paramiko.ssh_exception
 
-from e11.e11_common import S3_BUCKET, LATE_GRADE_MAX_PERCENT, LATE_GRADE_MAX_SCORE
+from e11.e11_common import S3_BUCKET, LATE_GRADE_MAX_PERCENT, LATE_GRADE_MAX_SCORE, GradeHistory
 
 from .assertions import TestFail
 from .testrunner import TestRunner
@@ -191,7 +191,7 @@ def grade_student_vm(user_email, public_ip, lab:str, pkey_pem:str|None=None, key
     if smashed := smash_email(user_email):
         ctx.smashedemail = smashed
         ctx.labdns = f"{smashed}-{lab}.{COURSE_DOMAIN}"
-    if user_email and (ctx.email is None):
+    if user_email:
         ctx.email = user_email
     ctx.public_ip = public_ip
     ctx.pkey_pem = pkey_pem
@@ -204,6 +204,14 @@ def grade_student_vm(user_email, public_ip, lab:str, pkey_pem:str|None=None, key
     # censor the private key
     ctx.pkey_pem = "<censored>"
     return summary
+
+def grading_target(summary):
+    """Identify the VM and account actually tested, including direct grading."""
+    ctx = summary.get("ctx") or {}
+    if not isinstance(ctx, dict):
+        ctx = {"public_ip": ctx.public_ip, "email": getattr(ctx, "email", None)}
+    return f"Testing public ip address: {ctx.get('public_ip') or 'unknown'} (user: {ctx.get('email') or 'unknown'})"
+
 
 def _print_result(lab, test):
     """Render local and remote results, including messages from older graders."""
@@ -247,9 +255,7 @@ def print_summary(summary, verbose=False):
 
     lab = summary.get("lab")
     print(f"=== {lab} Results ===")
-    ctx = summary['ctx']
-    public_ip = ctx.public_ip if hasattr(ctx, 'public_ip') else ctx.get('public_ip', 'unknown')
-    print(f"Testing public ip address: {public_ip}")
+    print(grading_target(summary))
     tests = summary["tests"]
     for status, heading in (("pass", "PASSES"), ("fail", "FAILURES")):
         results = [test for test in tests if test["status"] == status]
@@ -272,7 +278,7 @@ def print_summary(summary, verbose=False):
 
 
 
-def create_email(summary, note=None, previous_best=None):
+def create_email(summary, note=None, history: GradeHistory | None = None):
     """Create email message for user. See also print_summary above"""
 
     if summary.get("error",None):
@@ -284,15 +290,17 @@ def create_email(summary, note=None, previous_best=None):
         body_lines += [note]
         body_lines += [""]
     body_lines += [subject]
+    if summary.get("ctx"):
+        body_lines.append(grading_target(summary))
     if summary.get("late"):
         body_lines += ["", f"Late submission: maximum {LATE_GRADE_MAX_PERCENT}/100 "
                        f"({LATE_GRADE_MAX_SCORE}/{POINTS_PER_LAB}). Deadline: {summary['deadline']}."]
-    if previous_best is not None:
-        body_lines += [""]
-        body_lines += [
-            f"Your previous highest grade was {previous_best['score']} on {previous_best['date']}. "
-            "That score will be reported to Canvas."
-        ]
+    if history:
+        body_lines += ["", f"Highest grade on file: {history.score}/{POINTS_PER_LAB}",
+                       f"Recorded attempts for this lab (including this one): {history.attempts}"]
+        if history.score > float(summary["score"]):
+            body_lines.append(f"Your previous highest grade was {history.score} on {history.date}. "
+                              "That score will be reported to Canvas.")
     body_lines += [""]
     body_lines += ["Passes:"]
     body_lines += [f"  ✔ {p}" for p in summary["passes"]]

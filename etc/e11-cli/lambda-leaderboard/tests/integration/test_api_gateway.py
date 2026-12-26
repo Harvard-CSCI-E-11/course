@@ -9,6 +9,7 @@ Tests multiple routes to ensure the full integration works.
 import json
 import pytest
 
+from e11.version import __version__
 from leaderboard_app.leaderboard import lambda_handler
 
 #pylint: disable=line-too-long
@@ -63,7 +64,7 @@ class TestApiGateway:           # pylint: disable=missing-class-docstring
         assert responses[0]["body"] == responses[1]["body"]
         for response in responses:
             assert response["statusCode"] == 200
-            assert response["body"].startswith("version: 1.1.0a1\n")
+            assert response["body"].startswith(f"version: {__version__}\n")
             assert response["headers"]["content-type"] == "text/plain; charset=utf-8"
             assert response["headers"]["cache-control"] == "no-store"
 

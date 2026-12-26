@@ -3,6 +3,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
+from e11.e11_common import GradeHistory
 from e11.e11core.grader import create_email, print_summary
 
 
@@ -15,7 +16,7 @@ def basic_summary():
         "passes": ["test_one"],
         "fails": [],
         "tests": [{"status": "pass", "name": "test_one", "message": "Passed"}],
-        "ctx": {"public_ip": "1.2.3.4"},
+        "ctx": {"public_ip": "1.2.3.4", "email": "student@example.org"},
     }
 
 
@@ -90,7 +91,9 @@ class TestPrintSummary:
         captured = capsys.readouterr()
 
         assert "=== lab0 Results ===" in captured.out
-        assert "Testing public ip address: 1.2.3.4" in captured.out
+        target = "Testing public ip address: 1.2.3.4 (user: student@example.org)"
+        assert target in captured.out
+        assert target in create_email(basic_summary)[1]
         assert "Score: 5.0 / 5.0" in captured.out
         assert "-- PASSES --" in captured.out
         assert "test_one" in captured.out
@@ -282,7 +285,7 @@ class TestPrintSummary:
 
         _, body = create_email(
             summary,
-            previous_best={"score": 5.0, "date": "2026-02-01 10:00:00"},
+            history=GradeHistory(score=5.0, date="2026-02-01 10:00:00", attempts=3),
         )
 
         assert "Your previous highest grade was 5.0 on 2026-02-01 10:00:00." in body

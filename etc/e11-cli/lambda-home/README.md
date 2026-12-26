@@ -2,6 +2,8 @@
 
 `lambda-home` is the AWS SAM application that serves the CSCI E-11 student dashboard, registration API, grading API, OIDC login flow, and upload callbacks.
 
+The dashboard’s User Log shows newest entries first. Select date, client_ip, or message to sort by that column. Select it again to reverse the order. The arrow shows ascending (↑) or descending (↓) order.
+
 ## Layout
 
 ```text
