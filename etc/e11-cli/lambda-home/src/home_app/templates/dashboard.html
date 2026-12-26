@@ -85,12 +85,16 @@
 </p>
 <table class="pure-table user-log-table">
   <thead>
-    <tr><th class="date">date</th><th class="client_ip">client_ip</th><th class="message">message</th></tr>
+    <tr>
+      <th class="date" aria-sort="descending"><button type="button">date</button></th>
+      <th class="client_ip"><button type="button">client_ip</button></th>
+      <th class="message"><button type="button">message</button></th>
+    </tr>
   </thead>
   <tbody>
-    {% for log in logs %}
+    {% for log in logs | sort(attribute="sk", reverse=true) %}
     <tr>
-      <td class="date">{{ log.datetime }}</td>
+      <td class="date" data-key="{{ log.sk }}">{{ log.datetime }}</td>
       <td class="client_ip">{{ log.client_ip }}</td>
       <td class="message"><span>{{ log.message }}</span>{% if log.get('claims') %} <button type="button" class="show-claims-btn" data-claims="{{ (log.get('claims') | tojson) | forceescape }}">Show claims</button>{% endif %}</td>
     </tr>
@@ -183,8 +187,28 @@ document.addEventListener("DOMContentLoaded", () => {
    })();
    {% endif %}
 
+   const logTable = document.querySelector(".user-log-table");
+   const logBody = logTable.tBodies[0];
+   const ipOrder = new Intl.Collator("en", {numeric: true});
+   logTable.querySelectorAll("th").forEach(header => {
+     header.addEventListener("click", () => {
+       const ascending = header.getAttribute("aria-sort") !== "ascending";
+       logTable.querySelector("[aria-sort]").removeAttribute("aria-sort");
+       header.setAttribute("aria-sort", ascending ? "ascending" : "descending");
+
+       // Compare UTC keys across daylight saving changes and omit the claims button.
+       const rows = Array.from(logBody.rows, row => {
+         const cell = row.cells[header.cellIndex];
+         return {row, key: cell.dataset.key ?? (cell.firstElementChild ?? cell).textContent};
+       });
+       const compare = header.matches(".client_ip") ? ipOrder.compare : (a, b) => a.localeCompare(b);
+       rows.sort((a, b) => (ascending ? 1 : -1) * compare(a.key, b.key));
+       rows.forEach(({row}) => logBody.appendChild(row));
+     });
+   });
+
    const logSearch = document.getElementById("log-search");
-   const logRows = document.querySelectorAll(".user-log-table tbody tr");
+   const logRows = Array.from(logBody.rows);
    function filterLog() {
      const query = logSearch.value.trim().toLowerCase();
      logRows.forEach(row => {
