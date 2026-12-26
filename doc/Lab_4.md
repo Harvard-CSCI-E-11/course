@@ -100,7 +100,7 @@ Here are the functional specifications of the application:
 
       2. Maintain the database of messages that have been posted.
 
-      3. The database will be an SQLite file called `/home/ubuntu/lab4/app/message_board.db`
+      3. The database will be an SQLite file called `/home/ubuntu/course/lab4/server/message_board.db`
 
    3. An HTML file that will display a form and load a simple JavaScript application into the browser. The form will:
 
@@ -108,28 +108,28 @@ Here are the functional specifications of the application:
 
       2. Have a **submit** button that submits the form to the server.
 
-      3. Each HTML file is stored as a template in the directory `/home/ubuntu/lab4/app/templates/`
+      3. Each HTML file is stored as a template in the directory `/home/ubuntu/lab4/server/templates/`
 
    4. A JavaScript application running in the web browser that will:
 
       1. Display all of the messages that have been posted.
 
-      2. The JavaScript application is stored in the directory `/home/ubuntu/lab4/app/static/`
+      2. The JavaScript application is stored in the directory `/home/ubuntu/lab4/server/static/`
 
 2. The authorization system will be based on API (Application Programmer Interface) keys.
 
    1. Each API key will consist of two parts:
 
-      1. An API_KEY that will be stored in a database. It’s like a username, except it looks like a random group of letters and numbers.
+      1. An `API_KEY` that will be stored in a database. It’s like a username, except it looks like a random group of letters and numbers.
 
-      2. A corresponding API_SECRET_KEY that is created at the same time as the API_KEY but that is processed with a one-way function called the [Password-Based Key Derivation Function 2](https://en.wikipedia.org/wiki/PBKDF2). The resulting string, called a *hash* (because the processing involves a [cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function)) is also stored in the database.
+      2. A corresponding `API_SECRET_KEY` that is created at the same time as the API_KEY but that is processed with a one-way function called the [Password-Based Key Derivation Function 2](https://en.wikipedia.org/wiki/PBKDF2). The resulting string, called a *hash* (because the processing involves a [cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function)) is also stored in the database.
 
-   2. The advantage of having an API_KEY and the hash (rather than the API_SECRET_KEY itself) stored in the server is that it reduces the security risk if the server’s password database is compromised and downloaded by an attacker. Anyone who has the file will have a list of valid API_KEYs, but they won’t be able to actually authenticate to the server. This is useful, because it is far more common for attackers to be able to *read* a confidential password database than to *write* to the database (which would let them create their own users).
+   2. The advantage of having an API_KEY and the hash (rather than the `API_SECRET_KEY` itself) stored in the server is that it reduces the security risk if the server’s password database is compromised and downloaded by an attacker. Anyone who has the file will have a list of valid API_KEYs, but they won’t be able to actually authenticate to the server. This is useful for two reasons. First, it is far more common for attackers to be able to *read* a confidential password database than to *write* to the database (which would let them create their own users). Second, the ability to write to the server would only compromise the actual accounts that were modified  (with new `API_SECRET_KEY`s) but reading an entire database of unprotected `API_SECRET_KEY`s would potentially compromise *every* account.
 
 3. The API keys and the messages will all be kept in the SQLite database on the instance.
 
 4. The Python application will implement an API called `/api/post-message` that will:
-   1. Verify that the API_KEY exists and that the API_SECRET_KEY is correct.
+   1. Verify that the API_KEY exists and that the `API_SECRET_KEY` is correct.
 
    2. Add the provided message to the database.
 
@@ -137,7 +137,7 @@ Here are the functional specifications of the application:
 
 6. The application running in the web browser will consist of a web page at will present a web form that has:
 
-   1. Text fields for the \<API_KEY> and the \<API_SECRET_KEY>.
+   1. Text fields for the `API_KEY` and the `API_SECRET_KEY`.
 
    2. A text field with the message to post.
 
@@ -150,15 +150,15 @@ Here are the functional specifications of the application:
 Our system is different from a production system in several key ways:
 
 * In a production system, the `/api/get-messages` API would only return the 10 or 20 most recent messages, and there would be arguments that allowed access to older messages.
-* Instead of polling, a production system would likely use a more efficient approach such as [*long polling*](https://ably.com/topic/long-polling), [*web sockets*](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) or [*server side events*](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events) to notify clients that new messages are available.
+* Instead of polling, a production system would use a more efficient approach such as [*long polling*](https://ably.com/topic/long-polling), [*web sockets*](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) or [*server side events*](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events) to notify clients that new messages are available.
 * A production system might limit the number of times that each API key could be used within a certain time period. This would prevent abuse.
-* Instead of using an SQLite database on a single server, a production system would likely use a scalable, redundant database such as Amazon’s DynamoDB,
+* Instead of using an SQLite database on a single server, a production system would likely use a scalable, replicated, distributed database such as Amazon’s DynamoDB,
 
 # **Understanding the Security Issues**
 
 While it is common in software engineering to first develop a minimum working product and then to add security, **you should never do this.** Instead, it’s vital to think about security from the very beginning and make it part of your initial design. That’s why our initial design includes a way for authenticating messages that are posted.
 
-Remember our example in class of the NIST Risk Management Framework. Think about:
+Remember our example in class of the [NIST Risk Management Framework](https://www.nist.gov/risk-management). Think about:
 
 - What threat actors might exist (pranksters, hackers, stalkers, scammers…)
 - What they might want to do with your application (pretend to be other people, bring down your system, spread malicious or dangerous information,...)
@@ -313,7 +313,7 @@ Test the config file with:
 
 ## **Restart the servers**
 
-Restart the server with:
+Restart nginx and the lab4 gunicorn server with:
 
 `$` **`sudo systemctl restart nginx lab4`**
 
@@ -347,9 +347,9 @@ We have given you a makefile target to initialize the SQLite database and create
 
 `$` **`make init-db`** — Initializes the database (erasing any API_KEYs)
 
-`$` **`make new-apikey`** — Creates a new API_KEY and API_SECRET_KEY.  ***Save these!***
+`$` **`make new-apikey`** — Creates a new API_KEY and `API_SECRET_KEY`.  ***Save these!***
 
-`$` **`make dump-db`** — Shows you what is in the database. Notice that the API_SECRET_KEY is not stored, only the hashed key and the hashing parameters.
+`$` **`make dump-db`** — Shows you what is in the database. Notice that the `API_SECRET_KEY` is not stored, only the hashed key and the hashing parameters.
 
 The system of using a hashed value and a secret key is called Hash-Based Message Authentication Communication, or HMAC. You’ll often see these keys labeled as HMAC_KEY. See [https://en.wikipedia.org/wiki/HMAC](https://en.wikipedia.org/wiki/HMAC)
 
@@ -357,7 +357,7 @@ The system of using a hashed value and a secret key is called Hash-Based Message
 
 1. Go to the web page *smashedemail*\-lab4.csci-e-11.org
 
-2. Enter the API_KEY and the API_SECRET_KEY from above
+2. Enter the API_KEY and the `API_SECRET_KEY` from above
 
 3. Enter a message
 
@@ -430,14 +430,14 @@ Aug 17 23:52:18 sgarfinkelfas.csci-e-11.org gunicorn[29704]: [2025-08-17 23:52:1
 
 To get an A you need to:
 
-1. Create an API_KEY and an API_SECRET_KEY and store them in a file called `/home/ubuntu/lab4-answers.yaml.` It should look like this:
+1. Create an `API_KEY` and an `API_SECRET_KEY` and store them in a file called `/home/ubuntu/lab4-answers.yaml.` It should look like this:
 
    ```yaml
-   API_KEY: "lab4:27cb6bef97f29b71"
-   API_SECRET_KEY: "XXXXXXXXXXXXXXX"
+   API_KEY: "lab4:XXXXXXXX"
+   API_SECRET_KEY: "YYYYYYYYYYYYYY"
    ```
 
-   (replace `XXXXXXXXXXXXXXX` with an actual secret key.)
+   (replace `lab4:XXXXXXXX` with your lab4 API_KEY and `YYYYYYYYYYYYYY` with the secret key that you made above. If you lost it, make another)
 
 2. Use this information to post a message to your message board with the text “Give me an A”
 
@@ -468,3 +468,6 @@ Here are some tutorials you may find useful:
 
 [image1]: <images/4-logo.png>
 [image2]: <images/4-database.png>
+
+<!--  LocalWords:  scalable
+ -->

@@ -49,13 +49,8 @@ def get_lab_name():
     return ""                   # no lab name
 
 def get_db_conn():
-    """Return either a new database connection or the cached
-    per-instance connection.
-
-    Note that the connection is modified so all records are returned
-    as dictionaries, rather than tuples.
-    """
-    if "db" not in g:
+    """Reuse g.conn within the current Flask application context."""
+    if "conn" not in g:
         g.conn = sqlite3.connect(
             current_app.config["DATABASE"], detect_types=sqlite3.PARSE_DECLTYPES
         )
@@ -65,8 +60,8 @@ def get_db_conn():
 
 # pylint: disable=unused-argument
 def close_db(e=None):
-    """Close the database connection if one was set through g.db=<foo>"""
-    conn = g.pop("db", None)
+    """Remove and close g.conn if this context opened a connection."""
+    conn = g.pop("conn", None)
     if conn is not None:
         conn.close()
 
