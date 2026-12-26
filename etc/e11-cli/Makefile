@@ -50,6 +50,16 @@ installer-test: .venv/pyvenv.cfg
 	uv run --locked pytest -q tests/test_installer_startup.py tests/test_course_paths.py
 
 # Record public Git/build provenance in package data before producing a Lambda wheel.
+.PHONY: bump-version lock-version
+bump-version:
+	uv version --bump beta --no-sync
+	$(MAKE) lock-version
+
+lock-version:
+	uv lock
+	uv lock --project lambda-home
+	uv lock --project lambda-leaderboard
+
 .PHONY: wheel
 wheel: .venv/pyvenv.cfg
 	uv run --locked python -m e11.e11admin.build_info

@@ -352,7 +352,7 @@ def do_grade(args):
         print(f"Grading Direct: {email}@{public_ip} for {lab} with SSH key {args.identity}")
         summary = grader.grade_student_vm(email, public_ip, lab, key_filename=args.identity)
         if summary.get('error'):
-            print("summary error:",summary)
+            print("Grading error:", summary["error"], file=sys.stderr)
             return -1
         (_,body) = grader.create_email(summary)
         print(body)
@@ -365,29 +365,34 @@ def do_grade(args):
             COURSE_KEY: cp[STUDENT][COURSE_KEY].strip()}
 
     ep = endpoint(args)
-    print(f"Requesting {ep} to grade {lab} timeout {args.timeout}...")
+    print(f"Requesting remote grading for {lab}...")
     r = requests.post(ep, json={'action':'grade',
                                 'auth':auth,
                                 'lab': lab},
         timeout = args.timeout )
-    result = r.json()
+    try:
+        result = r.json()
+    except ValueError:
+        print("The grading server returned an unreadable response. Please try again.", file=sys.stderr)
+        return -1
+    if args.debug:
+        print(json.dumps(result, indent=4))
+    if not isinstance(result, dict):
+        print("The grading server returned an invalid response.", file=sys.stderr)
+        return -1
     if not r.ok:
-        obj = r.json()
-        print("Error:",obj['message'])
-        if 'deadline' in obj:
-            print("Deadline was:",obj['deadline'])
+        print("Error:", result.get("message", "The grading request failed."))
+        if 'deadline' in result:
+            print("Deadline was:",result['deadline'])
             return -2       # deadline has passed
         return -1
     try:
-        print_summary(result['summary'], verbose=getattr(args, "verbose", False))
-    except KeyError:
-        print(f"Invalid response from server:\n{json.dumps(result,indent=4)}")
-        logger.exception("Invalid response from server: %s",result)
-        return -1
-    if args.debug:
-        print(json.dumps(r.json(),indent=4))
-    if result['summary']["fails"]:
-        logger.error("result=%s",result)
+        summary = result["summary"]
+        print_summary(summary, verbose=getattr(args, "verbose", False))
+        if summary.get("error") or summary["fails"]:
+            return -1
+    except (KeyError, TypeError, AttributeError):
+        print("The grading server returned incomplete results. Please try again.", file=sys.stderr)
         return -1
 
     print("\nPlease remember that grades on the CSCI E-11 dashboard")
@@ -450,7 +455,6 @@ def do_check(args):
     if summary.get('error',None) or summary.get('fails',0):
         return -1
     if summary['score'] == POINTS_PER_LAB:
-        print(f"You got a {POINTS_PER_LAB}/{POINTS_PER_LAB}!")
         if getattr(args, "nograde", False):
             return 0
         if not grading_configured(get_config()):
@@ -476,7 +480,7 @@ def do_check_syntax(args):
     """e11 check-syntax [lab]
     """
     ctx = build_ctx(args.lab)          # args.lab like 'lab3'
-    print("Checking",args.lab,"in",ctx.labdir)
+    print(f"Checking Python syntax and imports in {ctx.labdir}")
     os.chdir(ctx.labdir)
     files_checked = 0
     errors = 0
@@ -491,7 +495,6 @@ def do_check_syntax(args):
                 continue
             files_checked += 1
             path = os.path.join(root,fn)[2:] # remove ./
-            print("Checking",path)
             cmd = f"uv run --locked python -m py_compile {path}"
             if subprocess.call(cmd,shell=True)!=0:
                 print(f"{path}: Python syntax error")
@@ -506,8 +509,7 @@ def do_check_syntax(args):
                     merror = True
                 errors += 1
                 continue
-    print("Total files checked:",files_checked)
-    print("Errors:",errors)
+    print(f"Python files checked: {files_checked}. Files with errors: {errors}.")
     if merror:
         print("Did you remember to run 'uv sync --locked' ???")
 

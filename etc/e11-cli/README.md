@@ -45,6 +45,11 @@ The command implements these subcommands:
 * `e11 access check-dashboard` - Check SSH access status from the dashboard for authenticated users
 
 ## The `e11 check` subcommand
+
+Both `e11 check` and `e11 grade` list passing and failing tests, then show the score.
+The local check is a preview. Only remote grading records a score.
+If testing stops early, the summary omits the test count.
+For Lab 3, a failed SQL injection check explains what the search returned and which sections to review.
 * `e11 check [lab1|lab2|lab3|lab4|lab5|lab6|lab7|lab8]` - Runs the lab checker for each lab. Not every aspect of the lab is checked, but many are.
 * `e11 check -nograde lab1` - Runs local checks without prompting for or requesting remote grading. Grading credentials are not required, and failed checks still return a failure status.
 
@@ -383,6 +388,11 @@ The shared package keeps `boto3` and `botocore` at INFO even when application or
 root logging is DEBUG, preserving SDK informational messages, warnings and errors.
 
 ## Version and build diagnostics
+
+The release number lives in `etc/e11-cli/pyproject.toml`. Run `make bump-version`
+in this directory before each commit to advance the beta and refresh all three
+uv lockfiles. Include the lockfiles in the commit. Both Lambda applications
+report the version of their installed E11 wheel.
 
 `/ver` and `/version` return the same plain-text, non-cacheable report on each
 dashboard host. The report includes the release, Git checkout/ref and full commit,

@@ -5,6 +5,7 @@ Tests are located in csci-e-11/etc/e11-cli/e11/lab_tests/
 """
 
 import json
+import re
 import importlib
 import traceback
 import sys
@@ -101,7 +102,7 @@ def discover_and_run(ctx: E11Context):  # pylint: disable=too-many-statements
                     "error": False}
 
     else:
-        LOGGER.info("Tests will run locally")
+        LOGGER.debug("Tests will run locally")
         tr = TestRunner( ctx )
 
     # Collect into tests[] all of the functions named test_ in the given module
@@ -212,6 +213,38 @@ def grading_target(summary):
     return f"Testing public ip address: {ctx.get('public_ip') or 'unknown'} (user: {ctx.get('email') or 'unknown'})"
 
 
+def _print_result(lab, test):
+    """Render local and remote results, including messages from older graders."""
+    name = test["name"]
+    message = test.get("message") or ""
+    if test["status"] == "pass":
+        if lab == "lab3":
+            if name == "test_database_loaded":
+                message = message.partition(". First student is ")[0].rstrip(".") + "."
+            if name == "test_autograder_key_present":
+                message = "The grading key is installed."
+            print(f"  ✔ {message or name}")
+        else:
+            print(f"  ✔ {name}" + (f"  -- {message}" if message else ""))
+        return
+
+    if lab == "lab3" and name == "test_database_sql_injection_fixed":
+        match = re.fullmatch(r"SQL injection returned (\d+) records; it should have returned 0\.", message)
+        if match:
+            count = match[1]
+            print("  ✘ Your application is vulnerable to SQL injection.")
+            print(f"    The grader searched for an invalid student ID and received {count} "
+                  f"{'record' if count == '1' else 'records'}.")
+            print("    The search should have returned no records.")
+            print("    Someone could use this to read other students’ grades.")
+            print('    Review “Learn about Prepared Statements” and “Get an A: Fix your app” in Lab 3.')
+            return
+    print(f"  ✘ {name}: {message}")
+    if test.get("context"):
+        print("----- context -----")
+        print(test["context"])
+
+
 def print_summary(summary, verbose=False):
     if verbose:
         print(json.dumps(summary,default=str,indent=4))
@@ -223,21 +256,19 @@ def print_summary(summary, verbose=False):
     lab = summary.get("lab")
     print(f"=== {lab} Results ===")
     print(grading_target(summary))
-    print(f"Score: {summary['score']} / 5.0")
-    if summary.get("passes",None):
-        print("\n-- PASSES --")
-        for t in summary["tests"]:
-            if t["status"] == "pass":
-                print(f"  ✔ {t['name']:20}  -- {t.get('message','')}  ")
-    if summary.get("fails",None):
-        print("\n-- FAILURES --")
-        for t in summary["tests"]:
-            if t["status"] == "fail":
-                print(f"  ✘ {t['name']:20}: {t.get('message','')}")
-                ctx = t.get("context")
-                if ctx:
-                    print("----- context -----")
-                    print(ctx)
+    tests = summary["tests"]
+    for status, heading in (("pass", "PASSES"), ("fail", "FAILURES")):
+        results = [test for test in tests if test["status"] == status]
+        if results:
+            print(f"\n-- {heading} --")
+            for test in results:
+                _print_result(lab, test)
+    print("\n-- SUMMARY --")
+    if any(test["name"] == "terminate" for test in tests):
+        print("Testing stopped early.")
+    elif tests and tests[0]["name"] != "tests":
+        print(f"{len(summary['passes'])} of {len(tests)} tests passed.")
+    print(f"Score: {summary['score']} / {POINTS_PER_LAB}")
     if verbose and summary.get("passes",None):
         print("\n-- PASS ARTIFACTS (verbose) --")
         for t in summary["tests"]:

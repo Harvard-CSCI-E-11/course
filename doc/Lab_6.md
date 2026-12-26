@@ -4,29 +4,18 @@
 
 # **Lab #6: Adding Computer Vision**
 
-[Introduction and Lab Objectives](#introduction-and-lab-objectives)
-
-[Getting Started — Read The Docs!](#getting-started--read-the-docs)
-
-[Amazon Rekognition](#amazon-rekognition)
-
-[Building Upon Lab 5](#building-upon-lab-5)
-
-[Application — Security Analysis](#application--security-analysis)
-
-[Add the “lab6” Virtual Host and gunicorn proxy](#add-the-lab6-virtual-host-and-gunicorn-proxy)
-
-[Give Your Instance More Permissions!](#give-your-instance-more-permissions)
-
-[Create and test another S3 Bucket](#create-and-test-another-s3-bucket)
-
-[Create an API Key](#create-an-api-key)
-
-[Test your application](#test-your-application)
-
-[Debugging](#debugging)
-
-[GET AN A](#get-an-a)
+1. [Introduction and Lab Objectives](#introduction-and-lab-objectives)
+2. [Getting Started — Read The Docs!](#getting-started--read-the-docs)
+3. [Amazon Rekognition](#amazon-rekognition)
+4. [Building Upon Lab 5](#building-upon-lab-5)
+5. [Application — Security Analysis](#application--security-analysis)
+6. [Add the “lab6” Virtual Host and gunicorn proxy](#add-the-lab6-virtual-host-and-gunicorn-proxy)
+7. [Give Your Instance More Permissions!](#give-your-instance-more-permissions)
+8. [Create and test another S3 Bucket](#create-and-test-another-s3-bucket)
+9. [Create an API Key](#create-an-api-key)
+10. [Test your application](#test-your-application)
+11. [Debugging](#debugging)
+12. [GET AN A](#get-an-a)
 
 [What You Will Be Graded On](#what-you-will-be-graded-on)
 

@@ -71,7 +71,7 @@ def test_public_runtime_details_are_allowlisted(tmp_path, monkeypatch, environme
     monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "PRIVATE_SENTINEL")
     info = version_info(artifact)
     text = info.text()
-    assert text.startswith("version: 1.1.0a1\n")
+    assert text.startswith(f"version: {__version__}\n")
     assert f"environment: {environment}\n" in text
     assert f"python: {info.python}\n" in text
     assert "deployed: 2026-10-30T12:00:00Z\n" in text
@@ -83,7 +83,10 @@ def test_release_and_lock_versions_match_runtime():
     root = Path(__file__).resolve().parents[1]
     for project in (root, root / "lambda-home", root / "lambda-leaderboard"):
         config = tomllib.loads((project / "pyproject.toml").read_text())
-        assert config["project"]["version"] == __version__
+        if project == root:
+            assert config["project"]["version"] == __version__
+        else:
+            assert "version" not in config["project"]
         lock = tomllib.loads((project / "uv.lock").read_text())
-        relevant = [p for p in lock["package"] if p["name"] in ("e11", config["project"]["name"])]
+        relevant = [p for p in lock["package"] if p["name"] == "e11"]
         assert relevant and all(p["version"] == __version__ for p in relevant)

@@ -4,47 +4,27 @@
 
 # **Lab #3 - Lookup Grades — A simple database-driven web app written in python**
 
-[Introduction and Lab Objectives](#introduction-and-lab-objectives)
-
-[Building on Lab 2](#building-on-lab-2)
-
-[Getting Started — First Read The Docs!](#getting-started--first-read-the-docs)
-
-[Add Another Name to Your TLS certificate](#add-another-name-to-your-tls-certificate)
-
-[Expanding your certificate](#expanding-your-certificate)
-
-[uv: A modern Python package manager](#uv-a-modern-python-package-manager)
-
-[Making uv work with lab 3](#making-uv-work-with-lab-3)
-
-[Running a simple Flask application from the command line](#running-a-simple-flask-application-from-the-command-line)
-
-[Running a flask application from gunicorn](#running-a-flask-application-from-gunicorn)
-
-[Understanding the difference between “start” and “enable”](#understanding-the-difference-between-start-and-enable)
-
-[Setting up the nginx reverse proxy](#setting-up-the-nginx-reverse-proxy)
-
-[Creating a Student Database and Installing the Vulnerable Database Application](#creating-a-student-database-and-installing-the-vulnerable-database-application)
-
-[The Right Starting Place](#the-right-starting-place)
-
-[Creating the student database](#creating-the-student-database)
-
-[Installing the vulnerable app](#installing-the-vulnerable-app)
-
-[Test your web application](#test-your-web-application)
-
-[Test with normal code](#test-with-normal-code)
-
-[Demonstrate the vulnerability](#demonstrate-the-vulnerability)
-
-[Debugging](#debugging)
-
-[Learn about Prepared Statements](#learn-about-prepared-statements)
-
-[Get an A: Fix your app](#get-an-a-fix-your-app)
+1. [Introduction and Lab Objectives](#introduction-and-lab-objectives)
+2. [Building on Lab 2](#building-on-lab-2)
+3. [Getting Started — First Read The Docs!](#getting-started--first-read-the-docs)
+4. [Add Another Name to Your TLS certificate](#add-another-name-to-your-tls-certificate)
+5. [Expanding your certificate](#expanding-your-certificate)
+6. [uv: A modern Python package manager](#uv-a-modern-python-package-manager)
+7. [Making uv work with lab 3](#making-uv-work-with-lab-3)
+8. [Running a simple Flask application from the command line](#running-a-simple-flask-application-from-the-command-line)
+9. [Running a flask application from gunicorn](#running-a-flask-application-from-gunicorn)
+10. [Understanding the difference between “start” and “enable”](#understanding-the-difference-between-start-and-enable)
+11. [Setting up the nginx reverse proxy](#setting-up-the-nginx-reverse-proxy)
+12. [Creating a Student Database and Installing the Vulnerable Database Application](#creating-a-student-database-and-installing-the-vulnerable-database-application)
+13. [The Right Starting Place](#the-right-starting-place)
+14. [Creating the student database](#creating-the-student-database)
+15. [Installing the vulnerable app](#installing-the-vulnerable-app)
+16. [Test your web application](#test-your-web-application)
+17. [Test with normal code](#test-with-normal-code)
+18. [Demonstrate the vulnerability](#demonstrate-the-vulnerability)
+19. [Debugging](#debugging)
+20. [Learn about Prepared Statements](#learn-about-prepared-statements)
+21. [Get an A: Fix your app](#get-an-a-fix-your-app)
 
 [Using the e11 command](#using-the-e11-command)
 
@@ -72,7 +52,7 @@ What will be graded by e11:
 
 # **Building on Lab 2**
 
-This assignment builds on the instance created in Lab 1 and 2. If you stopped it, now is a good time to restart it. If you terminated the instance please create a new one and re-run the installer and re-register the server with the E11 course management system.
+This assignment builds on the instance created in Lab 1 and 2. If you stopped it, now is a good time to restart it. If you terminated the instance please create a new one and re-run the installer, re-register the server with the E11 course management system, and reinstall all of the software that was installed in Lab 1 and 2.
 
 In Lab 2 we created a TLS certificate for *smashedemail.csci-e-11.org* and added support for that certificate to the nginx web server.
 
@@ -104,7 +84,7 @@ Python `uv` and Flask:
 Using nginx and gunicorn to serve a python application over HTTP:
 
 * [NGINX Reverse Proxy | NGINX Documentation](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/)
-* [Deploying Gunicorn - Nginx Configuration](https://docs.gunicorn.org/en/latest/deploy.html)
+* [Deploying Gunicorn - Nginx Configuration](https://docs.gunicorn.org/quickstart.html)
 
 Docs about SQL Injection:
 
@@ -120,19 +100,15 @@ In Lab 2 you set the hostname of your instance to be *smashedemail*.csci-e-11.or
 
 However, when we created that DNS name for you in the csci-e-11.org domain, for you, we actually created several other DNSs, all pointing to the same IP address:
 
-*smashedemail*.csci-e-11.org
-
-*smashedemail*-lab1.csci-e-11.org
-
-*smashedemail*-lab2.csci-e-11.org
-
-*smashedemail*-lab3.csci-e-11.org
-
-*smashedemail*-lab4.csci-e-11.org
-
-*smashedemail*-lab5.csci-e-11.org
-
-*smashedemail*-lab6.csci-e-11.org
+   * *smashedemail*.csci-e-11.org
+   * *smashedemail*-lab1.csci-e-11.org
+   * *smashedemail*-lab2.csci-e-11.org
+   * *smashedemail*-lab3.csci-e-11.org
+   * *smashedemail*-lab4.csci-e-11.org
+   * *smashedemail*-lab5.csci-e-11.org
+   * *smashedemail*-lab6.csci-e-11.org
+   * *smashedemail*-lab7.csci-e-11.org
+   * *smashedemail*-lab8.csci-e-11.org
 
 Each of these DNS entries have the same IP address. You will now configure your web server so that it serves different pages for each domain name. These domain names are sometimes called “virtual hosts” because they are not all different physical hosts. We will now configure the webserver so support these four additional virtual hosts, and then tell the Let’s Encrypt certbot to give each one its own public key server certificate.
 
@@ -142,7 +118,7 @@ https://*smashedemail*.csci-e-11.org
 
 This page should still work. If it doesn’t, check your nginx configuration file. If necessary, restore your backup.
 
-Now look at this page:
+Now open this page with your web browser:
 
 https://*smashedemail-lab3*.csci-e-11.org
 
@@ -150,7 +126,7 @@ You should see a certificate error:
 
 ![][image2]
 
-That’s because the original certificate was just for [*https://smashedemail.csci-e-11.org*](https://smashedemail.csci-e-11.org) and not for [*https://smashedemail-lab3.csci-e-11.org*](https://smashedemail-lab3.csci-e-11.org). If you override the warning (via the *Advanced* button) you’ll see your original default page for the first domain:
+This error appears because the original certificate was just for [*https://smashedemail.csci-e-11.org*](https://smashedemail.csci-e-11.org) and not for [*https://smashedemail-lab3.csci-e-11.org*](https://smashedemail-lab3.csci-e-11.org). If you override the warning (via the *Advanced* button) you’ll see your original default page for the first domain:
 
 ![][image3]
 
@@ -402,8 +378,8 @@ One of the main uses of curl is for debugging. For example, we can view the full
 ```console
 $ curl -D - http://localhost:8003/
 HTTP/1.1 200 OK
-Server: Werkzeug/3.1.3 Python/3.12.3
-Date: Thu, 14 Aug 2025 23:23:21 GMT
+Server: Werkzeug/3.1.9 Python/3.14.4
+Date: Fri, 25 Dec 2026 14:12:16 GMT
 Content-Type: text/html; charset=utf-8
 Content-Length: 27
 Connection: close
@@ -412,10 +388,10 @@ Connection: close
 $
 ```
 
-Note the line that states Server: Werkzeug/3.1.3 Python/3.12.3.
+Note the line that states Server: Werkzeug/3.1.9 Python/3.14.4.
 
 * Werkzeug is German for “tool.” The Werkzeug Python package provides core services for Flask. You can find more information about it on the [PyPI Werkzeug page](https://pypi.org/project/Werkzeug/).
-* Werkzeug/3.1.3 here means that we are using Werkzeug version 3.1.3.
+* Werkzeug/3.1.9 here means that we are using Werkzeug version 3.1.9.
 * Python/3.14.x here means that we are running under Python 3.14
 
 As both a security and a software professional (and nowadays you can’t be one without being the other as well), you should get in the habit of looking at version numbers like this and asking yourself questions like:
@@ -443,17 +419,17 @@ Now we need to set up the gunicorn server:
 Before you go on, type ^C  (control-C) in the window where Flask is running so that the program exits:
 
 ```console
-$ flask --debug --app simple_flask_application:app run --reload --port=8003
+ubuntu@sgarfinkelfas:~/course/lab3$ source .venv/bin/activate
+(lab3) ubuntu@sgarfinkelfas:~/course/lab3$ flask --app simple_flask_application:app run --reload --port=8003
  * Serving Flask app 'simple_flask_application:app'
- * Debug mode: on
+ * Debug mode: off
 WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
  * Running on http://127.0.0.1:8003
 Press CTRL+C to quit
  * Restarting with stat
- * Debugger is active!
- * Debugger PIN: 130-083-806
-^C$
-```
+127.0.0.1 - - [25/Dec/2026 14:12:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 14:12:16] "GET / HTTP/1.1" 200 -
+^C(lab3) ubuntu@sgarfinkelfas:~/course/lab3$ ```
 
 # **Running a flask application from gunicorn**
 
@@ -561,13 +537,10 @@ Notice that this time, the header has this line: Server: gunicorn.
 
 On Linux systems like Ubuntu 26.04, services can be started or stopped, and they can separately be enabled or disabled.
 
-systemctl start *servicename* — This tells Ubuntu 26.04 to start running the service.
-
-systemctl stop *servicename* — This tells Ubuntu 26.04 to stop running the service.
-
-systemctl enable *servicename* — This tells Ubuntu 26.04 to run the service automatically when the instance boots up.
-
-systemctl disable *servicename* — This tells Ubuntu 26.04 not to run the service automatically when the instance boots up.
+* `systemctl start` *`servicename`* `#` This tells Ubuntu 26.04 to start running the service.
+* `systemctl stop` *`servicename`* `#` This tells Ubuntu 26.04 to stop running the service.
+* `systemctl enable` *`servicename`* `#` This tells Ubuntu 26.04 to run the service automatically when the instance boots up.
+* `systemctl disable` *`servicename`* `#` This tells Ubuntu 26.04 not to run the service automatically when the instance boots up.
 
 In this course, we ask that you start the lab service while you are working on the lab and then stop the lab service when you have completed the lab. It's important to stop the service because every running service takes memory, and we are having you use very small virtual machines. If you left all of the services for all of the labs running, your instance would run out of memory!
 
@@ -702,6 +675,8 @@ And tell the nginx service to reload:
 Finally, connect to your lab3 virtual host to verify that the simple flask application is running:
 
 **![][image6]**
+
+   Note: you may  need to do a hard reload of the page. With Chrome you can do this by holding the shift key and pressing the [reload icon in the browser chrome to bypass the browser cache](https://en.wikipedia.org/wiki/Wikipedia:Bypass_your_cache).
 
 # **Creating a Student Database and Installing the Vulnerable Database Application**
 

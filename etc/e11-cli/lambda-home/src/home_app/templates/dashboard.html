@@ -2,7 +2,7 @@
 {% block content %}
 <h2> Dashboard </h2>
 {% if next_lab and next_deadline %}
-<p>Lab {{ next_lab }} due: <span id="deadline-display">{{ next_deadline }}</span>
+<p><a href="https://csci-e-11.org/{{ next_lab }}">Lab {{ next_lab }}</a> due: <span id="deadline-display">{{ next_deadline }}</span>
        (<span id="days">0</span> days, <span id="hours">0</span> hours, <span id="minutes">0</span> minutes,
        <span id="seconds">0</span> seconds) <i>({{ timezone_display }})</i>
 </p>
@@ -84,6 +84,9 @@
 </table>
 
 <h3>User Log</h3>
+<p><label for="log-search">Search user log</label>
+  <input type="search" id="log-search" placeholder="Date, IP address, or message">
+</p>
 <table class="pure-table user-log-table">
   <thead>
     <tr>
@@ -208,6 +211,18 @@ document.addEventListener("DOMContentLoaded", () => {
        rows.forEach(({row}) => logBody.appendChild(row));
      });
    });
+
+   const logSearch = document.getElementById("log-search");
+   const logRows = Array.from(logBody.rows);
+   function filterLog() {
+     const query = logSearch.value.trim().toLowerCase();
+     logRows.forEach(row => {
+       const fields = row.querySelectorAll(".date, .client_ip, .message span");
+       row.hidden = !Array.from(fields).some(field => field.textContent.toLowerCase().includes(query));
+     });
+   }
+   logSearch.addEventListener("input", filterLog);
+   filterLog();
 
    document.querySelectorAll(".show-claims-btn").forEach(btn => {
      btn.addEventListener("click", () => {

@@ -585,6 +585,18 @@ class TestDoShutdown:
         assert main.do_shutdown(args) == 0
 
 
+def test_local_check_reports_failed_tests(tmp_path, monkeypatch, capsys):
+    """Lab 0 is the built-in self-test with one intentional failure."""
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "course" / "lab0").mkdir()
+    args = main.get_parser().parse_args(["check", "-nograde", "lab0"])
+    assert main.do_check(args) == -1
+    output = capsys.readouterr()
+    assert "test_fails" in output.out
+    assert output.out.endswith("4 of 5 tests passed.\nScore: 4.0 / 5.0\n")
+    assert "Traceback" not in output.err
+
+
 class TestDoGrade:
     """Tests for do_grade command with HTTP interception"""
 
@@ -698,7 +710,7 @@ class TestDoGrade:
             api_module.grader.grade_student_vm = original_grade_student_vm
             api_module.get_pkey_pem = original_get_pkey_pem
 
-    def test_do_grade_email_mentions_previous_higher_score(self, tmp_path, monkeypatch, fake_aws, dynamodb_local, clean_dynamodb):
+    def test_do_grade_email_mentions_previous_higher_score(self, tmp_path, monkeypatch, fake_aws, dynamodb_local, clean_dynamodb, capsys, caplog):
         """Test grading email mentions previous higher score for Canvas reporting."""
         lab = "lab6"
         test_email = f"test-{uuid.uuid4().hex[:8]}@example.com"
@@ -786,6 +798,9 @@ class TestDoGrade:
                 mock_dt.fromisoformat = datetime.fromisoformat
                 mock_dt.now.return_value = deadline - timedelta(days=1)
                 assert main.do_grade(args) == -1
+            output = capsys.readouterr()
+            assert "Test 2 failed" in output.out and "1 of 2 tests passed." in output.out
+            assert "result=" not in output.err + caplog.text
             assert "Your previous highest grade was 5.0 on 2026-02-01 10:00:00." in sent["body"]
             assert "That score will be reported to Canvas." in sent["body"]
         finally:
